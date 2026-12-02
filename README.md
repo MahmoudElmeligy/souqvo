@@ -13,7 +13,8 @@ Stack: NestJS + Prisma + PostgreSQL (backend), React + TypeScript + Vite + Tailw
 | 1 Project setup | Backend, Prisma, Postgres, Docker compose done. Frontend scaffold: not yet |
 | 2 Authentication + RBAC | Done, 14 e2e tests passing (real PostgreSQL) |
 | 3 Users & Sellers | Done (profiles, addresses, seller apply/verify/approve, per-seller commission), 21 e2e tests total passing |
-| 4-16 | Not started |
+| 4 Catalog (categories, brands, products, variants, inventory, moderation) | Done, 33 e2e tests total passing |
+| 5-16 | Not started |
 
 Not real yet: payment gateway, Redis/BullMQ, Socket.IO, real email provider (mail is logged in dev).
 

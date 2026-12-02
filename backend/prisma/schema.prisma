@@ -188,6 +188,7 @@ model Seller {
   updatedAt      DateTime     @updatedAt
   store          Store?
   documents      SellerDocument[]
+  products       Product[]
   @@index([status])
   @@map("sellers")
 }
@@ -214,4 +215,111 @@ model SellerDocument {
   createdAt DateTime @default(now())
   @@index([sellerId])
   @@map("seller_documents")
+}
+
+// ---------- Phase 4: catalog ----------
+
+model Category {
+  id        String     @id @default(uuid())
+  name      String
+  nameAr    String?
+  slug      String     @unique
+  parentId  String?
+  parent    Category?  @relation("CategoryTree", fields: [parentId], references: [id])
+  children  Category[] @relation("CategoryTree")
+  imageUrl  String?
+  imageCredit String?
+  // Commission override per category (percent). null = use the seller's rate.
+  commissionRate Decimal? @db.Decimal(5, 2)
+  products  Product[]
+  @@map("categories")
+}
+
+model Brand {
+  id       String    @id @default(uuid())
+  name     String    @unique
+  slug     String    @unique
+  logoUrl  String?
+  products Product[]
+  @@map("brands")
+}
+
+enum ProductStatus {
+  DRAFT
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model Product {
+  id          String        @id @default(uuid())
+  sellerId    String
+  seller      Seller        @relation(fields: [sellerId], references: [id])
+  categoryId  String
+  category    Category      @relation(fields: [categoryId], references: [id])
+  brandId     String?
+  brand       Brand?        @relation(fields: [brandId], references: [id])
+  name        String
+  slug        String        @unique
+  description String?
+  status      ProductStatus @default(DRAFT)
+  rejectionReason String?
+  deletedAt   DateTime?
+  createdAt   DateTime      @default(now())
+  updatedAt   DateTime      @updatedAt
+  images      ProductImage[]
+  variants    ProductVariant[]
+  @@index([sellerId])
+  @@index([categoryId])
+  @@index([status])
+  @@map("products")
+}
+
+model ProductImage {
+  id        String  @id @default(uuid())
+  productId String
+  product   Product @relation(fields: [productId], references: [id], onDelete: Cascade)
+  url       String
+  alt       String?
+  credit    String? // photographer / source, required for licensed stock photos
+  position  Int     @default(0)
+  @@index([productId])
+  @@map("product_images")
+}
+
+model ProductVariant {
+  id         String   @id @default(uuid())
+  productId  String
+  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  sku        String   @unique
+  name       String   // e.g. "Black / 128GB"
+  price      Decimal  @db.Decimal(12, 2)
+  attributes Json?    // {"color":"Black","storage":"128GB"}
+  isActive   Boolean  @default(true)
+  inventory  Inventory?
+  movements  InventoryMovement[]
+  @@index([productId])
+  @@map("product_variants")
+}
+
+model Inventory {
+  variantId String         @id
+  variant   ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  quantity  Int            @default(0) // physical stock
+  reserved  Int            @default(0) // held by checkouts (phase 7)
+  updatedAt DateTime       @updatedAt
+  @@map("inventory")
+}
+
+model InventoryMovement {
+  id        String         @id @default(uuid())
+  variantId String
+  variant   ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  delta     Int
+  reason    String         // INITIAL | RESTOCK | ADJUSTMENT | SALE | RETURN | RESERVE | RELEASE
+  note      String?
+  createdBy String?
+  createdAt DateTime       @default(now())
+  @@index([variantId])
+  @@map("inventory_movements")
 }

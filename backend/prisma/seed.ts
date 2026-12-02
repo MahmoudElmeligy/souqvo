@@ -1,9 +1,9 @@
 import { PrismaClient } from '@prisma/client';
 const prisma = new PrismaClient();
-export const PERMISSIONS = ['roles:read', 'roles:manage', 'users:read', 'users:manage', 'sellers:approve', 'products:moderate', 'orders:read_all', 'finance:manage', 'settings:manage', 'support:handle'];
+export const PERMISSIONS = ['roles:read', 'roles:manage', 'users:read', 'users:manage', 'sellers:approve', 'products:moderate', 'orders:read_all', 'finance:manage', 'settings:manage', 'support:handle', 'products:manage_own'];
 export const ROLE_PERMS: Record<string, string[]> = {
   CUSTOMER: [],
-  SELLER: [],
+  SELLER: ['products:manage_own'],
   SUPER_ADMIN: PERMISSIONS,
   ADMIN: ['roles:read', 'users:read', 'users:manage', 'sellers:approve', 'products:moderate', 'orders:read_all'],
   SUPPORT_AGENT: ['users:read', 'orders:read_all', 'support:handle'],
