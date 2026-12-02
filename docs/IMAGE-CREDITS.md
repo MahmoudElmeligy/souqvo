@@ -153,3 +153,77 @@ Photos are from Unsplash (https://unsplash.com/license) and Pexels (https://www.
 - `whiteboard.jpg` — Walls.io / Unsplash — https://unsplash.com/photos/a-white-board-with-a-bunch-of-stickers-on-it-C5GeaRZp2D4
 - `wifi-router.jpg` — Compare Fibre / Unsplash — https://unsplash.com/photos/white-router-on-white-table-hXVVNB6Qctg
 - `yoga-blocks.jpg` —  / Unsplash — https://unsplash.com/photos/a-yoga-mat-with-two-blocks-on-top-of-it-b8Q5fHBsyik
+- `action-camera.jpg` — Sai Praveen / Unsplash — https://unsplash.com/photos/two-black-gopro-hero-action-cameras-goOeejvvZFE
+- `area-rug.jpg` — Nik Bagherzadegan / Unsplash — https://unsplash.com/photos/intricate-carpet-with-geometric-patterns-and-sunlight-qRfRAxu3tEI
+- `baby-blanket.jpg` — Trung Nhan Tran / Unsplash — https://unsplash.com/photos/a-baby-wrapped-in-a-blanket-on-top-of-a-bed-FY7MrpjjGJA
+- `baby-stroller.jpg` — Sam Jotham Sutharson / Unsplash — https://unsplash.com/photos/a-baby-in-a-stroller-sitting-in-front-of-a-sign-vEmJWGkjG48
+- `bath-towels.jpg` — Puscas Adryan / Unsplash — https://unsplash.com/photos/modern-bathroom-vanity-with-sink-and-mirror-Qy7MWfpXpak
+- `bed-linen.jpg` — Annie Spratt / Unsplash — https://unsplash.com/photos/white-comforter-n3T1gBYgkJo
+- `bed-pillow.jpg` — Zulian Firmansyah / Unsplash — https://unsplash.com/photos/a-bed-with-a-white-cover-and-pillows-on-top-of-it-3AvEi1EoIyM
+- `bird-feeder.jpg` — Mark Timberlake / Unsplash — https://unsplash.com/photos/yellow-and-black-bird-on-brown-and-white-bird-feeder-YXJG6duQfwY
+- `body-lotion.jpg` — Sophie / Unsplash — https://unsplash.com/photos/person-holding-white-and-purple-plastic-bottle-XCoZgF_wT7A
+- `bookshelf.jpg` — Charlotte Peacock / Unsplash — https://unsplash.com/photos/a-wooden-bookcase-filled-with-lots-of-books-Fkj2V3fNczM
+- `camera-tripod.jpg` — Mishaal Zahed / Unsplash — https://unsplash.com/photos/black-and-gray-camera-on-tripod-Z8V8qZWBDsY
+- `cat-bed.jpg` — Jordan Bigelow / Unsplash — https://unsplash.com/photos/brown-tabby-cat-on-brown-and-white-pet-bed-oyvbAAk0p6g
+- `cat-food.jpg` — Syawish Rehman / Unsplash — https://unsplash.com/photos/a-calico-cat-eats-from-a-bowl-outdoors-JtMepC0QyBk
+- `cat-scratcher.jpg` — Mikhail Mamaev / Unsplash — https://unsplash.com/photos/black-cat-sits-on-a-cat-tree-xUjAd9i4Alc
+- `ceramic-mugs.jpg` — Afonso Vieira / Unsplash — https://unsplash.com/photos/a-yellow-and-white-coffee-cup-sitting-on-a-rock-8CrXVJS5EiY
+- `chess-set.jpg` — Callum Mullin / Unsplash — https://unsplash.com/photos/a-chess-board-with-pieces-set-up-for-a-game-9nUvpp2sos4
+- `coffee-grinder.jpg` — Anita Jankovic / Unsplash — https://unsplash.com/photos/brown-and-silver-steel-candle-holder-beside-brown-wooden-stick--_0cAp4mUUE
+- `cookware-set.jpg` — Cooker King / Unsplash — https://unsplash.com/photos/red-and-black-cooking-pot-Lw-FD_k8Zv4
+- `cotton-socks.jpg` — The Happy Toe / Unsplash — https://unsplash.com/photos/a-person-sitting-on-a-set-of-stairs-with-red-socks-D1OFwpugDzk
+- `curtains.jpg` — Mila Albrecht / Unsplash — https://unsplash.com/photos/white-window-curtains-VUu9rAmb9R0
+- `desk-mat.jpg` — Amr Taha™ / Unsplash — https://unsplash.com/photos/a-wooden-desk-topped-with-a-computer-monitor-and-keyboard-HlwfP7WSs7w
+- `dnd-dice.jpg` — Nika Benedictova / Unsplash — https://unsplash.com/photos/white-and-black-dice-on-brown-wooden-table-1k6Kjg15QW8
+- `dog-ball.jpg` — keila Paludo / Unsplash — https://unsplash.com/photos/golden-retriever-running-with-blue-toy-l7DAaP_120g
+- `dog-bed.jpg` — Mikhail Mamaev / Unsplash — https://unsplash.com/photos/black-french-bulldog-resting-on-a-bed-7hSEf7aBHDA
+- `dog-collar.jpg` — Ken Reid / Unsplash — https://unsplash.com/photos/black-dog-with-white-collar-ZRZSmK362Xw
+- `dog-harness.jpg` — Hugo Michael / Unsplash — https://unsplash.com/photos/a-fluffy-dog-wears-a-red-harness-and-leash-6T18N7P7tLg
+- `dog-treats.jpg` — Judy Beth Morris / Unsplash — https://unsplash.com/photos/a-dog-with-a-bone-in-its-mouth-Fbde1_oMI48
+- `dress-shirt.jpg` — Benjamin R. / Unsplash — https://unsplash.com/photos/man-in-blue-and-white-striped-dress-shirt-and-black-pants-KF-q_SGqswg
+- `electric-kettle.jpg` — Moustafa Neamatalla / Unsplash — https://unsplash.com/photos/steaming-kettle-on-a-gas-burner-on-wooden-table-7OnJjoxhh60
+- `electric-toothbrush.jpg` — Goby / Unsplash — https://unsplash.com/photos/four-electric-toothbrushes-zHMpGLOD8nI
+- `external-ssd.jpg` — Boitumelo / Unsplash — https://unsplash.com/photos/a-hard-drive-is-shown-on-a-white-surface-2gjP_aZ2o_I
+- `face-serum.jpg` — Ela De Pure / Unsplash — https://unsplash.com/photos/four-facial-serum-bottles-on-table-7aVcUgVYCRk
+- `football-boots.jpg` — Blake Guidry / Unsplash — https://unsplash.com/photos/pair-of-brown-cleats-on-box-TeR6g8dINRQ
+- `fountain-pen.jpg` — Hayley Maxwell / Unsplash — https://unsplash.com/photos/gold-and-silver-pen-on-brown-envelope-bdvycycdu-M
+- `game-collection.jpg` — Oliver Beer / Unsplash — https://unsplash.com/photos/white-xbox-one-game-controller-ABbtsOGAmZ4
+- `gaming-mousepad.jpg` — The Average Tech Guy / Unsplash — https://unsplash.com/photos/black-cordless-mouse-on-black-mouse-pad-2aHtN7U1Hpo
+- `gaming-pc.jpg` — Venum PC / Unsplash — https://unsplash.com/photos/computer-case-with-glowing-purple-cooling-rz5LOsv_vrs
+- `hair-oil.jpg` — Nurture by Anita / Unsplash — https://unsplash.com/photos/castor-oil-bottle-with-floral-label-ko51vYpV2-g
+- `handheld-console.jpg` — Chawye Hsu / Unsplash — https://unsplash.com/photos/a-nintendo-gameboy-sitting-on-top-of-a-table-f5sp828U-jg
+- `highlighters.jpg` — andrew davies / Unsplash — https://unsplash.com/photos/several-colorful-highlighters-scattered-on-a-surface-DL75KgoK1S8
+- `hijab-scarf.jpg` — aan saputra / Unsplash — https://unsplash.com/photos/woman-wearing-multicolored-hijab-headscarf-and-white-dress-standing-beside-brown-wooden-table-Do7T2p4dhYI
+- `hiking-backpack.jpg` — Davide Sacchet / Unsplash — https://unsplash.com/photos/man-in-black-jacket-and-black-backpack-walking-on-green-grass-field-during-daytime-RYN-kov1lTY
+- `kids-books.jpg` — Sincerely Media / Unsplash — https://unsplash.com/photos/four-childrens-books-on-a-wooden-table-nH29SIxmnxA
+- `knit-sweater.jpg` — la crafter / Unsplash — https://unsplash.com/photos/gray-knit-top-JgDbCod2gg4
+- `laptop-bag.jpg` — Charu Gupta / Unsplash — https://unsplash.com/photos/a-couple-of-bags-sitting-on-top-of-a-set-of-stairs-vf5HkO8Nf0M
+- `leather-wallet.jpg` — Mason Supply / Unsplash — https://unsplash.com/photos/black-leather-bifold-wallet-on-white-surface--lN0HnySy7w
+- `moisturizer.jpg` — Kelsey Curtis / Unsplash — https://unsplash.com/photos/white-cream-smear-on-beige-surface-kD9qprR6HBI
+- `necktie.jpg` — Joseph Bou Chalhoub / Unsplash — https://unsplash.com/photos/a-green-tie-with-white-and-blue-floral-pattern-o7YlQeBL4OM
+- `notebooks.jpg` — Dee / Unsplash — https://unsplash.com/photos/three-assorted-color-books-zDh86SEwSKo
+- `paper-clips.jpg` — Giorgio Trovato / Unsplash — https://unsplash.com/photos/gold-paper-clip-on-gray-surface-em4D72OYIO8
+- `perfume.jpg` — Muhammad Sulyman / Unsplash — https://unsplash.com/photos/a-clear-glass-bottle-with-a-silver-top-MDMrNFnyFQk
+- `phone-case.jpg` — Grysell Alvarez / Unsplash — https://unsplash.com/photos/four-assorted-color-iphone-x-cases-FQXbLmlmvWY
+- `planner.jpg` — My Profit Tutor / Unsplash — https://unsplash.com/photos/a-notepad-with-a-pen-on-top-of-it-9MtxPyV9ss0
+- `plant-pot.jpg` — Matthew Ball / Unsplash — https://unsplash.com/photos/green-plant-in-white-ceramic-pot-2L11W39hDYo
+- `playing-cards.jpg` — Eyestetix Studio / Unsplash — https://unsplash.com/photos/four-of-a-kind-of-playing-cards-with-a-red-heart--kTQitsL0Is
+- `rc-car.jpg` — Kev Mwangi / Unsplash — https://unsplash.com/photos/black-and-red-suv-on-muddy-road-leading-to-body-of-water-HqqoLbVOi7g
+- `retro-console.jpg` — Jonathan Cooper / Unsplash — https://unsplash.com/photos/a-video-game-console-sitting-on-top-of-a-table-dX_Y7f9T2G4
+- `safety-razor.jpg` — Sayan Majhi / Unsplash — https://unsplash.com/photos/a-toothbrush-on-top-of-a-white-cloth-vOeF4zZS8rE
+- `scissors.jpg` — Tessa Edmiston / Unsplash — https://unsplash.com/photos/black-scissor-and-red-lace-LaGaPIayBrc
+- `soccer-ball.jpg` — Md Mahdi / Unsplash — https://unsplash.com/photos/person-in-white-and-red-soccer-jersey-kicking-soccer-ball-lQpFRPrepQ8
+- `sofa-cushions.jpg` — The Design House / Unsplash — https://unsplash.com/photos/modern-living-room-with-white-sofa-and-unique-coffee-table-6YDnQIR8KNg
+- `sports-bottle.jpg` — Grafix Naim / Unsplash — https://unsplash.com/photos/a-bottle-of-water-sitting-on-top-of-a-wooden-table-mCyEy-20Ivs
+- `standing-desk.jpg` — can lee / Unsplash — https://unsplash.com/photos/a-corner-desk-with-a-computer-on-top-of-it-ebH52AnaWsE
+- `sticky-notes.jpg` — NEW DATA SERVICES / Unsplash — https://unsplash.com/photos/wireframes-with-sticky-notes-on-glass-0tSiofevpUs
+- `straw-hat.jpg` — Alexandre Juca / Unsplash — https://unsplash.com/photos/woman-in-straw-hat-walks-on-beach-with-hats-AQ2Rq0WnEcg
+- `studio-microphone.jpg` — Vidak / Unsplash — https://unsplash.com/photos/a-silver-microphone-rests-in-a-wooden-case-Jn3a9RoKM2I
+- `sunscreen.jpg` — Onela Ymeri / Unsplash — https://unsplash.com/photos/a-person-holding-a-bottle-of-sunscreen-in-their-hand-3Uj7ttuo5kk
+- `tablet.jpg` — Lluvia Morales / Unsplash — https://unsplash.com/photos/a-tablet-computer-sitting-on-top-of-a-bed-1GppUFzhT24
+- `treadmill.jpg` — Youcef Chenzer / Unsplash — https://unsplash.com/photos/a-black-and-silver-gun-Zwrrfoh4VSM
+- `trench-coat.jpg` — Dane Moukao / Unsplash — https://unsplash.com/photos/a-woman-in-a-trench-coat-posing-for-a-picture-5vrque5NVHI
+- `wall-mirror.jpg` — Spacejoy / Unsplash — https://unsplash.com/photos/brown-wooden-framed-mirror-on-white-wall-g3KbcDWrBUM
+- `white-tshirt.jpg` — Anomaly / Unsplash — https://unsplash.com/photos/man-wearing-white-crew-neck-t-shirts-WWesmHEgXDs
+- `wireless-mouse.jpg` — Rezwan Ahmed / Unsplash — https://unsplash.com/photos/a-black-computer-mouse-CXznHE1pKxE
+- `wool-scarf.jpg` — Jean-Claude Govender / Unsplash — https://unsplash.com/photos/gray-scarf-dhE4Cwpy-5s

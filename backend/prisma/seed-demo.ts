@@ -9,6 +9,7 @@ import credits from './credits.json';
 import { seedRbac } from './seed';
 import { seedCatalog2 } from './seed-catalog2';
 import { seedCatalog3 } from './seed-catalog3';
+import { seedCatalog4 } from './seed-catalog4';
 const prisma = new PrismaClient();
 const DEMO_PW = 'Demo@12345';
 const cr = credits as Record<string, { photographer: string; url: string }>;
@@ -29,8 +30,8 @@ async function main() {
   }
   await user('customer@souqvo.demo', 'عميل تجريبي', 'CUSTOMER');
   const stores = [
-    { email: 'seller1@souqvo.demo', name: 'متجر التقنية', slug: 'tech-demo', rate: 10, desc: 'كل ما يخص التقنية: إلكترونيات وملحقاتها ومعدات القيمنج. (بيانات تجريبية)' },
-    { email: 'seller2@souqvo.demo', name: 'متجر الحياة', slug: 'life-demo', rate: 12, desc: 'أزياء ومستلزمات المنزل والرياضة والجمال ليومك كله. (بيانات تجريبية)' },
+    { email: 'seller1@souqvo.demo', name: 'متجر التقنية', slug: 'tech-demo', rate: 10, desc: 'كل ما يخص التقنية: إلكترونيات وملحقاتها ومعدات القيمنج.' },
+    { email: 'seller2@souqvo.demo', name: 'متجر الحياة', slug: 'life-demo', rate: 12, desc: 'أزياء ومستلزمات المنزل والرياضة والجمال ليومك كله.' },
   ];
   const sellers: Record<string, string> = {};
   for (const s of stores) {
@@ -56,35 +57,35 @@ async function main() {
   // Third seller so the marketplace really is multi-vendor.
   {
     const u3 = await user('seller3@souqvo.demo', 'متجر روزا', 'SELLER');
-    const sel3 = await prisma.seller.upsert({ where: { userId: u3.id }, update: {}, create: { userId: u3.id, businessName: 'متجر روزا', status: 'APPROVED', approvedAt: new Date(), commissionRate: 15, store: { create: { name: 'متجر روزا', slug: 'rosa-demo', description: 'أحدث صيحات الأزياء النسائية والإكسسوارات. (بيانات تجريبية)' } } } });
-    await prisma.store.update({ where: { slug: 'rosa-demo' }, data: { description: 'أحدث صيحات الأزياء النسائية والإكسسوارات. (بيانات تجريبية)' } });
+    const sel3 = await prisma.seller.upsert({ where: { userId: u3.id }, update: {}, create: { userId: u3.id, businessName: 'متجر روزا', status: 'APPROVED', approvedAt: new Date(), commissionRate: 15, store: { create: { name: 'متجر روزا', slug: 'rosa-demo', description: 'أحدث صيحات الأزياء النسائية والإكسسوارات.' } } } });
+    await prisma.store.update({ where: { slug: 'rosa-demo' }, data: { description: 'أحدث صيحات الأزياء النسائية والإكسسوارات.' } });
     sellers['rosa-demo'] = sel3.id;
   }
   const P = [
-    { s: 'tech-demo', c: 'electronics', b: 'soundly', slug: 'wireless-headphones', name: 'سماعات لاسلكية Soundly', img: 'p-headphones', desc: 'سماعات بلوتوث بعزل ضوضاء وبطارية تدوم 30 ساعة. (بيانات تجريبية)', v: [['Black', 1899, 25], ['White', 1949, 12]] },
-    { s: 'tech-demo', c: 'electronics', b: 'soundly', slug: 'smart-watch', name: 'ساعة ذكية Soundly', img: 'p-smartwatch', desc: 'ساعة ذكية لتتبع النشاط والنوم مع شاشة AMOLED. (بيانات تجريبية)', v: [['44mm', 2450, 15]] },
-    { s: 'life-demo', c: 'fashion', b: 'urbanstep', slug: 'white-sneakers', name: 'حذاء رياضي أبيض UrbanStep', img: 'p-sneakers', desc: 'حذاء خفيف ومريح للاستخدام اليومي. (بيانات تجريبية)', v: [['42', 1250, 10], ['43', 1250, 8], ['44', 1250, 0]] },
-    { s: 'life-demo', c: 'fashion', b: null, slug: 'sunglasses', name: 'نظارة شمسية عصرية', img: 'p-sunglasses', desc: 'عدسات بحماية UV400. (بيانات تجريبية)', v: [['Black', 640, 30]] },
-    { s: 'life-demo', c: 'home', b: 'brewmate', slug: 'espresso-machine', name: 'ماكينة إسبريسو BrewMate', img: 'p-coffee', desc: 'ماكينة قهوة بضغط 15 بار. (بيانات تجريبية)', v: [['Steel', 3200, 6]] },
-    { s: 'life-demo', c: 'sports', b: 'flexa', slug: 'yoga-mat', name: 'سجادة يوجا Flexa', img: 'p-yoga', desc: 'سجادة مانعة للانزلاق بسمك 6 مم. (بيانات تجريبية)', v: [['Teal', 380, 40]] },
-    { s: 'tech-demo', c: 'electronics', b: 'voltcore', slug: 'wireless-earbuds', name: 'سماعات أذن لاسلكية VoltCore', img: 'p-earbuds', desc: 'سماعات أذن صغيرة بعلبة شحن وصوت نقي. (بيانات تجريبية)', v: [['White', 990, 30], ['Black', 990, 22]] },
-    { s: 'tech-demo', c: 'electronics', b: 'voltcore', slug: 'bluetooth-speaker', name: 'مكبر صوت محمول VoltCore', img: 'p-speaker', desc: 'مكبر صوت بلوتوث مقاوم للرذاذ، يعمل 20 ساعة. (بيانات تجريبية)', v: [['Black', 1450, 18]] },
-    { s: 'tech-demo', c: 'electronics', b: 'lenscraft', slug: 'dslr-camera', name: 'كاميرا رقمية LensCraft', img: 'p-camera', desc: 'كاميرا DSLR بعدسة 18-55مم للمبتدئين والمحترفين. (بيانات تجريبية)', v: [['Kit 18-55', 18900, 4]] },
-    { s: 'tech-demo', c: 'electronics', b: null, slug: 'ultrabook-laptop', name: 'لابتوب خفيف 14 بوصة', img: 'p-laptop', desc: 'لابتوب خفيف للعمل والدراسة ببطارية تدوم طوال اليوم. (بيانات تجريبية)', v: [['8GB/256GB', 24500, 7], ['16GB/512GB', 29900, 3]] },
-    { s: 'tech-demo', c: 'electronics', b: 'soundly', slug: 'classic-watch', name: 'ساعة يد كلاسيكية', img: 'p-watch', desc: 'ساعة أنيقة بسوار جلد وحركة كوارتز يابانية. (بيانات تجريبية)', v: [['Brown', 2100, 9]] },
-    { s: 'life-demo', c: 'fashion', b: 'urbanstep', slug: 'leather-backpack', name: 'حقيبة ظهر جلدية', img: 'p-backpack', desc: 'حقيبة جلد طبيعي بجيب للابتوب 15 بوصة. (بيانات تجريبية)', v: [['Brown', 1750, 12]] },
-    { s: 'life-demo', c: 'fashion', b: 'denimandco', slug: 'basic-white-tshirt', name: 'تيشيرت أبيض أساسي', img: 'p-tshirt', desc: 'قطن 100% بقصّة مريحة. (بيانات تجريبية)', v: [['M', 350, 50], ['L', 350, 45], ['XL', 350, 30]] },
-    { s: 'rosa-demo', c: 'fashion', b: null, slug: 'summer-dress', name: 'فستان صيفي', img: 'p-dress', desc: 'فستان خفيف بألوان صيفية. (بيانات تجريبية)', v: [['S', 890, 8], ['M', 890, 10]] },
-    { s: 'life-demo', c: 'sports', b: 'urbanstep', slug: 'running-shoes', name: 'حذاء جري UrbanStep', img: 'p-runners', desc: 'حذاء جري بنعل مرن وامتصاص صدمات. (بيانات تجريبية)', v: [['41', 1650, 14], ['42', 1650, 11], ['43', 1650, 9]] },
-    { s: 'life-demo', c: 'home', b: 'brewmate', slug: 'frying-pan', name: 'مقلاة غير لاصقة BrewMate', img: 'p-pan', desc: 'مقلاة 28 سم بطلاء غير لاصق وقاعدة حثّية. (بيانات تجريبية)', v: [['28cm', 620, 20]] },
-    { s: 'life-demo', c: 'home', b: 'casanour', slug: 'ceramic-dinner-set', name: 'طقم أطباق سيراميك', img: 'p-plates', desc: 'طقم 12 قطعة بتصميم هادئ. (بيانات تجريبية)', v: [['12 pcs', 1150, 15]] },
-    { s: 'life-demo', c: 'home', b: 'casanour', slug: 'table-lamp', name: 'مصباح طاولة', img: 'p-lamp', desc: 'إضاءة دافئة بقاعدة خشبية. (بيانات تجريبية)', v: [['Beige', 540, 25]] },
-    { s: 'life-demo', c: 'home', b: 'casanour', slug: 'cotton-bedding', name: 'طقم مفارش قطن', img: 'p-bedding', desc: 'مفارش قطن 400 غرزة لسرير كينج. (بيانات تجريبية)', v: [['King', 1490, 13]] },
-    { s: 'life-demo', c: 'sports', b: 'fitpro', slug: 'dumbbell-pair', name: 'زوج دامبل FitPro', img: 'p-dumbbells', desc: 'دامبل مطاطي 2×10 كجم. (بيانات تجريبية)', v: [['2x10kg', 1200, 16]] },
-    { s: 'life-demo', c: 'sports', b: 'fitpro', slug: 'football', name: 'كرة قدم FitPro', img: 'p-football', desc: 'كرة مقاس 5 للملاعب العشبية. (بيانات تجريبية)', v: [['Size 5', 450, 35]] },
-    { s: 'rosa-demo', c: 'beauty', b: 'glowlab', slug: 'moisturizer-cream', name: 'كريم ترطيب GlowLab', img: 'p-cream', desc: 'كريم ترطيب يومي بالهيالورونيك. (بيانات تجريبية)', v: [['50ml', 420, 28]] },
-    { s: 'rosa-demo', c: 'beauty', b: 'glowlab', slug: 'floral-perfume', name: 'عطر زهري GlowLab', img: 'p-perfume', desc: 'عطر زهري ناعم يدوم طويلاً. (بيانات تجريبية)', v: [['100ml', 1350, 12]] },
-    { s: 'rosa-demo', c: 'beauty', b: null, slug: 'matte-lipstick-set', name: 'طقم أحمر شفاه مات', img: 'p-lipstick', desc: 'ثلاث درجات مات طويلة الثبات. (بيانات تجريبية)', v: [['Set of 3', 380, 20]] },
+    { s: 'tech-demo', c: 'electronics', b: 'soundly', slug: 'wireless-headphones', name: 'سماعات لاسلكية Soundly', img: 'p-headphones', desc: 'سماعات بلوتوث بعزل ضوضاء وبطارية تدوم 30 ساعة.', v: [['Black', 1899, 25], ['White', 1949, 12]] },
+    { s: 'tech-demo', c: 'electronics', b: 'soundly', slug: 'smart-watch', name: 'ساعة ذكية Soundly', img: 'p-smartwatch', desc: 'ساعة ذكية لتتبع النشاط والنوم مع شاشة AMOLED.', v: [['44mm', 2450, 15]] },
+    { s: 'life-demo', c: 'fashion', b: 'urbanstep', slug: 'white-sneakers', name: 'حذاء رياضي أبيض UrbanStep', img: 'p-sneakers', desc: 'حذاء خفيف ومريح للاستخدام اليومي.', v: [['42', 1250, 10], ['43', 1250, 8], ['44', 1250, 0]] },
+    { s: 'life-demo', c: 'fashion', b: null, slug: 'sunglasses', name: 'نظارة شمسية عصرية', img: 'p-sunglasses', desc: 'عدسات بحماية UV400.', v: [['Black', 640, 30]] },
+    { s: 'life-demo', c: 'home', b: 'brewmate', slug: 'espresso-machine', name: 'ماكينة إسبريسو BrewMate', img: 'p-coffee', desc: 'ماكينة قهوة بضغط 15 بار.', v: [['Steel', 3200, 6]] },
+    { s: 'life-demo', c: 'sports', b: 'flexa', slug: 'yoga-mat', name: 'سجادة يوجا Flexa', img: 'p-yoga', desc: 'سجادة مانعة للانزلاق بسمك 6 مم.', v: [['Teal', 380, 40]] },
+    { s: 'tech-demo', c: 'electronics', b: 'voltcore', slug: 'wireless-earbuds', name: 'سماعات أذن لاسلكية VoltCore', img: 'p-earbuds', desc: 'سماعات أذن صغيرة بعلبة شحن وصوت نقي.', v: [['White', 990, 30], ['Black', 990, 22]] },
+    { s: 'tech-demo', c: 'electronics', b: 'voltcore', slug: 'bluetooth-speaker', name: 'مكبر صوت محمول VoltCore', img: 'p-speaker', desc: 'مكبر صوت بلوتوث مقاوم للرذاذ، يعمل 20 ساعة.', v: [['Black', 1450, 18]] },
+    { s: 'tech-demo', c: 'electronics', b: 'lenscraft', slug: 'dslr-camera', name: 'كاميرا رقمية LensCraft', img: 'p-camera', desc: 'كاميرا DSLR بعدسة 18-55مم للمبتدئين والمحترفين.', v: [['Kit 18-55', 18900, 4]] },
+    { s: 'tech-demo', c: 'electronics', b: null, slug: 'ultrabook-laptop', name: 'لابتوب خفيف 14 بوصة', img: 'p-laptop', desc: 'لابتوب خفيف للعمل والدراسة ببطارية تدوم طوال اليوم.', v: [['8GB/256GB', 24500, 7], ['16GB/512GB', 29900, 3]] },
+    { s: 'tech-demo', c: 'electronics', b: 'soundly', slug: 'classic-watch', name: 'ساعة يد كلاسيكية', img: 'p-watch', desc: 'ساعة أنيقة بسوار جلد وحركة كوارتز يابانية.', v: [['Brown', 2100, 9]] },
+    { s: 'life-demo', c: 'fashion', b: 'urbanstep', slug: 'leather-backpack', name: 'حقيبة ظهر جلدية', img: 'p-backpack', desc: 'حقيبة جلد طبيعي بجيب للابتوب 15 بوصة.', v: [['Brown', 1750, 12]] },
+    { s: 'life-demo', c: 'fashion', b: 'denimandco', slug: 'basic-white-tshirt', name: 'تيشيرت أبيض أساسي', img: 'p-tshirt', desc: 'قطن 100% بقصّة مريحة.', v: [['M', 350, 50], ['L', 350, 45], ['XL', 350, 30]] },
+    { s: 'rosa-demo', c: 'fashion', b: null, slug: 'summer-dress', name: 'فستان صيفي', img: 'p-dress', desc: 'فستان خفيف بألوان صيفية.', v: [['S', 890, 8], ['M', 890, 10]] },
+    { s: 'life-demo', c: 'sports', b: 'urbanstep', slug: 'running-shoes', name: 'حذاء جري UrbanStep', img: 'p-runners', desc: 'حذاء جري بنعل مرن وامتصاص صدمات.', v: [['41', 1650, 14], ['42', 1650, 11], ['43', 1650, 9]] },
+    { s: 'life-demo', c: 'home', b: 'brewmate', slug: 'frying-pan', name: 'مقلاة غير لاصقة BrewMate', img: 'p-pan', desc: 'مقلاة 28 سم بطلاء غير لاصق وقاعدة حثّية.', v: [['28cm', 620, 20]] },
+    { s: 'life-demo', c: 'home', b: 'casanour', slug: 'ceramic-dinner-set', name: 'طقم أطباق سيراميك', img: 'p-plates', desc: 'طقم 12 قطعة بتصميم هادئ.', v: [['12 pcs', 1150, 15]] },
+    { s: 'life-demo', c: 'home', b: 'casanour', slug: 'table-lamp', name: 'مصباح طاولة', img: 'p-lamp', desc: 'إضاءة دافئة بقاعدة خشبية.', v: [['Beige', 540, 25]] },
+    { s: 'life-demo', c: 'home', b: 'casanour', slug: 'cotton-bedding', name: 'طقم مفارش قطن', img: 'p-bedding', desc: 'مفارش قطن 400 غرزة لسرير كينج.', v: [['King', 1490, 13]] },
+    { s: 'life-demo', c: 'sports', b: 'fitpro', slug: 'dumbbell-pair', name: 'زوج دامبل FitPro', img: 'p-dumbbells', desc: 'دامبل مطاطي 2×10 كجم.', v: [['2x10kg', 1200, 16]] },
+    { s: 'life-demo', c: 'sports', b: 'fitpro', slug: 'football', name: 'كرة قدم FitPro', img: 'p-football', desc: 'كرة مقاس 5 للملاعب العشبية.', v: [['Size 5', 450, 35]] },
+    { s: 'rosa-demo', c: 'beauty', b: 'glowlab', slug: 'moisturizer-cream', name: 'كريم ترطيب GlowLab', img: 'p-cream', desc: 'كريم ترطيب يومي بالهيالورونيك.', v: [['50ml', 420, 28]] },
+    { s: 'rosa-demo', c: 'beauty', b: 'glowlab', slug: 'floral-perfume', name: 'عطر زهري GlowLab', img: 'p-perfume', desc: 'عطر زهري ناعم يدوم طويلاً.', v: [['100ml', 1350, 12]] },
+    { s: 'rosa-demo', c: 'beauty', b: null, slug: 'matte-lipstick-set', name: 'طقم أحمر شفاه مات', img: 'p-lipstick', desc: 'ثلاث درجات مات طويلة الثبات.', v: [['Set of 3', 380, 20]] },
   ];
   for (const p of P) {
     if (await prisma.product.findUnique({ where: { slug: p.slug } })) continue;
@@ -96,7 +97,9 @@ async function main() {
   }
   await seedCatalog2();
   await seedCatalog3();
-  await prisma.$executeRaw`UPDATE "Product" SET description = replace(description, ' (بيانات تجريبية)', '') WHERE description LIKE '%(بيانات تجريبية)%';
+  await seedCatalog4();
+  await prisma.$executeRaw`UPDATE products SET description = replace(description, ' (بيانات تجريبية)', '') WHERE description LIKE '%(بيانات تجريبية)%'`;
+  await prisma.$executeRaw`UPDATE stores SET description = replace(description, ' (بيانات تجريبية)', '') WHERE description LIKE '%(بيانات تجريبية)%'`;
   await seedHistory();
   console.log('demo seed done');
 }

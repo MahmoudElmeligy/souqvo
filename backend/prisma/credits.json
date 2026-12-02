@@ -602,5 +602,301 @@
   "coloring-books": {
     "photographer": "",
     "url": "https://unsplash.com/photos/coloring-pencils-on-notebook-lI1z94nf0RM"
+  },
+  "wireless-mouse": {
+    "photographer": "Rezwan Ahmed",
+    "url": "https://unsplash.com/photos/a-black-computer-mouse-CXznHE1pKxE"
+  },
+  "tablet": {
+    "photographer": "Lluvia Morales",
+    "url": "https://unsplash.com/photos/a-tablet-computer-sitting-on-top-of-a-bed-1GppUFzhT24"
+  },
+  "external-ssd": {
+    "photographer": "Boitumelo",
+    "url": "https://unsplash.com/photos/a-hard-drive-is-shown-on-a-white-surface-2gjP_aZ2o_I"
+  },
+  "action-camera": {
+    "photographer": "Sai Praveen",
+    "url": "https://unsplash.com/photos/two-black-gopro-hero-action-cameras-goOeejvvZFE"
+  },
+  "camera-tripod": {
+    "photographer": "Mishaal Zahed",
+    "url": "https://unsplash.com/photos/black-and-gray-camera-on-tripod-Z8V8qZWBDsY"
+  },
+  "studio-microphone": {
+    "photographer": "Vidak",
+    "url": "https://unsplash.com/photos/a-silver-microphone-rests-in-a-wooden-case-Jn3a9RoKM2I"
+  },
+  "gaming-mousepad": {
+    "photographer": "The Average Tech Guy",
+    "url": "https://unsplash.com/photos/black-cordless-mouse-on-black-mouse-pad-2aHtN7U1Hpo"
+  },
+  "handheld-console": {
+    "photographer": "Chawye Hsu",
+    "url": "https://unsplash.com/photos/a-nintendo-gameboy-sitting-on-top-of-a-table-f5sp828U-jg"
+  },
+  "retro-console": {
+    "photographer": "Jonathan Cooper",
+    "url": "https://unsplash.com/photos/a-video-game-console-sitting-on-top-of-a-table-dX_Y7f9T2G4"
+  },
+  "chess-set": {
+    "photographer": "Callum Mullin",
+    "url": "https://unsplash.com/photos/a-chess-board-with-pieces-set-up-for-a-game-9nUvpp2sos4"
+  },
+  "playing-cards": {
+    "photographer": "Eyestetix Studio",
+    "url": "https://unsplash.com/photos/four-of-a-kind-of-playing-cards-with-a-red-heart--kTQitsL0Is"
+  },
+  "dnd-dice": {
+    "photographer": "Nika Benedictova",
+    "url": "https://unsplash.com/photos/white-and-black-dice-on-brown-wooden-table-1k6Kjg15QW8"
+  },
+  "gaming-pc": {
+    "photographer": "Venum PC",
+    "url": "https://unsplash.com/photos/computer-case-with-glowing-purple-cooling-rz5LOsv_vrs"
+  },
+  "white-tshirt": {
+    "photographer": "Anomaly",
+    "url": "https://unsplash.com/photos/man-wearing-white-crew-neck-t-shirts-WWesmHEgXDs"
+  },
+  "wool-scarf": {
+    "photographer": "Jean-Claude Govender",
+    "url": "https://unsplash.com/photos/gray-scarf-dhE4Cwpy-5s"
+  },
+  "leather-wallet": {
+    "photographer": "Mason Supply",
+    "url": "https://unsplash.com/photos/black-leather-bifold-wallet-on-white-surface--lN0HnySy7w"
+  },
+  "cotton-socks": {
+    "photographer": "The Happy Toe",
+    "url": "https://unsplash.com/photos/a-person-sitting-on-a-set-of-stairs-with-red-socks-D1OFwpugDzk"
+  },
+  "dress-shirt": {
+    "photographer": "Benjamin R.",
+    "url": "https://unsplash.com/photos/man-in-blue-and-white-striped-dress-shirt-and-black-pants-KF-q_SGqswg"
+  },
+  "knit-sweater": {
+    "photographer": "la crafter",
+    "url": "https://unsplash.com/photos/gray-knit-top-JgDbCod2gg4"
+  },
+  "hijab-scarf": {
+    "photographer": "aan saputra",
+    "url": "https://unsplash.com/photos/woman-wearing-multicolored-hijab-headscarf-and-white-dress-standing-beside-brown-wooden-table-Do7T2p4dhYI"
+  },
+  "bed-pillow": {
+    "photographer": "Zulian Firmansyah",
+    "url": "https://unsplash.com/photos/a-bed-with-a-white-cover-and-pillows-on-top-of-it-3AvEi1EoIyM"
+  },
+  "curtains": {
+    "photographer": "Mila Albrecht",
+    "url": "https://unsplash.com/photos/white-window-curtains-VUu9rAmb9R0"
+  },
+  "area-rug": {
+    "photographer": "Nik Bagherzadegan",
+    "url": "https://unsplash.com/photos/intricate-carpet-with-geometric-patterns-and-sunlight-qRfRAxu3tEI"
+  },
+  "ceramic-mugs": {
+    "photographer": "Afonso Vieira",
+    "url": "https://unsplash.com/photos/a-yellow-and-white-coffee-cup-sitting-on-a-rock-8CrXVJS5EiY"
+  },
+  "electric-kettle": {
+    "photographer": "Moustafa Neamatalla",
+    "url": "https://unsplash.com/photos/steaming-kettle-on-a-gas-burner-on-wooden-table-7OnJjoxhh60"
+  },
+  "bed-linen": {
+    "photographer": "Annie Spratt",
+    "url": "https://unsplash.com/photos/white-comforter-n3T1gBYgkJo"
+  },
+  "wall-mirror": {
+    "photographer": "Spacejoy",
+    "url": "https://unsplash.com/photos/brown-wooden-framed-mirror-on-white-wall-g3KbcDWrBUM"
+  },
+  "plant-pot": {
+    "photographer": "Matthew Ball",
+    "url": "https://unsplash.com/photos/green-plant-in-white-ceramic-pot-2L11W39hDYo"
+  },
+  "bath-towels": {
+    "photographer": "Puscas Adryan",
+    "url": "https://unsplash.com/photos/modern-bathroom-vanity-with-sink-and-mirror-Qy7MWfpXpak"
+  },
+  "baby-stroller": {
+    "photographer": "Sam Jotham Sutharson",
+    "url": "https://unsplash.com/photos/a-baby-in-a-stroller-sitting-in-front-of-a-sign-vEmJWGkjG48"
+  },
+  "rc-car": {
+    "photographer": "Kev Mwangi",
+    "url": "https://unsplash.com/photos/black-and-red-suv-on-muddy-road-leading-to-body-of-water-HqqoLbVOi7g"
+  },
+  "kids-books": {
+    "photographer": "Sincerely Media",
+    "url": "https://unsplash.com/photos/four-childrens-books-on-a-wooden-table-nH29SIxmnxA"
+  },
+  "notebooks": {
+    "photographer": "Dee",
+    "url": "https://unsplash.com/photos/three-assorted-color-books-zDh86SEwSKo"
+  },
+  "standing-desk": {
+    "photographer": "can lee",
+    "url": "https://unsplash.com/photos/a-corner-desk-with-a-computer-on-top-of-it-ebH52AnaWsE"
+  },
+  "highlighters": {
+    "photographer": "andrew davies",
+    "url": "https://unsplash.com/photos/several-colorful-highlighters-scattered-on-a-surface-DL75KgoK1S8"
+  },
+  "sticky-notes": {
+    "photographer": "NEW DATA SERVICES",
+    "url": "https://unsplash.com/photos/wireframes-with-sticky-notes-on-glass-0tSiofevpUs"
+  },
+  "planner": {
+    "photographer": "My Profit Tutor",
+    "url": "https://unsplash.com/photos/a-notepad-with-a-pen-on-top-of-it-9MtxPyV9ss0"
+  },
+  "fountain-pen": {
+    "photographer": "Hayley Maxwell",
+    "url": "https://unsplash.com/photos/gold-and-silver-pen-on-brown-envelope-bdvycycdu-M"
+  },
+  "desk-mat": {
+    "photographer": "Amr Taha™",
+    "url": "https://unsplash.com/photos/a-wooden-desk-topped-with-a-computer-monitor-and-keyboard-HlwfP7WSs7w"
+  },
+  "soccer-ball": {
+    "photographer": "Md Mahdi",
+    "url": "https://unsplash.com/photos/person-in-white-and-red-soccer-jersey-kicking-soccer-ball-lQpFRPrepQ8"
+  },
+  "hiking-backpack": {
+    "photographer": "Davide Sacchet",
+    "url": "https://unsplash.com/photos/man-in-black-jacket-and-black-backpack-walking-on-green-grass-field-during-daytime-RYN-kov1lTY"
+  },
+  "perfume": {
+    "photographer": "Muhammad Sulyman",
+    "url": "https://unsplash.com/photos/a-clear-glass-bottle-with-a-silver-top-MDMrNFnyFQk"
+  },
+  "moisturizer": {
+    "photographer": "Kelsey Curtis",
+    "url": "https://unsplash.com/photos/white-cream-smear-on-beige-surface-kD9qprR6HBI"
+  },
+  "sunscreen": {
+    "photographer": "Onela Ymeri",
+    "url": "https://unsplash.com/photos/a-person-holding-a-bottle-of-sunscreen-in-their-hand-3Uj7ttuo5kk"
+  },
+  "body-lotion": {
+    "photographer": "Sophie",
+    "url": "https://unsplash.com/photos/person-holding-white-and-purple-plastic-bottle-XCoZgF_wT7A"
+  },
+  "hair-oil": {
+    "photographer": "Nurture by Anita",
+    "url": "https://unsplash.com/photos/castor-oil-bottle-with-floral-label-ko51vYpV2-g"
+  },
+  "cat-food": {
+    "photographer": "Syawish Rehman",
+    "url": "https://unsplash.com/photos/a-calico-cat-eats-from-a-bowl-outdoors-JtMepC0QyBk"
+  },
+  "dog-collar": {
+    "photographer": "Ken Reid",
+    "url": "https://unsplash.com/photos/black-dog-with-white-collar-ZRZSmK362Xw"
+  },
+  "cat-scratcher": {
+    "photographer": "Mikhail Mamaev",
+    "url": "https://unsplash.com/photos/black-cat-sits-on-a-cat-tree-xUjAd9i4Alc"
+  },
+  "dog-treats": {
+    "photographer": "Judy Beth Morris",
+    "url": "https://unsplash.com/photos/a-dog-with-a-bone-in-its-mouth-Fbde1_oMI48"
+  },
+  "bird-feeder": {
+    "photographer": "Mark Timberlake",
+    "url": "https://unsplash.com/photos/yellow-and-black-bird-on-brown-and-white-bird-feeder-YXJG6duQfwY"
+  },
+  "dog-harness": {
+    "photographer": "Hugo Michael",
+    "url": "https://unsplash.com/photos/a-fluffy-dog-wears-a-red-harness-and-leash-6T18N7P7tLg"
+  },
+  "laptop-bag": {
+    "photographer": "Charu Gupta",
+    "url": "https://unsplash.com/photos/a-couple-of-bags-sitting-on-top-of-a-set-of-stairs-vf5HkO8Nf0M"
+  },
+  "phone-case": {
+    "photographer": "Grysell Alvarez",
+    "url": "https://unsplash.com/photos/four-assorted-color-iphone-x-cases-FQXbLmlmvWY"
+  },
+  "trench-coat": {
+    "photographer": "Dane Moukao",
+    "url": "https://unsplash.com/photos/a-woman-in-a-trench-coat-posing-for-a-picture-5vrque5NVHI"
+  },
+  "straw-hat": {
+    "photographer": "Alexandre Juca",
+    "url": "https://unsplash.com/photos/woman-in-straw-hat-walks-on-beach-with-hats-AQ2Rq0WnEcg"
+  },
+  "coffee-grinder": {
+    "photographer": "Anita Jankovic",
+    "url": "https://unsplash.com/photos/brown-and-silver-steel-candle-holder-beside-brown-wooden-stick--_0cAp4mUUE"
+  },
+  "bookshelf": {
+    "photographer": "Charlotte Peacock",
+    "url": "https://unsplash.com/photos/a-wooden-bookcase-filled-with-lots-of-books-Fkj2V3fNczM"
+  },
+  "sofa-cushions": {
+    "photographer": "The Design House",
+    "url": "https://unsplash.com/photos/modern-living-room-with-white-sofa-and-unique-coffee-table-6YDnQIR8KNg"
+  },
+  "cookware-set": {
+    "photographer": "Cooker King",
+    "url": "https://unsplash.com/photos/red-and-black-cooking-pot-Lw-FD_k8Zv4"
+  },
+  "paper-clips": {
+    "photographer": "Giorgio Trovato",
+    "url": "https://unsplash.com/photos/gold-paper-clip-on-gray-surface-em4D72OYIO8"
+  },
+  "scissors": {
+    "photographer": "Tessa Edmiston",
+    "url": "https://unsplash.com/photos/black-scissor-and-red-lace-LaGaPIayBrc"
+  },
+  "sports-bottle": {
+    "photographer": "Grafix Naim",
+    "url": "https://unsplash.com/photos/a-bottle-of-water-sitting-on-top-of-a-wooden-table-mCyEy-20Ivs"
+  },
+  "safety-razor": {
+    "photographer": "Sayan Majhi",
+    "url": "https://unsplash.com/photos/a-toothbrush-on-top-of-a-white-cloth-vOeF4zZS8rE"
+  },
+  "electric-toothbrush": {
+    "photographer": "Goby",
+    "url": "https://unsplash.com/photos/four-electric-toothbrushes-zHMpGLOD8nI"
+  },
+  "face-serum": {
+    "photographer": "Ela De Pure",
+    "url": "https://unsplash.com/photos/four-facial-serum-bottles-on-table-7aVcUgVYCRk"
+  },
+  "dog-ball": {
+    "photographer": "keila Paludo",
+    "url": "https://unsplash.com/photos/golden-retriever-running-with-blue-toy-l7DAaP_120g"
+  },
+  "cat-bed": {
+    "photographer": "Jordan Bigelow",
+    "url": "https://unsplash.com/photos/brown-tabby-cat-on-brown-and-white-pet-bed-oyvbAAk0p6g"
+  },
+  "baby-blanket": {
+    "photographer": "Trung Nhan Tran",
+    "url": "https://unsplash.com/photos/a-baby-wrapped-in-a-blanket-on-top-of-a-bed-FY7MrpjjGJA"
+  },
+  "dog-bed": {
+    "photographer": "Mikhail Mamaev",
+    "url": "https://unsplash.com/photos/black-french-bulldog-resting-on-a-bed-7hSEf7aBHDA"
+  },
+  "football-boots": {
+    "photographer": "Blake Guidry",
+    "url": "https://unsplash.com/photos/pair-of-brown-cleats-on-box-TeR6g8dINRQ"
+  },
+  "game-collection": {
+    "photographer": "Oliver Beer",
+    "url": "https://unsplash.com/photos/white-xbox-one-game-controller-ABbtsOGAmZ4"
+  },
+  "necktie": {
+    "photographer": "Joseph Bou Chalhoub",
+    "url": "https://unsplash.com/photos/a-green-tie-with-white-and-blue-floral-pattern-o7YlQeBL4OM"
+  },
+  "treadmill": {
+    "photographer": "Youcef Chenzer",
+    "url": "https://unsplash.com/photos/a-black-and-silver-gun-Zwrrfoh4VSM"
   }
 }
