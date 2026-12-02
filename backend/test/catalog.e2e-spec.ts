@@ -202,4 +202,17 @@ describe('Search (phase 5)', () => {
     const r = await http.get(`${api}/products`).query({ q: "'; DROP TABLE products; --" }).expect(200);
     expect(r.body.total).toBe(0); expect((await http.get(`${api}/products`)).body.total).toBe(3);
   });
+  it('public stores list and storefront: approved sellers only, approved products counted', async () => {
+    const list = (await http.get(`${api}/stores`).expect(200)).body;
+    const s = list.find((x: any) => x.slug === 'srch-store');
+    expect(s).toBeTruthy(); expect(s.products).toBe(3); // d1 draft excluded
+    const one = (await http.get(`${api}/stores/srch-store`).expect(200)).body;
+    expect(one.store.slug).toBe('srch-store');
+    expect(one.products.map((p: any) => p.slug).sort()).toEqual(['c1', 'h1', 'h2']);
+    await http.get(`${api}/stores/nope`).expect(404);
+  });
+  it('brands carry approved-product counts', async () => {
+    const brands = (await http.get(`${api}/brands`).expect(200)).body;
+    expect(brands.find((b: any) => b.slug === 'sonic').products).toBe(2); // h1, h2; draft d1 excluded
+  });
 });

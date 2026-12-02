@@ -19,7 +19,9 @@ const dict = {
     couponsadmin: 'الكوبونات', code: 'الكود', kind: 'النوع', value: 'القيمة', PERCENT: 'نسبة %', FIXED: 'مبلغ ثابت', minsub: 'أقل مجموع', maxuses: 'أقصى استخدام', active: 'مفعّل', createcoupon: 'إنشاء كوبون', used: 'مستخدم',
     returnsadmin: 'طلبات الإرجاع', ticketsadmin: 'تذاكر الدعم', audit: 'سجل المراجعة', action: 'الإجراء', reviewsadmin: 'مراجعة التقييمات', close: 'إغلاق', answer: 'رد',
     myreturns: 'طلبات الإرجاع', nowish: 'المفضلة فارغة', nocompare: 'أضف منتجات للمقارنة من صفحة المنتج', price: 'السعر', product: 'المنتج', availability: 'التوفر', category: 'القسم', sellerf: 'البائع', myaccount: 'حسابي',
-    deals: 'الخصومات', off: 'خصم', dealsub: 'أفضل العروض والتخفيضات الحالية', dealends: 'لفترة محدودة' },
+    deals: 'الخصومات', off: 'خصم', dealsub: 'أفضل العروض والتخفيضات الحالية', dealends: 'لفترة محدودة',
+    brands: 'الماركات', shopby: 'تسوّق حسب الماركة', productcount: 'منتج', stores: 'المتاجر', nostores: 'لا توجد متاجر بعد', visitstore: 'زيارة المتجر',
+    hero_gaming_t: 'كل معدات القيمنج في مكان واحد', hero_gaming_c: 'اكتشف القسم', hero_fashion_t: 'أزياء لكل يوم وكل مناسبة', hero_fashion_c: 'تسوّق الأزياء' },
   en: { brand: 'Souqvo', tagline: 'A multi-vendor marketplace with everything in one place', search: 'Search products...', shop: 'Shop now', cats: 'Categories', featured: 'Featured products', add: 'Add to cart', egp: 'EGP', credit: 'Photo: ', lang: 'العربية',
     demo: 'Demo with synthetic data. Payments are simulated and no money moves.', all: 'All products', cart: 'Cart', login: 'Sign in', register: 'Sign up', logout: 'Sign out', orders: 'My orders', seller: 'Seller dashboard', admin: 'Admin dashboard',
     sort: 'Sort', newest: 'Newest', price_asc: 'Price: low to high', price_desc: 'Price: high to low', name: 'Name', instock: 'In stock only', minp: 'Min price', maxp: 'Max price', brandf: 'Brand', any: 'Any', noresults: 'No results',
@@ -39,7 +41,9 @@ const dict = {
     couponsadmin: 'Coupons', code: 'Code', kind: 'Kind', value: 'Value', PERCENT: 'Percent %', FIXED: 'Fixed amount', minsub: 'Min subtotal', maxuses: 'Max uses', active: 'Active', createcoupon: 'Create coupon', used: 'Used',
     returnsadmin: 'Return requests', ticketsadmin: 'Support tickets', audit: 'Audit log', action: 'Action', reviewsadmin: 'Review moderation', close: 'Close', answer: 'Reply',
     myreturns: 'My returns', nowish: 'Your wishlist is empty', nocompare: 'Add products to compare from a product page', price: 'Price', product: 'Product', availability: 'Availability', category: 'Category', sellerf: 'Seller', myaccount: 'My account',
-    deals: 'Deals', off: 'off', dealsub: 'The best current offers and discounts', dealends: 'For a limited time' },
+    deals: 'Deals', off: 'off', dealsub: 'The best current offers and discounts', dealends: 'For a limited time',
+    brands: 'Brands', shopby: 'Shop by brand', productcount: 'products', stores: 'Stores', nostores: 'No stores yet', visitstore: 'Visit store',
+    hero_gaming_t: 'All your gaming gear in one place', hero_gaming_c: 'Explore', hero_fashion_t: 'Fashion for every day and occasion', hero_fashion_c: 'Shop fashion' },
 };
 type L = 'ar' | 'en';
 export type Key = keyof typeof dict.ar;

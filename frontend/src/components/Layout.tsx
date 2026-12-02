@@ -30,6 +30,8 @@ export default function Layout() {
         <nav className="mx-auto max-w-6xl px-4 pb-2 flex gap-4 text-sm text-slate-600 overflow-x-auto">
           <Link to="/products">{t('all')}</Link>
           <Link to="/deals" className="text-rose-600 font-semibold">{t('deals')}</Link>
+          <Link to="/brands">{t('brands')}</Link>
+          <Link to="/stores">{t('stores')}</Link>
           {user && <Link to="/orders">{t('orders')}</Link>}
           {user && <Link to="/wishlist">{t('wishlist')}</Link>}
           {user && <Link to="/support">{t('support')}</Link>}

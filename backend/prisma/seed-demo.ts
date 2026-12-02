@@ -28,13 +28,14 @@ async function main() {
   }
   await user('customer@souqvo.demo', 'عميل تجريبي', 'CUSTOMER');
   const stores = [
-    { email: 'seller1@souqvo.demo', name: 'متجر التقنية', slug: 'tech-demo', rate: 10 },
-    { email: 'seller2@souqvo.demo', name: 'متجر الحياة', slug: 'life-demo', rate: 12 },
+    { email: 'seller1@souqvo.demo', name: 'متجر التقنية', slug: 'tech-demo', rate: 10, desc: 'كل ما يخص التقنية: إلكترونيات وملحقاتها ومعدات القيمنج. (بيانات تجريبية)' },
+    { email: 'seller2@souqvo.demo', name: 'متجر الحياة', slug: 'life-demo', rate: 12, desc: 'أزياء ومستلزمات المنزل والرياضة والجمال ليومك كله. (بيانات تجريبية)' },
   ];
   const sellers: Record<string, string> = {};
   for (const s of stores) {
     const u = await user(s.email, s.name, 'SELLER');
-    const sel = await prisma.seller.upsert({ where: { userId: u.id }, update: {}, create: { userId: u.id, businessName: s.name, status: 'APPROVED', approvedAt: new Date(), commissionRate: s.rate, store: { create: { name: s.name, slug: s.slug } } } });
+    const sel = await prisma.seller.upsert({ where: { userId: u.id }, update: {}, create: { userId: u.id, businessName: s.name, status: 'APPROVED', approvedAt: new Date(), commissionRate: s.rate, store: { create: { name: s.name, slug: s.slug, description: s.desc } } } });
+    await prisma.store.update({ where: { slug: s.slug }, data: { description: s.desc } });
     sellers[s.slug] = sel.id;
   }
   const cats: Record<string, string> = {};
@@ -54,7 +55,8 @@ async function main() {
   // Third seller so the marketplace really is multi-vendor.
   {
     const u3 = await user('seller3@souqvo.demo', 'متجر روزا', 'SELLER');
-    const sel3 = await prisma.seller.upsert({ where: { userId: u3.id }, update: {}, create: { userId: u3.id, businessName: 'متجر روزا', status: 'APPROVED', approvedAt: new Date(), commissionRate: 15, store: { create: { name: 'متجر روزا', slug: 'rosa-demo' } } } });
+    const sel3 = await prisma.seller.upsert({ where: { userId: u3.id }, update: {}, create: { userId: u3.id, businessName: 'متجر روزا', status: 'APPROVED', approvedAt: new Date(), commissionRate: 15, store: { create: { name: 'متجر روزا', slug: 'rosa-demo', description: 'أحدث صيحات الأزياء النسائية والإكسسوارات. (بيانات تجريبية)' } } } });
+    await prisma.store.update({ where: { slug: 'rosa-demo' }, data: { description: 'أحدث صيحات الأزياء النسائية والإكسسوارات. (بيانات تجريبية)' } });
     sellers['rosa-demo'] = sel3.id;
   }
   const P = [

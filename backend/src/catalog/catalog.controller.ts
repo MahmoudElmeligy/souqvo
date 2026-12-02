@@ -28,7 +28,29 @@ export class CatalogController {
     return this.prisma.category.create({ data: d });
   }
 
-  @Public() @Get('brands') brands() { return this.prisma.brand.findMany({ orderBy: { name: 'asc' } }); }
+  @Public() @Get('brands')
+  async brands() {
+    const brands = await this.prisma.brand.findMany({ orderBy: { name: 'asc' } });
+    const counts = await this.prisma.product.groupBy({ by: ['brandId'], where: { status: 'APPROVED', deletedAt: null }, _count: { _all: true } });
+    const byBrand = new Map(counts.map((c) => [c.brandId, c._count._all]));
+    return brands.map((b) => ({ ...b, products: byBrand.get(b.id) ?? 0 }));
+  }
+
+  @Public() @Get('stores')
+  async stores() {
+    const stores = await this.prisma.store.findMany({ where: { seller: { status: 'APPROVED' } }, orderBy: { name: 'asc' } });
+    const counts = await this.prisma.product.groupBy({ by: ['sellerId'], where: { status: 'APPROVED', deletedAt: null }, _count: { _all: true } });
+    const bySeller = new Map(counts.map((c) => [c.sellerId, c._count._all]));
+    return stores.map((s) => ({ name: s.name, slug: s.slug, description: s.description, logoUrl: s.logoUrl, products: bySeller.get(s.sellerId) ?? 0 }));
+  }
+
+  @Public() @Get('stores/:slug')
+  async store(@Param('slug') slug: string) {
+    const store = await this.prisma.store.findFirst({ where: { slug, seller: { status: 'APPROVED' } } });
+    if (!store) throw new NotFoundException('Store not found');
+    const products = await this.prisma.product.findMany({ where: { sellerId: store.sellerId, status: 'APPROVED', deletedAt: null }, include: productInclude, orderBy: { createdAt: 'desc' } });
+    return { store: { name: store.name, slug: store.slug, description: store.description, logoUrl: store.logoUrl }, products };
+  }
 
   @Post('admin/brands') @RequirePermissions('products:moderate')
   async addBrand(@Body() d: BrandDto) {

@@ -1,0 +1,49 @@
+import { useQuery } from '@tanstack/react-query';
+import { Link, useParams } from 'react-router-dom';
+import { api } from '../lib/api';
+import { useT } from '../lib/i18n';
+import ProductCard from '../components/ProductCard';
+
+export function Stores() {
+  const t = useT();
+  const stores = useQuery({ queryKey: ['stores'], queryFn: () => api('/stores') });
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-10">
+      <h1 className="text-3xl font-extrabold mb-8">{t('stores')}</h1>
+      {stores.isLoading ? <p>{t('load')}</p> : (stores.data ?? []).length === 0 ? <p>{t('nostores')}</p> : (
+        <div className="grid md:grid-cols-3 gap-5">
+          {(stores.data ?? []).map((s: any) => (
+            <Link key={s.slug} to={`/stores/${s.slug}`} className="bg-white rounded-2xl shadow-sm hover:shadow-lg transition p-6 block">
+              <p className="font-extrabold text-lg">{s.name}</p>
+              <p className="text-sm text-slate-500 mt-2 line-clamp-2">{s.description}</p>
+              <p className="text-sm text-brand-600 font-semibold mt-3">{s.products} {t('productcount')} · {t('visitstore')}</p>
+            </Link>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export function Storefront() {
+  const t = useT();
+  const { slug } = useParams();
+  const q = useQuery({ queryKey: ['store', slug], queryFn: () => api(`/stores/${slug}`) });
+  if (q.isLoading) return <div className="mx-auto max-w-6xl px-4 py-10">{t('load')}</div>;
+  if (q.isError || !q.data) return <div className="mx-auto max-w-6xl px-4 py-10">{t('error')}</div>;
+  const { store, products } = q.data;
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-10">
+      <div className="bg-gradient-to-l from-brand-50 to-white rounded-2xl p-8 mb-8">
+        <h1 className="text-3xl font-extrabold">{store.name}</h1>
+        {store.description && <p className="text-slate-600 mt-2 max-w-2xl">{store.description}</p>}
+        <p className="text-sm text-slate-400 mt-3">{products.length} {t('productcount')}</p>
+      </div>
+      {products.length === 0 ? <p>{t('noresults')}</p> : (
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
+          {products.map((p: any) => <ProductCard key={p.id} p={p} />)}
+        </div>
+      )}
+    </div>
+  );
+}
