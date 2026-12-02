@@ -1,8 +1,8 @@
 {
-  "name": "nova-market-backend",
+  "name": "souqvo-backend",
   "version": "0.2.0",
   "private": true,
-  "description": "NOVA MARKET - multi-vendor e-commerce platform backend (NestJS + Prisma + PostgreSQL)",
+  "description": "SOUQVO (سوقفو) - multi-vendor e-commerce platform backend (NestJS + Prisma + PostgreSQL)",
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/main.js",

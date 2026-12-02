@@ -1,4 +1,6 @@
-# NOVA MARKET
+# SOUQVO (سوقفو)
+
+> Project name: Souqvo (Arabic: سوقفو). Earlier working title: Nova Market.
 
 Multi-vendor e-commerce platform (customer storefront, seller dashboard, admin dashboard, delivery dashboard).
 Stack: NestJS + Prisma + PostgreSQL (backend), React + TypeScript + Vite + Tailwind (frontend, upcoming).

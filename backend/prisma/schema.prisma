@@ -1,4 +1,4 @@
-// NOVA MARKET - Prisma schema
+// SOUQVO (سوقفو) - Prisma schema
 // Phase 2 scope: users, authentication, RBAC, audit log.
 // Later phases add sellers, products, orders, payments, shipping, reviews...
 

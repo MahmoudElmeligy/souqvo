@@ -7,8 +7,8 @@ module.exports = async () => {
   const pg = makePg();
   globalThis.__PG__ = pg;
   await ensureStarted(pg);
-  await ensureDatabase(pg, 'nova_market_test');
-  process.env.DATABASE_URL = `postgresql://postgres:postgres@localhost:${PORT}/nova_market_test`;
+  await ensureDatabase(pg, 'souqvo_test');
+  process.env.DATABASE_URL = `postgresql://postgres:postgres@localhost:${PORT}/souqvo_test`;
   process.env.JWT_ACCESS_SECRET = 'test-access-secret';
   process.env.JWT_REFRESH_SECRET = 'test-refresh-secret';
   process.env.JWT_ACCESS_TTL = '15m';

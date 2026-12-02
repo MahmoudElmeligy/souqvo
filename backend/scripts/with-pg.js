@@ -7,12 +7,12 @@ const { makePg, ensureStarted, ensureDatabase, PORT } = require('./pg-manager');
 (async () => {
   const pg = makePg();
   await ensureStarted(pg);
-  await ensureDatabase(pg, 'nova_market');
+  await ensureDatabase(pg, 'souqvo');
   const [cmd, ...args] = process.argv.slice(2);
   if (!cmd) { console.error('missing command'); process.exit(2); }
   const env = {
     ...process.env,
-    DATABASE_URL: `postgresql://postgres:postgres@localhost:${PORT}/nova_market`,
+    DATABASE_URL: `postgresql://postgres:postgres@localhost:${PORT}/souqvo`,
   };
   const bin = cmd === 'prisma' ? process.execPath : cmd;
   const finalArgs = cmd === 'prisma'
