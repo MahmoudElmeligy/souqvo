@@ -3,12 +3,13 @@ import { useQuery } from '@tanstack/react-query';
 import { api } from '../lib/api';
 import { useLang, useT } from '../lib/i18n';
 import ProductCard, { bestDeal } from '../components/ProductCard';
+import { fetchAllProducts } from './Deals';
 export default function Home() {
   const t = useT(); const lang = useLang((s) => s.lang);
   const cats = useQuery({ queryKey: ['cats'], queryFn: () => api('/categories') });
   const prods = useQuery({ queryKey: ['featured'], queryFn: () => api('/products?limit=8') });
-  const dealsQ = useQuery({ queryKey: ['home-deals'], queryFn: () => api('/products?limit=100') });
-  const deals = (dealsQ.data?.items ?? []).filter((p: any) => bestDeal(p.variants))
+  const dealsQ = useQuery({ queryKey: ['home-deals'], queryFn: fetchAllProducts });
+  const deals = (dealsQ.data ?? []).filter((p: any) => bestDeal(p.variants))
     .sort((a: any, b: any) => (bestDeal(b.variants)?.pct ?? 0) - (bestDeal(a.variants)?.pct ?? 0)).slice(0, 4);
   return (<div>
     <section className="relative">

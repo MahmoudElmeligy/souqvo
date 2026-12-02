@@ -3,10 +3,17 @@ import { api } from '../lib/api';
 import { useT } from '../lib/i18n';
 import ProductCard, { bestDeal } from '../components/ProductCard';
 
+export async function fetchAllProducts(): Promise<any[]> {
+  const first = await api('/products?limit=50&page=1');
+  const pages = Math.ceil((first.total ?? 0) / 50);
+  const rest = await Promise.all(Array.from({ length: pages - 1 }, (_, i) => api(`/products?limit=50&page=${i + 2}`)));
+  return [first, ...rest].flatMap((r: any) => r.items ?? []);
+}
+
 export default function Deals() {
   const t = useT();
-  const prods = useQuery({ queryKey: ['deals'], queryFn: () => api('/products?limit=100') });
-  const items = (prods.data?.items ?? [])
+  const prods = useQuery({ queryKey: ['deals'], queryFn: fetchAllProducts });
+  const items = (prods.data ?? [])
     .filter((p: any) => bestDeal(p.variants))
     .sort((a: any, b: any) => (bestDeal(b.variants)?.pct ?? 0) - (bestDeal(a.variants)?.pct ?? 0));
   return (
