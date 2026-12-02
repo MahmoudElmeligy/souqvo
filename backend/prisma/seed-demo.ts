@@ -96,6 +96,7 @@ async function main() {
   }
   await seedCatalog2();
   await seedCatalog3();
+  await prisma.$executeRaw`UPDATE "Product" SET description = replace(description, ' (بيانات تجريبية)', '') WHERE description LIKE '%(بيانات تجريبية)%';
   await seedHistory();
   console.log('demo seed done');
 }

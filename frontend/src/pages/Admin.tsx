@@ -9,7 +9,7 @@ export default function Admin() {
   const stats = useQuery({ queryKey: ['stats'], queryFn: () => api('/admin/stats') });
   const orders = useQuery({ queryKey: ['admin-orders'], queryFn: () => api('/admin/orders') });
   const queue = useQuery({ queryKey: ['queue'], queryFn: () => api('/admin/products?status=PENDING') });
-  const mod = useMutation({ mutationFn: (a: { id: string; act: string }) => api(`/admin/products/${a.id}/${a.act}`, { method: 'PATCH', body: a.act === 'reject' ? { reason: 'Rejected by admin (demo)' } : {} }), onSuccess: () => { qc.invalidateQueries({ queryKey: ['queue'] }); qc.invalidateQueries({ queryKey: ['stats'] }); } });
+  const mod = useMutation({ mutationFn: (a: { id: string; act: string }) => api(`/admin/products/${a.id}/${a.act}`, { method: 'PATCH', body: a.act === 'reject' ? { reason: 'Rejected by admin' } : {} }), onSuccess: () => { qc.invalidateQueries({ queryKey: ['queue'] }); qc.invalidateQueries({ queryKey: ['stats'] }); } });
   const [tab, setTab] = useState('main');
   const reviews = useQuery({ queryKey: ['admin-reviews'], queryFn: () => api('/admin/reviews'), enabled: tab === 'reviews' });
   const coupons = useQuery({ queryKey: ['admin-coupons'], queryFn: () => api('/admin/coupons'), enabled: tab === 'coupons' });

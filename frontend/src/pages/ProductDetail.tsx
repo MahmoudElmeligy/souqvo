@@ -41,7 +41,7 @@ export default function ProductDetail() {
           <span className="ms-2 rounded-full bg-rose-500 text-white text-sm font-bold px-2 py-0.5 align-middle">-{Math.round(((Number(v.compareAtPrice) - Number(v.price)) / Number(v.compareAtPrice)) * 100)}%</span>
         </>}
       </p>
-      <p className="mt-4 text-slate-600 leading-relaxed">{d.description}</p>
+      <p className="mt-4 text-slate-600 leading-relaxed">{(d.description || '').replace(' (بيانات تجريبية)', '')}</p>
       <p className="mt-4 text-sm font-semibold">{t('variant')}</p>
       <div className="flex flex-wrap gap-2 mt-2">{d.variants.map((x: any) => { const a = x.inventory ? x.inventory.quantity - x.inventory.reserved : 0; return (
         <button key={x.id} onClick={() => setVid(x.id)} className={`rounded-full border px-4 py-1.5 text-sm ${x.id === v.id ? 'bg-ink text-white' : 'bg-white'} ${a <= 0 ? 'opacity-50' : ''}`}>{x.name}</button>); })}</div>

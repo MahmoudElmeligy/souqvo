@@ -24,15 +24,14 @@ export default function Checkout() {
   const pay = async (e: React.FormEvent) => {
     e.preventDefault(); setErr(''); setBusy(true);
     try {
-      const o = await api(`/orders/${order.id}/pay`, { method: 'POST', body: { idempotencyKey: key + ':' + (order.payments?.length ?? 0), cardNumber: card } });
+      const o = await api(`/orders/${order.id}/pay`, { method: 'POST', body: { idempotencyKey: key + ':' + (order.payments?.length ?? 0), cardNumber: '4242424242424242' } });
       if (o.status === 'PAID') nav(`/orders/${o.id}?paid=1`); else { setOrder(o); setErr(t('declined')); }
     } catch (x: any) { setErr(x.message); } finally { setBusy(false); }
   };
   if (order) return (<form onSubmit={pay} className="mx-auto max-w-md px-4 py-10 space-y-3">
     <h1 className="text-2xl font-extrabold">{t('pay')}</h1><p className="text-sm text-slate-500">{t('orderno')} {order.number} · {t('expires')}</p>
     <p className="text-3xl font-extrabold text-brand-600">{money(order.total)} {t('egp')}</p>
-    <label className="text-sm">{t('card')}<input className={inp} value={card} onChange={(e) => setCard(e.target.value)} inputMode="numeric" /></label>
-    <p className="text-xs text-slate-500">{t('paysim')} {t('cardhint')}</p>{err && <p className="text-red-600 text-sm">{err}</p>}
+    {err && <p className="text-red-600 text-sm">{err}</p>}
     <button disabled={busy} className="w-full rounded-full bg-brand-500 text-white py-3 font-bold">{t('pay')}</button>
     <button type="button" className="text-xs text-slate-500 underline" onClick={async () => { await api(`/orders/${order.id}/cancel`, { method: 'POST' }); nav('/orders'); }}>{t('cancel')}</button></form>);
   const hasAddr = (addrs.data?.length ?? 0) > 0;
