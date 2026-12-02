@@ -2,6 +2,7 @@ import { BadRequestException, Body, ConflictException, Controller, ForbiddenExce
 import { PrismaService } from '../common/prisma/prisma.service';
 import { AuditService } from '../common/audit/audit.service';
 import { CurrentUser, Public, RequirePermissions } from '../common/decorators';
+import { SORTS, searchProductIds } from './search';
 import { BrandDto, CategoryDto, CreateProductDto, RejectDto, StockDto, UpdateProductDto, VariantDto } from './dto';
 
 const productInclude = { images: { orderBy: { position: 'asc' as const } }, variants: { include: { inventory: true } }, category: true, brand: true };
@@ -37,15 +38,37 @@ export class CatalogController {
 
   // ---------- Public catalog (approved only) ----------
   @Public() @Get('products')
-  async list(@Query('category') category?: string, @Query('page') page = '1', @Query('limit') limit = '20') {
-    const take = Math.min(Math.max(parseInt(limit) || 20, 1), 50);
-    const skip = (Math.max(parseInt(page) || 1, 1) - 1) * take;
-    const where: any = { status: 'APPROVED', deletedAt: null, ...(category ? { category: { slug: category } } : {}) };
-    const [items, total] = await Promise.all([
-      this.prisma.product.findMany({ where, include: productInclude, orderBy: { createdAt: 'desc' }, take, skip }),
-      this.prisma.product.count({ where }),
+  async list(@Query() qs: Record<string, string>) {
+    const take = Math.min(Math.max(parseInt(qs.limit) || 20, 1), 50);
+    const page = Math.max(parseInt(qs.page) || 1, 1);
+    const num = (v?: string) => (v !== undefined && v !== '' && !isNaN(Number(v)) ? Number(v) : undefined);
+    const sort = SORTS.includes(qs.sort as any) ? qs.sort : 'newest';
+    const { ids, total } = await searchProductIds(this.prisma, {
+      q: qs.q?.slice(0, 100), category: qs.category, brand: qs.brand, minPrice: num(qs.minPrice), maxPrice: num(qs.maxPrice),
+      inStock: qs.inStock === 'true', sort, take, skip: (page - 1) * take,
+    });
+    const found = await this.prisma.product.findMany({ where: { id: { in: ids } }, include: productInclude });
+    const items = ids.map(id => found.find(f => f.id === id)!).filter(Boolean);
+    return { items, total, page, pageSize: take, sort };
+  }
+
+  /** Autocomplete: top matching product names (public, approved only). */
+  @Public() @Get('search/suggest')
+  async suggest(@Query('q') q = '') {
+    if (q.trim().length < 2) return { suggestions: [] };
+    const { ids } = await searchProductIds(this.prisma, { q: q.slice(0, 50), take: 8, skip: 0, sort: 'name' });
+    const rows = await this.prisma.product.findMany({ where: { id: { in: ids } }, select: { name: true, slug: true } });
+    return { suggestions: rows };
+  }
+
+  /** Filter facets for the public catalog: brands and price range. */
+  @Public() @Get('search/facets')
+  async facets() {
+    const [brands, price] = await Promise.all([
+      this.prisma.brand.findMany({ where: { products: { some: { status: 'APPROVED', deletedAt: null } } }, select: { name: true, slug: true }, orderBy: { name: 'asc' } }),
+      this.prisma.productVariant.aggregate({ where: { isActive: true, product: { status: 'APPROVED', deletedAt: null } }, _min: { price: true }, _max: { price: true } }),
     ]);
-    return { items, total, page: Math.floor(skip / take) + 1, pageSize: take };
+    return { brands, minPrice: price._min.price, maxPrice: price._max.price };
   }
 
   @Public() @Get('products/:slug')

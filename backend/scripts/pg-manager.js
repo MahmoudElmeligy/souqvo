@@ -15,6 +15,7 @@ function makePg() {
     password: 'postgres',
     port: PORT,
     persistent: true,
+    initdbFlags: ['--encoding=UTF8', '--locale=C.UTF-8'],
   });
 }
 

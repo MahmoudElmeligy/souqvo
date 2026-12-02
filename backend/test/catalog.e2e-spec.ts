@@ -151,3 +151,53 @@ describe('Catalog (phase 4)', () => {
     expect((await http.get(`${api}/products?category=nonexistent`)).body.total).toBe(0);
   });
 });
+
+describe('Search (phase 5)', () => {
+  let app: INestApplication; let prisma: PrismaService; let http: any; const api = '/api';
+  beforeAll(async () => {
+    const mod = await Test.createTestingModule({ imports: [AppModule] }).compile();
+    app = mod.createNestApplication(); setupApp(app); await app.init();
+    prisma = app.get(PrismaService); http = request(app.getHttpServer());
+    await seedRbac();
+    const u = await prisma.user.create({ data: { email: 'srch@t.com', passwordHash: 'x', fullName: 'S' } });
+    const seller = await prisma.seller.create({ data: { userId: u.id, businessName: 's', status: 'APPROVED', store: { create: { name: 's', slug: 'srch-store' } } } });
+    const cat = await prisma.category.create({ data: { name: 'Gadgets', nameAr: 'إلكترونيات', slug: 'gadgets' } });
+    const brand = await prisma.brand.create({ data: { name: 'Sonic', slug: 'sonic' } });
+    const mk = async (name: string, slug: string, price: number, stock: number, status: any = 'APPROVED', desc = '') =>
+      prisma.product.create({ data: { sellerId: seller.id, categoryId: cat.id, brandId: slug.startsWith('h') ? brand.id : null, name, slug, description: desc, status,
+        variants: { create: [{ sku: 'SK-' + slug, name: 'v', price, inventory: { create: { quantity: stock } } }] } } });
+    await mk('سماعات لاسلكية', 'h1', 500, 5);
+    await mk('Headphones Pro', 'h2', 1500, 0);
+    await mk('Phone case', 'c1', 100, 9, 'APPROVED', 'for the أحدث phone');
+    await mk('Hidden draft headphones', 'd1', 50, 5, 'DRAFT');
+  });
+  afterAll(async () => { await app.close(); });
+  const names = (r: any) => r.body.items.map((i: any) => i.slug);
+
+  it('full text search is case-insensitive and never shows unapproved products', async () => {
+    expect(names(await http.get(`${api}/products?q=HEADPHONES`).expect(200))).toEqual(['h2']);
+  });
+  it('Arabic normalisation: ة/ه, أ/ا and diacritics match; category Arabic name matches', async () => {
+    expect(names(await http.get(`${api}/products`).query({ q: 'سماعَات' }))).toEqual(['h1']);
+    expect((await http.get(`${api}/products`).query({ q: 'الكترونيات' })).body.total).toBe(3); // إ and ا are equivalent
+    expect((await http.get(`${api}/products`).query({ q: 'إلكترونيات' })).body.total).toBe(3);
+    expect(names(await http.get(`${api}/products`).query({ q: 'احدث' }))).toEqual(['c1']);
+  });
+  it('price range, brand, in-stock filters and sorting', async () => {
+    expect(names(await http.get(`${api}/products?minPrice=200&maxPrice=1000`))).toEqual(['h1']);
+    expect(names(await http.get(`${api}/products?brand=sonic&sort=price_desc`))).toEqual(['h2', 'h1']);
+    expect(names(await http.get(`${api}/products?inStock=true&sort=price_asc`))).toEqual(['c1', 'h1']);
+  });
+  it('pagination reports the total; facets and suggestions work', async () => {
+    const r = await http.get(`${api}/products?limit=1&page=2&sort=price_asc`).expect(200);
+    expect(r.body.total).toBe(3); expect(names(r)).toEqual(['h1']);
+    const f = (await http.get(`${api}/search/facets`).expect(200)).body;
+    expect(f.brands.map((b: any) => b.slug)).toEqual(['sonic']); expect(Number(f.minPrice)).toBe(100); expect(Number(f.maxPrice)).toBe(1500);
+    expect((await http.get(`${api}/search/suggest?q=head`).expect(200)).body.suggestions.map((s: any) => s.slug)).toEqual(['h2']);
+    expect((await http.get(`${api}/search/suggest?q=h`)).body.suggestions).toEqual([]);
+  });
+  it('SQL injection attempt in q is just text', async () => {
+    const r = await http.get(`${api}/products`).query({ q: "'; DROP TABLE products; --" }).expect(200);
+    expect(r.body.total).toBe(0); expect((await http.get(`${api}/products`)).body.total).toBe(3);
+  });
+});
