@@ -16,7 +16,6 @@ export default function Layout() {
   const unread = notif.data?.unread ?? 0;
   return (
     <div className="min-h-screen flex flex-col">
-      <div className="bg-ink text-white text-xs text-center py-1.5 px-2">{t('demo')}</div>
       <header className="sticky top-0 z-20 bg-white/95 backdrop-blur border-b">
         <div className="mx-auto max-w-6xl flex items-center gap-3 px-4 py-3">
           <Link to="/" className="text-2xl font-extrabold text-brand-600">{t('brand')}</Link>
@@ -44,7 +43,7 @@ export default function Layout() {
       </header>
       <main className="flex-1"><Outlet /></main>
       <footer className="border-t bg-white text-xs text-slate-500 text-center py-6 px-4">
-        Souqvo (سوقفو) — {t('demo')} · <Link className="underline" to="/credits">Image credits</Link>
+        Souqvo (سوقفو) · <Link className="underline" to="/credits">Image credits</Link>
       </footer>
     </div>
   );
