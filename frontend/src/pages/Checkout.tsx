@@ -32,6 +32,7 @@ export default function Checkout() {
     <h1 className="text-2xl font-extrabold">{t('pay')}</h1><p className="text-sm text-slate-500">{t('orderno')} {order.number} · {t('expires')}</p>
     <p className="text-3xl font-extrabold text-brand-600">{money(order.total)} {t('egp')}</p>
     {err && <p className="text-red-600 text-sm">{err}</p>}
+    <p className="text-xs text-slate-500">{t('nopay')}</p>
     <button disabled={busy} className="w-full rounded-full bg-brand-500 text-white py-3 font-bold">{t('pay')}</button>
     <button type="button" className="text-xs text-slate-500 underline" onClick={async () => { await api(`/orders/${order.id}/cancel`, { method: 'POST' }); nav('/orders'); }}>{t('cancel')}</button></form>);
   const hasAddr = (addrs.data?.length ?? 0) > 0;

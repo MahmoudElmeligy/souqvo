@@ -14,7 +14,7 @@ export function Login() {
       {err && <p className="text-red-600 text-sm">{err}</p>}<button className="w-full rounded-full bg-ink text-white py-2.5 font-bold">{t('login')}</button></form>
     <p className="text-sm mt-4"><Link className="underline" to="/register">{t('register')}</Link></p>
     <div className="mt-8 rounded-xl bg-amber-50 border border-amber-200 p-4 text-sm"><p className="font-bold mb-2">{t('demoaccts')}</p>
-      {[['customer@souqvo.demo', 'Customer'], ['seller1@souqvo.demo', 'Seller'], ['admin@souqvo.demo', 'Admin']].map(([e, r]) => <button key={e} type="button" onClick={() => fill(e)} className="block underline">{r}: {e}</button>)}
+      {[['customer@souqvo.demo', 'Customer']].map(([e, r]) => <button key={e} type="button" onClick={() => fill(e)} className="block underline">{r}: {e}</button>)}
       <p className="text-xs text-slate-500 mt-2">Password: Demo@12345</p></div></div>);
 }
 export function Register() {

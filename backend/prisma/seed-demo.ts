@@ -1,6 +1,6 @@
 /**
  * Synthetic demo data for the free live demo. Not real people, not real stores.
- * Demo passwords are public on purpose (they are in the README) and the demo has no real money or real data.
+ * Public demo accounts: the customer is usable by anyone; seller and admin accounts are read-only (enforced in JwtAuthGuard). No real money or real data.
  * Photos: Unsplash (see docs/IMAGE-CREDITS.md); each image row stores its credit.
  */
 import { PrismaClient } from '@prisma/client';

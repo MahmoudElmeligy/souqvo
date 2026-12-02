@@ -41,5 +41,5 @@ npm test
 Docs (Arabic): `docs/PHASE-2-AUTH-AR.md`.
 
 ## Demo
-`npm run seed:demo:local` (backend) loads synthetic data. Demo password for all demo accounts: `Demo@12345` (customer@souqvo.demo, seller1@souqvo.demo, admin@souqvo.demo). Photos: Unsplash, credits in `docs/IMAGE-CREDITS.md`.
+`npm run seed:demo:local` (backend) loads synthetic data. Public customer account: customer@souqvo.demo (password in the login page). Seller and admin demo accounts are read-only and their credentials are not published. Photos: Unsplash, credits in `docs/IMAGE-CREDITS.md`.
 Docs (Arabic): `docs/PHASE-5-8-SEARCH-CART-ORDERS-AR.md`.

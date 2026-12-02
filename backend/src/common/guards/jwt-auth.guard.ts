@@ -1,4 +1,4 @@
-import { CanActivate, ExecutionContext, Injectable, UnauthorizedException } from '@nestjs/common';
+import { CanActivate, ExecutionContext, ForbiddenException, Injectable, UnauthorizedException } from '@nestjs/common';
 import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
 import { PrismaService } from '../prisma/prisma.service';
@@ -28,6 +28,19 @@ export class JwtAuthGuard implements CanActivate {
       roles: user.roles.map((r) => r.role.name),
       permissions: new Set(user.roles.flatMap((r) => r.role.permissions.map((p) => p.permission.key))),
     };
+    this.restrictPublicDemo(req, req.user);
     return true;
+  }
+
+  // The shared public accounts (@souqvo.demo) must never change shared data or read
+  // real visitors' personal data (addresses, phones, tickets, audit logs).
+  private restrictPublicDemo(req: any, user: { email: string; roles: string[] }) {
+    if (!user.email.toLowerCase().endsWith('@souqvo.demo')) return;
+    const method = String(req.method || 'GET').toUpperCase();
+    const path = String(req.originalUrl || req.url || '').split('?')[0];
+    const staff = user.roles.some((r) => r !== 'CUSTOMER');
+    const piiRead = /\/(seller\/orders|admin\/(orders|returns|support|sellers|audit-logs|payouts)|delivery\/|users\/(?!me))/.test(path);
+    if (staff && (method !== 'GET' || piiRead)) throw new ForbiddenException('Read-only account');
+    if (!staff && method !== 'GET' && /\/users\/me\//.test(path)) throw new ForbiddenException('Read-only account');
   }
 }
