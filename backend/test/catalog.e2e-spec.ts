@@ -36,6 +36,7 @@ describe('Catalog (phase 4)', () => {
     app = mod.createNestApplication(); setupApp(app); await app.init();
     prisma = app.get(PrismaService); http = request(app.getHttpServer());
     await seedRbac();
+    await prisma.payment.deleteMany(); await prisma.orderItem.deleteMany(); await prisma.order.deleteMany(); await prisma.product.deleteMany(); await prisma.brand.deleteMany(); await prisma.category.deleteMany(); // suites share one DB: start clean
     admin = await mk('cadmin@t.com', 'ADMIN'); customer = await mk('ccust@t.com');
     sellerA = await mkSeller('sa@t.com', 'store-a'); sellerB = await mkSeller('sb@t.com', 'store-b');
     const c = await http.post(`${api}/admin/categories`).set(admin.h).send({ name: 'Electronics', nameAr: 'إلكترونيات', slug: 'electronics', imageUrl: 'https://images.unsplash.com/x', imageCredit: 'Unsplash' }).expect(201);
@@ -159,6 +160,7 @@ describe('Search (phase 5)', () => {
     app = mod.createNestApplication(); setupApp(app); await app.init();
     prisma = app.get(PrismaService); http = request(app.getHttpServer());
     await seedRbac();
+    await prisma.payment.deleteMany(); await prisma.orderItem.deleteMany(); await prisma.order.deleteMany(); await prisma.product.deleteMany(); await prisma.brand.deleteMany(); await prisma.category.deleteMany(); // suites share one DB: start clean
     const u = await prisma.user.create({ data: { email: 'srch@t.com', passwordHash: 'x', fullName: 'S' } });
     const seller = await prisma.seller.create({ data: { userId: u.id, businessName: 's', status: 'APPROVED', store: { create: { name: 's', slug: 'srch-store' } } } });
     const cat = await prisma.category.create({ data: { name: 'Gadgets', nameAr: 'إلكترونيات', slug: 'gadgets' } });
