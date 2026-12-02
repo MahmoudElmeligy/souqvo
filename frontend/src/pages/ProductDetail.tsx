@@ -34,7 +34,13 @@ export default function ProductDetail() {
     <div>
       <p className="text-sm text-slate-500">{d.brand?.name} · {d.category?.name}</p>
       <h1 className="text-3xl font-extrabold mt-1">{d.name}</h1>
-      <p className="text-3xl text-brand-600 font-extrabold mt-3">{money(v.price)} {t('egp')}</p>
+      <p className="text-3xl text-brand-600 font-extrabold mt-3">
+        {money(v.price)} {t('egp')}
+        {v.compareAtPrice != null && Number(v.compareAtPrice) > Number(v.price) && <>
+          <span className="ms-3 text-lg font-normal text-slate-400 line-through">{money(v.compareAtPrice)} {t('egp')}</span>
+          <span className="ms-2 rounded-full bg-rose-500 text-white text-sm font-bold px-2 py-0.5 align-middle">-{Math.round(((Number(v.compareAtPrice) - Number(v.price)) / Number(v.compareAtPrice)) * 100)}%</span>
+        </>}
+      </p>
       <p className="mt-4 text-slate-600 leading-relaxed">{d.description}</p>
       <p className="mt-4 text-sm font-semibold">{t('variant')}</p>
       <div className="flex flex-wrap gap-2 mt-2">{d.variants.map((x: any) => { const a = x.inventory ? x.inventory.quantity - x.inventory.reserved : 0; return (

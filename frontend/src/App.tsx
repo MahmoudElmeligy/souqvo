@@ -4,12 +4,12 @@ import Home from './pages/Home'; import Products from './pages/Products'; import
 import { Login, Register } from './pages/Auth'; import Cart from './pages/Cart'; import Checkout from './pages/Checkout';
 import { Orders, OrderDetail } from './pages/Orders'; import Seller from './pages/Seller'; import Admin from './pages/Admin'; import Credits from './pages/Credits';
 import Wishlist from './pages/Wishlist'; import Compare from './pages/Compare'; import Notifications from './pages/Notifications';
-import Support from './pages/Support'; import Delivery from './pages/Delivery';
+import Support from './pages/Support'; import Delivery from './pages/Delivery'; import Deals from './pages/Deals';
 import { useAuth } from './lib/api';
 const Guard = ({ children }: { children: JSX.Element }) => (useAuth((s) => s.user) ? children : <Navigate to="/login" />);
 export default function App() {
   return (<Routes><Route element={<Layout />}>
-    <Route index element={<Home />} /><Route path="products" element={<Products />} /><Route path="products/:slug" element={<ProductDetail />} />
+    <Route index element={<Home />} /><Route path="products" element={<Products />} /><Route path="products/:slug" element={<ProductDetail />} /><Route path="deals" element={<Deals />} />
     <Route path="login" element={<Login />} /><Route path="register" element={<Register />} /><Route path="credits" element={<Credits />} />
     <Route path="cart" element={<Guard><Cart /></Guard>} /><Route path="checkout" element={<Guard><Checkout /></Guard>} />
     <Route path="orders" element={<Guard><Orders /></Guard>} /><Route path="orders/:id" element={<Guard><OrderDetail /></Guard>} />

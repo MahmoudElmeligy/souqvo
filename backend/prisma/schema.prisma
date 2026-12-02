@@ -306,17 +306,18 @@ model ProductImage {
 }
 
 model ProductVariant {
-  id         String              @id @default(uuid())
-  productId  String
-  product    Product             @relation(fields: [productId], references: [id], onDelete: Cascade)
-  sku        String              @unique
-  name       String // e.g. "Black / 128GB"
-  price      Decimal             @db.Decimal(12, 2)
-  attributes Json? // {"color":"Black","storage":"128GB"}
-  isActive   Boolean             @default(true)
-  inventory  Inventory?
-  movements  InventoryMovement[]
-  cartItems  CartItem[]
+  id             String              @id @default(uuid())
+  productId      String
+  product        Product             @relation(fields: [productId], references: [id], onDelete: Cascade)
+  sku            String              @unique
+  name           String // e.g. "Black / 128GB"
+  price          Decimal             @db.Decimal(12, 2)
+  compareAtPrice Decimal?            @db.Decimal(12, 2) // original price when on sale; UI shows strikethrough
+  attributes     Json? // {"color":"Black","storage":"128GB"}
+  isActive       Boolean             @default(true)
+  inventory      Inventory?
+  movements      InventoryMovement[]
+  cartItems      CartItem[]
 
   @@index([productId])
   @@map("product_variants")

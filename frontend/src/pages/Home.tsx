@@ -2,11 +2,14 @@ import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../lib/api';
 import { useLang, useT } from '../lib/i18n';
-import ProductCard from '../components/ProductCard';
+import ProductCard, { bestDeal } from '../components/ProductCard';
 export default function Home() {
   const t = useT(); const lang = useLang((s) => s.lang);
   const cats = useQuery({ queryKey: ['cats'], queryFn: () => api('/categories') });
   const prods = useQuery({ queryKey: ['featured'], queryFn: () => api('/products?limit=8') });
+  const dealsQ = useQuery({ queryKey: ['home-deals'], queryFn: () => api('/products?limit=100') });
+  const deals = (dealsQ.data?.items ?? []).filter((p: any) => bestDeal(p.variants))
+    .sort((a: any, b: any) => (bestDeal(b.variants)?.pct ?? 0) - (bestDeal(a.variants)?.pct ?? 0)).slice(0, 4);
   return (<div>
     <section className="relative">
       <img src="/images/cat-electronics.jpg" alt="" className="h-72 md:h-96 w-full object-cover" />
@@ -26,6 +29,13 @@ export default function Home() {
             <div className="absolute inset-0 bg-black/40 flex items-center justify-center text-white font-bold text-lg">{lang === 'ar' ? c.nameAr || c.name : c.name}</div>
           </Link>))}
       </div>
+      {deals.length > 0 && <>
+        <div className="flex items-center justify-between mb-4">
+          <h2 className="text-2xl font-extrabold">{t('deals')}</h2>
+          <Link to="/deals" className="text-brand-600 font-semibold text-sm underline">{t('deals')}</Link>
+        </div>
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-5 mb-12">{deals.map((p: any) => <ProductCard key={p.id} p={p} />)}</div>
+      </>}
       <h2 className="text-2xl font-extrabold mb-4">{t('featured')}</h2>
       {prods.isLoading ? <p>{t('load')}</p> : <div className="grid grid-cols-2 md:grid-cols-4 gap-5">{(prods.data?.items ?? []).map((p: any) => <ProductCard key={p.id} p={p} />)}</div>}
     </div></div>);

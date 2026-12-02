@@ -1,29 +1,103 @@
 # Image credits
 
-All photos are from Unsplash (https://unsplash.com/license). Product and category images ship in `frontend/public/images/`.
+Photos are from Unsplash (https://unsplash.com/license) and Pexels (https://www.pexels.com/license/), free for commercial use. Product and category images ship in `frontend/public/images/`.
 
+- `air-fryer.jpg` — Fujiphilm / Unsplash — https://unsplash.com/photos/golden-brown-pieces-of-food-baking-inside-an-oven-LgrRc0D02Mw
+- `aquarium.jpg` — Akash Banerjee / Unsplash — https://unsplash.com/photos/a-vibrant-aquarium-filled-with-colorful-fish-and-lush-plants-yeTvRuf9fwg
+- `baseball-cap.jpg` — personalgraphic.com / Unsplash — https://unsplash.com/photos/a-white-baseball-cap-on-a-gray-background-ozdzzeBu4Go
+- `belt.jpg` — Thilina Alagiyawanna / Unsplash — https://unsplash.com/photos/many-belts-hanging-vertically-in-a-market-stall-Rsk23wCAyrU
+- `bicycle.jpg` — Atul Pandey / Unsplash — https://unsplash.com/photos/cyclist-blurred-by-motion-at-night-with-light-streaks-pCS5gimk5B8
+- `bike-helmet.jpg` — Quilia / Unsplash — https://unsplash.com/photos/red-full-face-helmet-209FvE_57H8
+- `blender.jpg` — Daniel Norris / Unsplash — https://unsplash.com/photos/black-and-gray-blender-ZN_86cZrSN0
+- `boots.jpg` — Emmanuel M / Unsplash — https://unsplash.com/photos/a-wall-display-of-various-timberland-boots-in-different-colors-NIpNs-qpmec
+- `building-blocks.jpg` — Karl Abuid / Unsplash — https://unsplash.com/photos/a-multicolored-building-made-of-wooden-blocks-7ezVb0oTQ6M
 - `cat-electronics.jpg` — Oakywood / Unsplash — https://unsplash.com/photos/a-computer-desk-with-a-keyboard-mouse-and-cell-phone-mJaLWCgI1KY
+- `cat-toy.jpg` — Willian Justen de Vasconcellos / Unsplash — https://unsplash.com/photos/gray-cat-leaning-on-scratch-post-and-looking-on-hanged-fur-fish-1hBWrLIDSCc
+- `coffee-mugs.jpg` — Aleksandra Dementeva / Unsplash — https://unsplash.com/photos/three-decorative-mugs-sit-on-a-wooden-shelf-k3n-fZb4TH0
+- `computer-monitor.jpg` — Sebastian Bednarek / Unsplash — https://unsplash.com/photos/computer-workspace-with-keyboard-and-controllers-x2Z0uNj-Quo
+- `computer-mouse.jpg` — Barry A / Unsplash — https://unsplash.com/photos/a-black-computer-mouse-with-a-cord-RD14O46zCac
+- `crayons.jpg` — William Leucht / Unsplash — https://unsplash.com/photos/a-close-up-of-a-red-and-yellow-tube-plEueXFrX00
+- `curtain.jpg` — Manos Gkikas / Unsplash — https://unsplash.com/photos/red-curtain-pPA5ActWLLI
+- `cutting-board.jpg` — Brian Wangenheim / Unsplash — https://unsplash.com/photos/black-and-white-insect-on-brown-wooden-surface-kHopgHd6q-M
+- `desk-organizer.jpg` — Jeff Sheldon / Unsplash — https://unsplash.com/photos/white-apple-mouse-beside-keyboard-mKxdiW2QEkE
+- `dog-bowl.jpg` — Marine Vec / Unsplash — https://unsplash.com/photos/corgi-drinking-water-from-an-orange-bowl-outdoors-oNRyw2qv0zg
+- `dog-leash.jpg` — Helena Lopes / Unsplash — https://unsplash.com/photos/a-happy-golden-retriever-sits-on-a-stone-surface-piKXVHbxbcQ
+- `doll.jpg` — Blond Fox / Unsplash — https://unsplash.com/photos/a-doll-with-long-black-hair-and-purple-dress-UDF3wD18vKw
+- `drone.jpg` — Yilin Li / Unsplash — https://unsplash.com/photos/a-white-drone-flies-in-the-air-Xco32YgjlV4
+- `face-mask.jpg` — Rosa Rafael / Unsplash — https://unsplash.com/photos/woman-receiving-facial-mask-treatment-at-spa-Pe9IXUuC6QU
+- `game-console.jpg` — Georgi Kalaydzhiev / Unsplash — https://unsplash.com/photos/retro-tv-and-vintage-game-console-with-patterned-wallpaper-ADLkT2JF57c
+- `game-controller.jpg` — Georgiy Lyamin / Unsplash — https://unsplash.com/photos/a-black-video-game-controller-on-an-orange-background-jS_U3jo41Gg
+- `gaming-chair.jpg` — fadoul m / Unsplash — https://unsplash.com/photos/a-red-and-black-gaming-chair-with-neon-lights-dTNOrVucutA
+- `gaming-headset.jpg` — Georgi Kalaydzhiev / Unsplash — https://unsplash.com/photos/person-wearing-headphones-from-behind-l16OjjNeGYk
+- `gaming-mouse.jpg` — Rebekah Yip / Unsplash — https://unsplash.com/photos/black-and-blue-corded-computer-mouse-wMT0oiL5XjA
+- `gym-bag.jpg` — Andriyko Podilnyk / Unsplash — https://unsplash.com/photos/clear-plastic-tumbler-inside-blue-bag-sGRJ36ogml8
+- `hair-dryer.jpg` — ola szkolda / Unsplash — https://unsplash.com/photos/two-young-women-with-different-hairstyles-and-a-hair-tool-OU5N_AGq2sk
+- `handbag.jpg` — Arno Senoner / Unsplash — https://unsplash.com/photos/red-leather-handbag-on-white-table-oCXVxwTFwqE
+- `high-heels.jpg` — Elena Golubeva / Unsplash — https://unsplash.com/photos/a-person-wearing-black-high-heels-sits-on-a-chair-abGaNnps2Vs
+- `hoodie.jpg` — Dev Benjamin / Unsplash — https://unsplash.com/photos/young-woman-with-blonde-hair-wearing-a-dark-hoodie-xqhif3j_SAg
+- `jeans.jpg` — Pesce Huang / Unsplash — https://unsplash.com/photos/two-pairs-of-jeans-layered-on-a-person-DD5C2u7hSZ8
+- `jigsaw-puzzle.jpg` — Ashkan Forouzani / Unsplash — https://unsplash.com/photos/green-red-and-yellow-wall-m0l9NBCivuk
+- `jump-rope.jpg` — Rodrigo Rodrigues | WOLF Λ R T / Unsplash — https://unsplash.com/photos/a-woman-is-jumping-rope-in-a-gym-1_n14FOxpxE
+- `kettle.jpg` — Ricardo Avelar / Unsplash — https://unsplash.com/photos/a-white-teapot-with-a-rounded-lid-F_I6NIRh8rs
+- `kids-backpack.jpg` — Daisy D / Unsplash — https://unsplash.com/photos/a-young-child-with-a-backpack-walks-on-a-path-MKRp_j3BCkU
+- `kids-scooter.jpg` — Hiboy / Unsplash — https://unsplash.com/photos/a-little-girl-riding-a-scooter-next-to-a-little-girl-Ug9rOsJ8prk
+- `leather-jacket.jpg` — Rachel Claire / Pexels — https://www.pexels.com/photo/brown-jacket-and-hat-hanging-on-the-wall-8113002/
+- `makeup-brushes.jpg` — Denisa Rama / Unsplash — https://unsplash.com/photos/a-makeup-brush-with-scattered-coral-powder-BuPHrr4rbR0
+- `makeup-palette.jpg` — Element5 Digital / Unsplash — https://unsplash.com/photos/photo-of-assorted-makeup-products-on-gray-surface-ceWgSMd8rvQ
+- `mechanical-keyboard.jpg` — Roy Wen / Unsplash — https://unsplash.com/photos/close-up-of-a-white-mechanical-keyboard-with-blue-switches-XNLdEeILUqw
+- `microphone-pc.jpg` — Klim Musalimov / Unsplash — https://unsplash.com/photos/microphone-on-boom-arm-for-podcasting-fxHq67K11-E
+- `microwave.jpg` — Erik Mclean / Unsplash — https://unsplash.com/photos/white-microwave-oven-turned-off-WtxE9xb0vQU
+- `nail-polish.jpg` — majed swan / Unsplash — https://unsplash.com/photos/stack-of-nail-polish-bottles-with-dripping-polish-dMSyx-_yAOU
+- `notebook.jpg` — Heather Green / Unsplash — https://unsplash.com/photos/a-piece-of-lined-paper-with-red-lines-hKfKmfvPY44
+- `office-chair.jpg` — Luca Bravo / Unsplash — https://unsplash.com/photos/apple-macbook-beside-computer-mouse-on-table-9l_326FISzk
+- `p-backpack.jpg` — Wiser by the Mile / Unsplash — https://unsplash.com/photos/brown-leather-backpack-on-white-surface-3o-X8WJOP5E
+- `p-bedding.jpg` — Liz Vo / Unsplash — https://unsplash.com/photos/a-bed-with-white-sheets-and-white-pillows-pl3sj3DigxM
+- `p-camera.jpg` — Conor Luddy / Unsplash — https://unsplash.com/photos/flat-lay-photography-of-black-sony-dslr-camera-on-black-surface-IVaKksEZmZA
+- `p-coffee.jpg` — Jonny Gios / Unsplash — https://unsplash.com/photos/a-close-up-of-a-coffee-pot-on-a-counter-wjk5aWG1uks
+- `p-cream.jpg` — Jocelyn Morales / Unsplash — https://unsplash.com/photos/white-cosmetic-cream-smear-JiqTLjzEH18
+- `p-dress.jpg` — Tamara Bellis / Unsplash — https://unsplash.com/photos/woman-walking-on-seaside-while-holding-woven-bag-68csPWTnafo
+- `p-dumbbells.jpg` — VD Photography / Unsplash — https://unsplash.com/photos/a-couple-of-black-dumbs-sitting-on-top-of-each-other-H-qxKCedhcc
+- `p-earbuds.jpg` — Daniel Romero / Unsplash — https://unsplash.com/photos/shallow-focus-photo-of-apple-airpods-AgLMrojqjAM
+- `p-football.jpg` — Marko Brečić / Unsplash — https://unsplash.com/photos/shadow-of-foot-kicking-soccer-ball-on-grass-Z9P2g8TuTdA
 - `p-headphones.jpg` — Yogendra Singh / Unsplash — https://unsplash.com/photos/black-akg-wireless-headphones-1iEmBpy_2-s
+- `p-lamp.jpg` — Joel Henry / Unsplash — https://unsplash.com/photos/brown-and-white-table-lamp-with-light-pdIwPL3HU2s
+- `p-laptop.jpg` — Surface / Unsplash — https://unsplash.com/photos/a-woman-sitting-on-a-bed-using-a-laptop-xSiQBSq-I0M
+- `p-lipstick.jpg` — Shamblen Studios / Unsplash — https://unsplash.com/photos/pink-and-brown-makeup-brush-set-xwM61TPMlYk
+- `p-pan.jpg` — Towfiqu barbhuiya / Unsplash — https://unsplash.com/photos/black-round-plate-on-brown-wooden-table-ARvWBP4o1F0
+- `p-perfume.jpg` — majed swan / Unsplash — https://unsplash.com/photos/a-bottle-of-daisy-perfume-with-floral-accents-SYB0KQmt2aY
+- `p-plates.jpg` — Mariana Beltrán / Unsplash — https://unsplash.com/photos/white-round-plate-on-white-table-Z2zmQlZL_3U
+- `p-runners.jpg` — USAMA AKRAM / Unsplash — https://unsplash.com/photos/green-and-black-nike-athletic-shoe-kP6knT7tjn4
 - `p-smartwatch.jpg` — Klim Musalimov / Unsplash — https://unsplash.com/photos/a-person-with-a-wrist-watch-on-their-wrist-C9c_kfmNyzM
 - `p-sneakers.jpg` — Karolina Grabowska / Unsplash — https://unsplash.com/photos/pair-of-white-converse-low-top-sneakers-q_tt9kM157c
-- `p-coffee.jpg` — Jonny Gios / Unsplash — https://unsplash.com/photos/a-close-up-of-a-coffee-pot-on-a-counter-wjk5aWG1uks
-- `p-yoga.jpg` — LyfeFuel / Unsplash — https://unsplash.com/photos/a-woman-sitting-on-a-yoga-mat-with-her-hands-on-her-knees-xRTgc2Oz5ow
-- `p-sunglasses.jpg` — Antonio Verdín / Unsplash — https://unsplash.com/photos/a-pair-of-black-sunglasses-OcjPm75od3o
-- `p-backpack.jpg` — Wiser by the Mile / Unsplash — https://unsplash.com/photos/brown-leather-backpack-on-white-surface-3o-X8WJOP5E
-- `p-tshirt.jpg` — Haryo Setyadi / Unsplash — https://unsplash.com/photos/white-crew-neck-t-shirt-acn5ERAeSb4
-- `p-dress.jpg` — Tamara Bellis / Unsplash — https://unsplash.com/photos/woman-walking-on-seaside-while-holding-woven-bag-68csPWTnafo
-- `p-watch.jpg` — Fabian Heimann / Unsplash — https://unsplash.com/photos/round-silver-colored-fossil-chronograph-watch-at-922-with-brown-leather-band-4R_WEmhx8og
-- `p-earbuds.jpg` — Daniel Romero / Unsplash — https://unsplash.com/photos/shallow-focus-photo-of-apple-airpods-AgLMrojqjAM
 - `p-speaker.jpg` — Nejc Soklič / Unsplash — https://unsplash.com/photos/black-jbl-portable-speaker-on-brown-wooden-table-g5Y5kjOwGwQ
-- `p-laptop.jpg` — Surface / Unsplash — https://unsplash.com/photos/a-woman-sitting-on-a-bed-using-a-laptop-xSiQBSq-I0M
-- `p-camera.jpg` — Conor Luddy / Unsplash — https://unsplash.com/photos/flat-lay-photography-of-black-sony-dslr-camera-on-black-surface-IVaKksEZmZA
-- `p-pan.jpg` — Towfiqu barbhuiya / Unsplash — https://unsplash.com/photos/black-round-plate-on-brown-wooden-table-ARvWBP4o1F0
-- `p-plates.jpg` — Mariana Beltrán / Unsplash — https://unsplash.com/photos/white-round-plate-on-white-table-Z2zmQlZL_3U
-- `p-lamp.jpg` — Joel Henry / Unsplash — https://unsplash.com/photos/brown-and-white-table-lamp-with-light-pdIwPL3HU2s
-- `p-bedding.jpg` — Liz Vo / Unsplash — https://unsplash.com/photos/a-bed-with-white-sheets-and-white-pillows-pl3sj3DigxM
-- `p-dumbbells.jpg` — VD Photography / Unsplash — https://unsplash.com/photos/a-couple-of-black-dumbs-sitting-on-top-of-each-other-H-qxKCedhcc
-- `p-football.jpg` — Marko Brečić / Unsplash — https://unsplash.com/photos/shadow-of-foot-kicking-soccer-ball-on-grass-Z9P2g8TuTdA
-- `p-runners.jpg` — USAMA AKRAM / Unsplash — https://unsplash.com/photos/green-and-black-nike-athletic-shoe-kP6knT7tjn4
-- `p-cream.jpg` — Jocelyn Morales / Unsplash — https://unsplash.com/photos/white-cosmetic-cream-smear-JiqTLjzEH18
-- `p-perfume.jpg` — majed swan / Unsplash — https://unsplash.com/photos/a-bottle-of-daisy-perfume-with-floral-accents-SYB0KQmt2aY
-- `p-lipstick.jpg` — Shamblen Studios / Unsplash — https://unsplash.com/photos/pink-and-brown-makeup-brush-set-xwM61TPMlYk
+- `p-sunglasses.jpg` — Antonio Verdín / Unsplash — https://unsplash.com/photos/a-pair-of-black-sunglasses-OcjPm75od3o
+- `p-tshirt.jpg` — Haryo Setyadi / Unsplash — https://unsplash.com/photos/white-crew-neck-t-shirt-acn5ERAeSb4
+- `p-watch.jpg` — Fabian Heimann / Unsplash — https://unsplash.com/photos/round-silver-colored-fossil-chronograph-watch-at-922-with-brown-leather-band-4R_WEmhx8og
+- `p-yoga.jpg` — LyfeFuel / Unsplash — https://unsplash.com/photos/a-woman-sitting-on-a-yoga-mat-with-her-hands-on-her-knees-xRTgc2Oz5ow
+- `pen-set.jpg` — Klim Musalimov / Unsplash — https://unsplash.com/photos/black-pen-on-white-surface-C4PrbUyYxaY
+- `pet-bed.jpg` — Celyn Bowen / Unsplash — https://unsplash.com/photos/a-brown-and-white-dog-sleeping-in-a-sunlit-armchair-JJ2W8Ih2ujw
+- `pillow.jpg` — Khay Edwards / Unsplash — https://unsplash.com/photos/close-up-of-a-textured-brown-fabric-cushion-with-shadows-FkFUUUi_HLw
+- `polo-shirt.jpg` — Md Ishak Rahman / Unsplash — https://unsplash.com/photos/a-mannequin-wears-a-light-blue-patterned-polo-shirt-DReBKsjEsSk
+- `power-bank.jpg` — Sandisk / Unsplash — https://unsplash.com/photos/portable-ssd-keys-and-pen-next-to-a-black-bag-IFCj_16b2n4
+- `resistance-bands.jpg` — Gilson Gomes / Unsplash — https://unsplash.com/photos/trainer-assisting-woman-with-resistance-band-exercise-ZcleeG3CQrw
+- `rgb-keyboard.jpg` — Michelle Ding / Unsplash — https://unsplash.com/photos/black-and-red-computer-keyboard-sfKigQv7viY
+- `scarf.jpg` — Kelly Sikkema / Unsplash — https://unsplash.com/photos/three-gray-green-and-white-scarf-on-top-of-table-CNjfgzoY8JU
+- `serum-bottle.jpg` — Avtar Singh / Unsplash — https://unsplash.com/photos/clear-glass-dropper-bottle-with-gold-cap-and-label-x0Opr053RHg
+- `shampoo.jpg` — Ela De Pure / Unsplash — https://unsplash.com/photos/shampoo-and-conditioner-bottles-on-shelf-Wlu-dcVLuOI
+- `soap.jpg` — Sincerely Media / Unsplash — https://unsplash.com/photos/a-close-up-of-a-foamy-surface-with-bubbles-Y3Td-v-JRHI
+- `socks.jpg` — NIKHIL / Unsplash — https://unsplash.com/photos/a-pair-of-green-socks-laying-on-top-of-a-white-surface-8Al2ylhlCYk
+- `storage-box.jpg` — Cabri Caldwell / Unsplash — https://unsplash.com/photos/organized-kitchen-drawer-with-baking-pans-wast5QOz77U
+- `swim-goggles.jpg` — Nik / Unsplash — https://unsplash.com/photos/teal-and-pink-goggles-on-brown-boulder-_4V6DYUSkBk
+- `tablet-computer.jpg` — Roberto Nickson / Unsplash — https://unsplash.com/photos/black-ipad-hLgYtX0rPgw
+- `teddy-bear.jpg` — Luwadlin Bosman / Unsplash — https://unsplash.com/photos/a-brown-teddy-bear-sitting-on-top-of-a-desk-WAVA6ZbothA
+- `tennis-racket.jpg` — Naveen Ketterer / Unsplash — https://unsplash.com/photos/hand-holding-tennis-racket-hitting-yellow-ball-a1RmtGY9GCg
+- `toaster.jpg` — Sara Julie / Unsplash — https://unsplash.com/photos/black-and-silver-bread-toaster-yoFIPu3PpgU
+- `toy-car.jpg` — Đào Hiếu / Unsplash — https://unsplash.com/photos/a-person-holds-a-miniature-white-sports-car-HHRduKBK5Xg
+- `usb-cable.jpg` — Adam Birkett / Unsplash — https://unsplash.com/photos/white-sync-cable-6cXZnFCd2KQ
+- `vacuum-cleaner.jpg` — Dreame Vacuum Cleaner / Unsplash — https://unsplash.com/photos/a-person-vacuums-a-wooden-floor-while-a-dog-watches-vhuwdhibmlg
+- `wall-clock.jpg` — Samantha Gades / Unsplash — https://unsplash.com/photos/white-desk-lamp-beside-green-plant-BlIhVfXbi9s
+- `wallet.jpg` — Jakub Żerdzicki / Unsplash — https://unsplash.com/photos/hands-holding-us-dollar-bills-in-a-brown-leather-wallet-qrMPzX59Fqk
+- `water-bottle.jpg` — charlesdeluvio / Unsplash — https://unsplash.com/photos/clear-plastic-bottle-on-white-table-edBR3b2JAuA
+- `webcam.jpg` — Bedirhan Gül / Unsplash — https://unsplash.com/photos/webcam-mounted-on-top-of-a-computer-monitor-Gq8qdtRwwJs
+- `whiteboard.jpg` — Walls.io / Unsplash — https://unsplash.com/photos/a-white-board-with-a-bunch-of-stickers-on-it-C5GeaRZp2D4
+- `wifi-router.jpg` — Compare Fibre / Unsplash — https://unsplash.com/photos/white-router-on-white-table-hXVVNB6Qctg

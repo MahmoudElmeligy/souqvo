@@ -7,10 +7,11 @@ import { PrismaClient } from '@prisma/client';
 import * as argon2 from 'argon2';
 import credits from './credits.json';
 import { seedRbac } from './seed';
+import { seedCatalog2 } from './seed-catalog2';
 const prisma = new PrismaClient();
 const DEMO_PW = 'Demo@12345';
 const cr = credits as Record<string, { photographer: string; url: string }>;
-const credit = (k: string) => `${cr[k].photographer} / Unsplash (${cr[k].url})`;
+const credit = (k: string) => { const c = cr[k]; const src = c.url.includes('pexels.com') ? 'Pexels' : 'Unsplash'; return `${c.photographer} / ${src} (${c.url})`; };
 
 async function user(email: string, fullName: string, role: string) {
   const u = await prisma.user.upsert({ where: { email }, update: {}, create: { email, fullName, passwordHash: await argon2.hash(DEMO_PW), emailVerified: true } });
@@ -90,6 +91,7 @@ async function main() {
       variants: { create: p.v.map(([n, price, stock]: any, i) => ({ sku: `${p.slug}-${i + 1}`.toUpperCase(), name: n, price, inventory: { create: { quantity: stock } } })) },
     } });
   }
+  await seedCatalog2();
   await seedHistory();
   console.log('demo seed done');
 }
