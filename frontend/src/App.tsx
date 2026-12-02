@@ -1,3 +1,16 @@
-import { Route, Routes } from 'react-router-dom';
-import Home from './pages/Home';
-export default function App(){ return <Routes><Route path="/" element={<Home/>}/></Routes>; }
+import { Navigate, Route, Routes } from 'react-router-dom';
+import Layout from './components/Layout';
+import Home from './pages/Home'; import Products from './pages/Products'; import ProductDetail from './pages/ProductDetail';
+import { Login, Register } from './pages/Auth'; import Cart from './pages/Cart'; import Checkout from './pages/Checkout';
+import { Orders, OrderDetail } from './pages/Orders'; import Seller from './pages/Seller'; import Admin from './pages/Admin'; import Credits from './pages/Credits';
+import { useAuth } from './lib/api';
+const Guard = ({ children }: { children: JSX.Element }) => (useAuth((s) => s.user) ? children : <Navigate to="/login" />);
+export default function App() {
+  return (<Routes><Route element={<Layout />}>
+    <Route index element={<Home />} /><Route path="products" element={<Products />} /><Route path="products/:slug" element={<ProductDetail />} />
+    <Route path="login" element={<Login />} /><Route path="register" element={<Register />} /><Route path="credits" element={<Credits />} />
+    <Route path="cart" element={<Guard><Cart /></Guard>} /><Route path="checkout" element={<Guard><Checkout /></Guard>} />
+    <Route path="orders" element={<Guard><Orders /></Guard>} /><Route path="orders/:id" element={<Guard><OrderDetail /></Guard>} />
+    <Route path="seller" element={<Guard><Seller /></Guard>} /><Route path="admin" element={<Guard><Admin /></Guard>} />
+  </Route></Routes>);
+}

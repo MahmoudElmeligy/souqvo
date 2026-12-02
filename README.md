@@ -10,13 +10,16 @@ Stack: NestJS + Prisma + PostgreSQL (backend), React + TypeScript + Vite + Tailw
 ## Status
 | Phase | Status |
 |---|---|
-| 1 Project setup | Backend, Prisma, Postgres, Docker compose done. Frontend scaffold: not yet |
+| 1 Project setup | Done (backend + React frontend scaffold) |
 | 2 Authentication + RBAC | Done, 14 e2e tests passing (real PostgreSQL) |
 | 3 Users & Sellers | Done (profiles, addresses, seller apply/verify/approve, per-seller commission), 21 e2e tests total passing |
 | 4 Catalog (categories, brands, products, variants, inventory, moderation) | Done, 33 e2e tests total passing |
-| 5-16 | Not started |
+| 5 Search (Arabic-aware, filters, sort, facets) | Done |
+| 6-8 Cart, checkout with atomic stock reservation, sandbox payment (idempotent), orders | Done, 48 e2e tests total passing |
+| Frontend: browse, search, product, cart, checkout, orders, seller + admin dashboards | Working slice, Arabic RTL + English |
+| 9-16 | Not started |
 
-Not real yet: payment gateway, Redis/BullMQ, Socket.IO, real email provider (mail is logged in dev).
+Not real yet: payment gateway (sandbox only, no money moves), Redis/BullMQ, Socket.IO, real email provider (mail is logged in dev).
 
 ## Run
 ```
@@ -26,3 +29,7 @@ npm run dev     # API on :3000, Swagger at /api/docs
 npm test
 ```
 Docs (Arabic): `docs/PHASE-2-AUTH-AR.md`.
+
+## Demo
+`npm run seed:demo:local` (backend) loads synthetic data. Demo password for all demo accounts: `Demo@12345` (customer@souqvo.demo, seller1@souqvo.demo, admin@souqvo.demo). Photos: Unsplash, credits in `docs/IMAGE-CREDITS.md`.
+Docs (Arabic): `docs/PHASE-5-8-SEARCH-CART-ORDERS-AR.md`.
