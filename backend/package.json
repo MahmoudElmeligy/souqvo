@@ -1,0 +1,47 @@
+{
+  "name": "nova-market-backend",
+  "version": "0.2.0",
+  "private": true,
+  "description": "NOVA MARKET - multi-vendor e-commerce platform backend (NestJS + Prisma + PostgreSQL)",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/main.js",
+    "dev": "node scripts/with-pg.js ts-node -r tsconfig-paths/register src/main.ts",
+    "prisma": "node scripts/with-pg.js prisma",
+    "seed": "node scripts/with-pg.js ts-node prisma/seed.ts",
+    "test": "jest --config test/jest.config.js --runInBand"
+  },
+  "dependencies": {
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/config": "^4.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/jwt": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "@nestjs/swagger": "^11.0.0",
+    "@nestjs/throttler": "^6.2.1",
+    "@prisma/client": "^6.0.0",
+    "argon2": "^0.41.1",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.14.1",
+    "cookie-parser": "^1.4.7",
+    "helmet": "^8.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.1"
+  },
+  "devDependencies": {
+    "@nestjs/testing": "^11.0.0",
+    "@types/cookie-parser": "^1.4.8",
+    "@types/express": "^5.0.0",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^22.10.0",
+    "@types/supertest": "^6.0.2",
+    "embedded-postgres": "^19.0.0-beta.20",
+    "jest": "^30.0.0",
+    "prisma": "^6.0.0",
+    "supertest": "^7.0.0",
+    "ts-jest": "^29.2.5",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.7.2"
+  }
+}
