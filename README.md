@@ -26,6 +26,7 @@ Stack: NestJS + Prisma + PostgreSQL (backend), React + TypeScript + Vite + Tailw
 | 15 Payouts + audit log + delivery board | Done, 55 e2e tests total passing |
 | 16 Catalog expansion: 98 products, 9 categories, 14 brands, deals (compare-at pricing + /deals page + badges) | Done, 55 e2e tests total passing |
 | 17 Brand pages, seller storefronts, rotating hero, store descriptions | Done, 57 e2e tests total passing |
+| 18 Catalog growth: 150 products, demo banner removed (simulated-payment note kept at checkout) | Done, 57 e2e tests total passing |
 | 18 | Not started |
 
 Not real yet: payment gateway (sandbox only, no money moves), Redis/BullMQ, Socket.IO, real email provider (mail is logged in dev).

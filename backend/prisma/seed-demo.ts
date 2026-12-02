@@ -8,6 +8,7 @@ import * as argon2 from 'argon2';
 import credits from './credits.json';
 import { seedRbac } from './seed';
 import { seedCatalog2 } from './seed-catalog2';
+import { seedCatalog3 } from './seed-catalog3';
 const prisma = new PrismaClient();
 const DEMO_PW = 'Demo@12345';
 const cr = credits as Record<string, { photographer: string; url: string }>;
@@ -94,6 +95,7 @@ async function main() {
     } });
   }
   await seedCatalog2();
+  await seedCatalog3();
   await seedHistory();
   console.log('demo seed done');
 }
