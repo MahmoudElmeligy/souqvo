@@ -6,6 +6,7 @@
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/main.js",
+    "start:render": "prisma db push --skip-generate && ts-node prisma/seed-demo.ts && node dist/main.js",
     "dev": "node scripts/with-pg.js ts-node -r tsconfig-paths/register src/main.ts",
     "prisma": "node scripts/with-pg.js prisma",
     "seed:demo": "ts-node prisma/seed-demo.ts",

@@ -1,0 +1,9 @@
+# Reference for the free Render setup (created by hand in the dashboard; free plans only).
+# API (Web Service, Node, root dir: backend)
+#   Build:  npm ci && npx prisma generate && npm run build
+#   Start:  npm run start:render
+#   Env:    DATABASE_URL (Neon), JWT_ACCESS_SECRET, JWT_REFRESH_SECRET, FRONTEND_URL, NODE_ENV=production
+# Web (Static Site, root dir: frontend)
+#   Build:  npm ci && npm run build      Publish: dist
+#   Env:    VITE_API_URL=https://<api>.onrender.com/api
+#   Rewrite: /* -> /index.html
