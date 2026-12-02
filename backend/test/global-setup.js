@@ -15,7 +15,7 @@ module.exports = async () => {
   process.env.REFRESH_TOKEN_TTL_DAYS = '30';
   process.env.MAIL_DRIVER = 'log';
   // Apply schema (db push: fast, no migration files needed for tests)
-  execFileSync(process.execPath, [require.resolve('prisma/build/index.js'), 'db', 'push', '--skip-generate'], {
+  execFileSync(process.execPath, [require.resolve('prisma/build/index.js'), 'db', 'push', '--skip-generate', '--force-reset'], {
     cwd: path.join(__dirname, '..'),
     env: { ...process.env },
     stdio: 'inherit',

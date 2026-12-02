@@ -19,7 +19,8 @@ function makePg() {
 }
 
 async function ensureStarted(pg) {
-  await pg.initialise();
+  // initdb refuses a non-empty dir, so only initialise on first run
+  if (!require('fs').existsSync(path.join(DB_DIR, 'PG_VERSION'))) await pg.initialise();
   try {
     await pg.start();
   } catch (e) {
