@@ -4,10 +4,12 @@ import { randomUUID } from 'crypto';
 import { PrismaService } from '../common/prisma/prisma.service';
 import { CurrentUser, RequirePermissions } from '../common/decorators';
 import { chargeCard } from './mock-gateway';
+import { priceCoupon } from '../extras/finance-extras.controller';
+import { notify } from '../extras/shop-extras.controller';
 
 export class CartItemDto { @IsUUID() variantId!: string; @IsInt() @Min(1) @Max(20) quantity!: number; }
 export class CartQtyDto { @IsInt() @Min(0) @Max(20) quantity!: number; }
-export class CheckoutDto { @IsUUID() addressId!: string; }
+export class CheckoutDto { @IsUUID() addressId!: string; @IsOptional() @IsString() couponCode?: string; }
 export class PayDto {
   @IsString() @IsNotEmpty() idempotencyKey!: string;
   @IsString() cardNumber!: string; // sandbox only: validated, never stored
@@ -19,7 +21,7 @@ const RESERVATION_MINUTES = 15;
 const FREE_SHIPPING_FROM = 1500;
 const FLAT_SHIPPING = 50;
 const money = (n: number) => Math.round(n * 100) / 100;
-const orderInclude = { items: true, payments: { select: { id: true, status: true, amount: true, reference: true, failureReason: true, createdAt: true }, orderBy: { createdAt: 'desc' as const } } };
+const orderInclude = { items: true, shipment: { include: { events: { orderBy: { at: 'asc' as const } } } }, payments: { select: { id: true, status: true, amount: true, reference: true, failureReason: true, createdAt: true }, orderBy: { createdAt: 'desc' as const } } };
 
 @Controller()
 export class OrdersController implements OnModuleInit, OnModuleDestroy {
@@ -129,6 +131,9 @@ export class OrdersController implements OnModuleInit, OnModuleDestroy {
     });
     subtotal = money(subtotal);
     const shipping = subtotal >= FREE_SHIPPING_FROM ? 0 : FLAT_SHIPPING;
+    // Coupon is validated against the DB subtotal, never the client's numbers.
+    let discount = 0, couponCode: string | null = null;
+    if (d.couponCode) { const q = await priceCoupon(this.prisma, d.couponCode, subtotal, u.id); discount = q.discount; couponCode = q.coupon.code; }
     return this.prisma.$transaction(async (tx) => {
       for (const l of lines) {
         // Atomic reserve: succeeds only if enough free stock remains. Two buyers of the last unit: one wins, one gets 409.
@@ -139,12 +144,19 @@ export class OrdersController implements OnModuleInit, OnModuleDestroy {
       const order = await tx.order.create({
         data: {
           number: 'SQ-' + Date.now().toString(36).toUpperCase() + randomUUID().slice(0, 4).toUpperCase(), userId: u.id,
-          subtotal, shipping, total: money(subtotal + shipping),
+          subtotal, shipping, discount, couponCode, total: money(subtotal + shipping - discount),
           address: { fullName: address.fullName, phone: address.phone, governorate: address.governorate, city: address.city, street: address.street },
           expiresAt: new Date(Date.now() + RESERVATION_MINUTES * 60_000), items: { create: lines },
         },
         include: orderInclude,
       });
+      if (couponCode) {
+        const c = await tx.coupon.findUniqueOrThrow({ where: { code: couponCode } });
+        // Second usage check inside the transaction: two parallel checkouts cannot both pass.
+        if (c.maxUses != null && c.usedCount >= c.maxUses) throw new ConflictException('coupon usage limit reached');
+        await tx.coupon.update({ where: { id: c.id }, data: { usedCount: { increment: 1 } } });
+        await tx.couponRedemption.create({ data: { couponId: c.id, userId: u.id, orderId: order.id } });
+      }
       await tx.cartItem.deleteMany({ where: { cartId: cart.id } });
       return order;
     });
@@ -179,6 +191,7 @@ export class OrdersController implements OnModuleInit, OnModuleDestroy {
         await tx.inventoryMovement.create({ data: { variantId: i.variantId, delta: -i.quantity, reason: 'SALE', note: order.number } });
       }
       await tx.payment.create({ data: { orderId: id, status: 'SUCCEEDED', amount: order.total, reference: charge.reference, idempotencyKey: d.idempotencyKey } });
+      await notify(this.prisma, order.userId, 'تم استلام طلبك', `طلبك ${order.number} مدفوع وسيتم تجهيزه للشحن.`, '/orders/' + id);
       return tx.order.findUniqueOrThrow({ where: { id }, include: orderInclude });
     });
   }
@@ -227,7 +240,10 @@ export class OrdersController implements OnModuleInit, OnModuleDestroy {
     const next = d.fulfilment;
     const allowed: Record<string, string[]> = { NEW: ['SHIPPED'], SHIPPED: ['DELIVERED'], DELIVERED: [] };
     if (!allowed[item.fulfilment]?.includes(next)) throw new BadRequestException(`Cannot go from ${item.fulfilment} to ${next}`);
-    return this.prisma.orderItem.update({ where: { id }, data: { fulfilment: next } });
+    const updated = await this.prisma.orderItem.update({ where: { id }, data: { fulfilment: next } });
+    const o = await this.prisma.order.findUniqueOrThrow({ where: { id: item.orderId } });
+    await notify(this.prisma, o.userId, next === 'SHIPPED' ? 'طلبك في الطريق' : 'تم التوصيل', `طلب ${o.number}: ${item.name} - ${next === 'SHIPPED' ? 'تم الشحن' : 'تم التسليم'}.`, '/orders/' + o.id);
+    return updated;
   }
 
   // ---------- Admin ----------

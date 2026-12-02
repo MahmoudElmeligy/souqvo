@@ -1,15 +1,15 @@
 import { PrismaClient } from '@prisma/client';
 const prisma = new PrismaClient();
-export const PERMISSIONS = ['roles:read', 'roles:manage', 'users:read', 'users:manage', 'sellers:approve', 'products:moderate', 'orders:read_all', 'finance:manage', 'settings:manage', 'support:handle', 'products:manage_own'];
+export const PERMISSIONS = ['roles:read', 'roles:manage', 'users:read', 'users:manage', 'sellers:approve', 'products:moderate', 'orders:read_all', 'finance:manage', 'settings:manage', 'support:handle', 'products:manage_own', 'audit:read', 'shipments:manage'];
 export const ROLE_PERMS: Record<string, string[]> = {
   CUSTOMER: [],
-  SELLER: ['products:manage_own'],
+  SELLER: ['products:manage_own', 'audit:read', 'shipments:manage'],
   SUPER_ADMIN: PERMISSIONS,
-  ADMIN: ['roles:read', 'users:read', 'users:manage', 'sellers:approve', 'products:moderate', 'orders:read_all'],
+  ADMIN: ['roles:read', 'users:read', 'users:manage', 'sellers:approve', 'products:moderate', 'orders:read_all', 'audit:read', 'shipments:manage'],
   SUPPORT_AGENT: ['users:read', 'orders:read_all', 'support:handle'],
   FINANCE_MANAGER: ['orders:read_all', 'finance:manage'],
   PRODUCT_MANAGER: ['products:moderate'],
-  DELIVERY_MANAGER: [],
+  DELIVERY_MANAGER: ['shipments:manage'],
 };
 async function main() {
   for (const key of PERMISSIONS) await prisma.permission.upsert({ where: { key }, update: {}, create: { key } });

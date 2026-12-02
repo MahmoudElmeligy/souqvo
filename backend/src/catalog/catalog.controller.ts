@@ -5,7 +5,7 @@ import { CurrentUser, Public, RequirePermissions } from '../common/decorators';
 import { SORTS, searchProductIds } from './search';
 import { BrandDto, CategoryDto, CreateProductDto, RejectDto, StockDto, UpdateProductDto, VariantDto } from './dto';
 
-const productInclude = { images: { orderBy: { position: 'asc' as const } }, variants: { include: { inventory: true } }, category: true, brand: true };
+const productInclude = { images: { orderBy: { position: 'asc' as const } }, variants: { include: { inventory: true } }, category: true, brand: true, seller: { select: { store: { select: { name: true, slug: true } } } } };
 
 @Controller()
 export class CatalogController {

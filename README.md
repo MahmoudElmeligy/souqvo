@@ -17,7 +17,14 @@ Stack: NestJS + Prisma + PostgreSQL (backend), React + TypeScript + Vite + Tailw
 | 5 Search (Arabic-aware, filters, sort, facets) | Done |
 | 6-8 Cart, checkout with atomic stock reservation, sandbox payment (idempotent), orders | Done, 48 e2e tests total passing |
 | Frontend: browse, search, product, cart, checkout, orders, seller + admin dashboards | Working slice, Arabic RTL + English |
-| 9-16 | Not started |
+| 9 Reviews (moderated, one per user) | Done |
+| 10 Wishlist + Compare | Done |
+| 11 Coupons (server-side pricing, one per user, race-safe) | Done |
+| 12 Shipments + tracking timeline + returns | Done |
+| 13 Notifications | Done |
+| 14 Support tickets | Done |
+| 15 Payouts + audit log + delivery board | Done, 55 e2e tests total passing |
+| 16 | Not started |
 
 Not real yet: payment gateway (sandbox only, no money moves), Redis/BullMQ, Socket.IO, real email provider (mail is logged in dev).
 

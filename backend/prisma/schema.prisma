@@ -25,24 +25,28 @@ model User {
   createdAt     DateTime  @default(now())
   updatedAt     DateTime  @updatedAt
 
-  roles                  UserRole[]
-  refreshTokens          RefreshToken[]
-  emailTokens            EmailVerificationToken[]
-  passwordResetTokens    PasswordResetToken[]
-  profile                UserProfile?
-  addresses              Address[]
-  seller                 Seller?
-  cart                   Cart?
-  orders                 Order[]
+  roles               UserRole[]
+  refreshTokens       RefreshToken[]
+  emailTokens         EmailVerificationToken[]
+  passwordResetTokens PasswordResetToken[]
+  profile             UserProfile?
+  addresses           Address[]
+  seller              Seller?
+  cart                Cart?
+  orders              Order[]
+  reviews             Review[]
+  wishlist            WishlistItem[]
+  notifications       Notification[]
+  tickets             SupportTicket[]
 
   @@map("users")
 }
 
 model Role {
-  id          String           @id @default(uuid())
-  name        String           @unique // e.g. CUSTOMER, SELLER, ADMIN
+  id          String   @id @default(uuid())
+  name        String   @unique // e.g. CUSTOMER, SELLER, ADMIN
   description String?
-  createdAt   DateTime         @default(now())
+  createdAt   DateTime @default(now())
 
   users       UserRole[]
   permissions RolePermission[]
@@ -51,11 +55,11 @@ model Role {
 }
 
 model Permission {
-  id          String           @id @default(uuid())
-  key         String           @unique // e.g. "products:create"
+  id          String  @id @default(uuid())
+  key         String  @unique // e.g. "products:create"
   description String?
 
-  roles       RolePermission[]
+  roles RolePermission[]
 
   @@map("permissions")
 }
@@ -91,7 +95,7 @@ model RefreshToken {
   familyId   String
   expiresAt  DateTime
   revokedAt  DateTime?
-  replacedBy String?   // id of the token that replaced this one
+  replacedBy String? // id of the token that replaced this one
   createdAt  DateTime  @default(now())
 
   @@index([userId])
@@ -128,14 +132,14 @@ model PasswordResetToken {
 // ---------- System ----------
 
 model AuditLog {
-  id         String   @id @default(uuid())
-  userId     String?
-  action     String   // e.g. "auth.register", "auth.login"
-  entity     String?
-  entityId   String?
-  metadata   Json?
-  ip         String?
-  createdAt  DateTime @default(now())
+  id        String   @id @default(uuid())
+  userId    String?
+  action    String // e.g. "auth.register", "auth.login"
+  entity    String?
+  entityId  String?
+  metadata  Json?
+  ip        String?
+  createdAt DateTime @default(now())
 
   @@index([userId])
   @@index([action])
@@ -151,21 +155,23 @@ model UserProfile {
   bio       String?
   language  String   @default("ar") // ar | en
   updatedAt DateTime @updatedAt
+
   @@map("user_profiles")
 }
 
 model Address {
-  id         String   @id @default(uuid())
-  userId     String
-  user       User     @relation(fields: [userId], references: [id], onDelete: Cascade)
-  label      String?
-  fullName   String
-  phone      String
+  id          String   @id @default(uuid())
+  userId      String
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  label       String?
+  fullName    String
+  phone       String
   governorate String
-  city       String
-  street     String
-  isDefault  Boolean  @default(false)
-  createdAt  DateTime @default(now())
+  city        String
+  street      String
+  isDefault   Boolean  @default(false)
+  createdAt   DateTime @default(now())
+
   @@index([userId])
   @@map("addresses")
 }
@@ -178,19 +184,21 @@ enum SellerStatus {
 }
 
 model Seller {
-  id             String       @id @default(uuid())
-  userId         String       @unique
-  user           User         @relation(fields: [userId], references: [id], onDelete: Cascade)
-  businessName   String
-  status         SellerStatus @default(PENDING)
-  commissionRate Decimal      @default(10) @db.Decimal(5, 2) // percent, per seller
+  id              String           @id @default(uuid())
+  userId          String           @unique
+  user            User             @relation(fields: [userId], references: [id], onDelete: Cascade)
+  businessName    String
+  status          SellerStatus     @default(PENDING)
+  commissionRate  Decimal          @default(10) @db.Decimal(5, 2) // percent, per seller
   rejectionReason String?
-  approvedAt     DateTime?
-  createdAt      DateTime     @default(now())
-  updatedAt      DateTime     @updatedAt
-  store          Store?
-  documents      SellerDocument[]
-  products       Product[]
+  approvedAt      DateTime?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  store           Store?
+  documents       SellerDocument[]
+  products        Product[]
+  payouts         Payout[]
+
   @@index([status])
   @@map("sellers")
 }
@@ -204,6 +212,7 @@ model Store {
   description String?
   logoUrl     String?
   createdAt   DateTime @default(now())
+
   @@map("stores")
 }
 
@@ -211,10 +220,11 @@ model SellerDocument {
   id        String   @id @default(uuid())
   sellerId  String
   seller    Seller   @relation(fields: [sellerId], references: [id], onDelete: Cascade)
-  type      String   // COMMERCIAL_REGISTER | TAX_CARD | NATIONAL_ID
+  type      String // COMMERCIAL_REGISTER | TAX_CARD | NATIONAL_ID
   fileUrl   String
   verified  Boolean  @default(false)
   createdAt DateTime @default(now())
+
   @@index([sellerId])
   @@map("seller_documents")
 }
@@ -222,18 +232,19 @@ model SellerDocument {
 // ---------- Phase 4: catalog ----------
 
 model Category {
-  id        String     @id @default(uuid())
-  name      String
-  nameAr    String?
-  slug      String     @unique
-  parentId  String?
-  parent    Category?  @relation("CategoryTree", fields: [parentId], references: [id])
-  children  Category[] @relation("CategoryTree")
-  imageUrl  String?
-  imageCredit String?
+  id             String     @id @default(uuid())
+  name           String
+  nameAr         String?
+  slug           String     @unique
+  parentId       String?
+  parent         Category?  @relation("CategoryTree", fields: [parentId], references: [id])
+  children       Category[] @relation("CategoryTree")
+  imageUrl       String?
+  imageCredit    String?
   // Commission override per category (percent). null = use the seller's rate.
-  commissionRate Decimal? @db.Decimal(5, 2)
-  products  Product[]
+  commissionRate Decimal?   @db.Decimal(5, 2)
+  products       Product[]
+
   @@map("categories")
 }
 
@@ -243,6 +254,7 @@ model Brand {
   slug     String    @unique
   logoUrl  String?
   products Product[]
+
   @@map("brands")
 }
 
@@ -254,23 +266,26 @@ enum ProductStatus {
 }
 
 model Product {
-  id          String        @id @default(uuid())
-  sellerId    String
-  seller      Seller        @relation(fields: [sellerId], references: [id])
-  categoryId  String
-  category    Category      @relation(fields: [categoryId], references: [id])
-  brandId     String?
-  brand       Brand?        @relation(fields: [brandId], references: [id])
-  name        String
-  slug        String        @unique
-  description String?
-  status      ProductStatus @default(DRAFT)
+  id              String           @id @default(uuid())
+  sellerId        String
+  seller          Seller           @relation(fields: [sellerId], references: [id])
+  categoryId      String
+  category        Category         @relation(fields: [categoryId], references: [id])
+  brandId         String?
+  brand           Brand?           @relation(fields: [brandId], references: [id])
+  name            String
+  slug            String           @unique
+  description     String?
+  status          ProductStatus    @default(DRAFT)
   rejectionReason String?
-  deletedAt   DateTime?
-  createdAt   DateTime      @default(now())
-  updatedAt   DateTime      @updatedAt
-  images      ProductImage[]
-  variants    ProductVariant[]
+  deletedAt       DateTime?
+  createdAt       DateTime         @default(now())
+  updatedAt       DateTime         @updatedAt
+  images          ProductImage[]
+  variants        ProductVariant[]
+  reviews         Review[]
+  wishlisted      WishlistItem[]
+
   @@index([sellerId])
   @@index([categoryId])
   @@index([status])
@@ -285,22 +300,24 @@ model ProductImage {
   alt       String?
   credit    String? // photographer / source, required for licensed stock photos
   position  Int     @default(0)
+
   @@index([productId])
   @@map("product_images")
 }
 
 model ProductVariant {
-  id         String   @id @default(uuid())
+  id         String              @id @default(uuid())
   productId  String
-  product    Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
-  sku        String   @unique
-  name       String   // e.g. "Black / 128GB"
-  price      Decimal  @db.Decimal(12, 2)
-  attributes Json?    // {"color":"Black","storage":"128GB"}
-  isActive   Boolean  @default(true)
+  product    Product             @relation(fields: [productId], references: [id], onDelete: Cascade)
+  sku        String              @unique
+  name       String // e.g. "Black / 128GB"
+  price      Decimal             @db.Decimal(12, 2)
+  attributes Json? // {"color":"Black","storage":"128GB"}
+  isActive   Boolean             @default(true)
   inventory  Inventory?
   movements  InventoryMovement[]
   cartItems  CartItem[]
+
   @@index([productId])
   @@map("product_variants")
 }
@@ -311,6 +328,7 @@ model Inventory {
   quantity  Int            @default(0) // physical stock
   reserved  Int            @default(0) // held by checkouts (phase 7)
   updatedAt DateTime       @updatedAt
+
   @@map("inventory")
 }
 
@@ -319,10 +337,11 @@ model InventoryMovement {
   variantId String
   variant   ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
   delta     Int
-  reason    String         // INITIAL | RESTOCK | ADJUSTMENT | SALE | RETURN | RESERVE | RELEASE
+  reason    String // INITIAL | RESTOCK | ADJUSTMENT | SALE | RETURN | RESERVE | RELEASE
   note      String?
   createdBy String?
   createdAt DateTime       @default(now())
+
   @@index([variantId])
   @@map("inventory_movements")
 }
@@ -333,6 +352,7 @@ model Cart {
   user      User       @relation(fields: [userId], references: [id], onDelete: Cascade)
   items     CartItem[]
   updatedAt DateTime   @updatedAt
+
   @@map("carts")
 }
 
@@ -343,6 +363,7 @@ model CartItem {
   variantId String
   variant   ProductVariant @relation(fields: [variantId], references: [id], onDelete: Cascade)
   quantity  Int
+
   @@unique([cartId, variantId])
   @@map("cart_items")
 }
@@ -361,20 +382,25 @@ enum FulfilmentStatus {
 }
 
 model Order {
-  id          String      @id @default(uuid())
-  number      String      @unique
-  userId      String
-  user        User        @relation(fields: [userId], references: [id])
-  status      OrderStatus @default(PENDING_PAYMENT)
-  subtotal    Decimal     @db.Decimal(12, 2)
-  shipping    Decimal     @db.Decimal(12, 2)
-  total       Decimal     @db.Decimal(12, 2)
-  address     Json        // snapshot: later address edits must not change old orders
-  expiresAt   DateTime    // stock reservation lifetime
-  paidAt      DateTime?
-  createdAt   DateTime    @default(now())
-  items       OrderItem[]
-  payments    Payment[]
+  id         String          @id @default(uuid())
+  number     String          @unique
+  userId     String
+  user       User            @relation(fields: [userId], references: [id])
+  status     OrderStatus     @default(PENDING_PAYMENT)
+  subtotal   Decimal         @db.Decimal(12, 2)
+  shipping   Decimal         @db.Decimal(12, 2)
+  discount   Decimal         @default(0) @db.Decimal(12, 2)
+  couponCode String?
+  total      Decimal         @db.Decimal(12, 2)
+  address    Json // snapshot: later address edits must not change old orders
+  expiresAt  DateTime // stock reservation lifetime
+  paidAt     DateTime?
+  createdAt  DateTime        @default(now())
+  items      OrderItem[]
+  payments   Payment[]
+  shipment   Shipment?
+  returns    ReturnRequest[]
+
   @@index([userId])
   @@index([status, expiresAt])
   @@map("orders")
@@ -387,7 +413,7 @@ model OrderItem {
   variantId      String
   sellerId       String
   productId      String
-  name           String           // snapshots: catalog edits must not rewrite history
+  name           String // snapshots: catalog edits must not rewrite history
   sku            String
   imageUrl       String?
   unitPrice      Decimal          @db.Decimal(12, 2)
@@ -395,6 +421,7 @@ model OrderItem {
   commissionRate Decimal          @db.Decimal(5, 2)
   commission     Decimal          @db.Decimal(12, 2)
   fulfilment     FulfilmentStatus @default(NEW)
+
   @@index([orderId])
   @@index([sellerId])
   @@map("order_items")
@@ -405,12 +432,175 @@ model Payment {
   orderId        String
   order          Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
   provider       String   @default("mock")
-  status         String   // SUCCEEDED | FAILED
+  status         String // SUCCEEDED | FAILED
   amount         Decimal  @db.Decimal(12, 2)
   reference      String
   failureReason  String?
   idempotencyKey String   @unique
   createdAt      DateTime @default(now())
+
   @@index([orderId])
   @@map("payments")
+}
+
+// ---------- Phase 9: reviews ----------
+model Review {
+  id        String   @id @default(uuid())
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  rating    Int // 1-5
+  title     String?
+  body      String
+  status    String   @default("PENDING") // PENDING | APPROVED | REJECTED
+  createdAt DateTime @default(now())
+
+  @@unique([productId, userId])
+  @@index([productId, status])
+  @@map("reviews")
+}
+
+// ---------- Phase 10: wishlist ----------
+model WishlistItem {
+  id        String   @id @default(uuid())
+  userId    String
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId String
+  product   Product  @relation(fields: [productId], references: [id], onDelete: Cascade)
+  createdAt DateTime @default(now())
+
+  @@unique([userId, productId])
+  @@map("wishlist_items")
+}
+
+// ---------- Phase 11: coupons ----------
+model Coupon {
+  id          String             @id @default(uuid())
+  code        String             @unique
+  kind        String // PERCENT | FIXED
+  value       Decimal            @db.Decimal(12, 2)
+  minSubtotal Decimal            @default(0) @db.Decimal(12, 2)
+  maxUses     Int?
+  usedCount   Int                @default(0)
+  startsAt    DateTime?
+  endsAt      DateTime?
+  active      Boolean            @default(true)
+  redemptions CouponRedemption[]
+
+  @@map("coupons")
+}
+
+model CouponRedemption {
+  id        String   @id @default(uuid())
+  couponId  String
+  coupon    Coupon   @relation(fields: [couponId], references: [id], onDelete: Cascade)
+  userId    String
+  orderId   String   @unique
+  createdAt DateTime @default(now())
+
+  @@map("coupon_redemptions")
+}
+
+// ---------- Phase 12: shipments, tracking, returns ----------
+model Shipment {
+  id             String          @id @default(uuid())
+  orderId        String          @unique
+  order          Order           @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  carrier        String
+  trackingNumber String
+  status         String          @default("PREPARING") // PREPARING | PICKED_UP | IN_TRANSIT | OUT_FOR_DELIVERY | DELIVERED | FAILED
+  events         ShipmentEvent[]
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  @@index([status])
+  @@map("shipments")
+}
+
+model ShipmentEvent {
+  id         String   @id @default(uuid())
+  shipmentId String
+  shipment   Shipment @relation(fields: [shipmentId], references: [id], onDelete: Cascade)
+  status     String
+  note       String?
+  at         DateTime @default(now())
+
+  @@index([shipmentId, at])
+  @@map("shipment_events")
+}
+
+model ReturnRequest {
+  id        String   @id @default(uuid())
+  orderId   String
+  order     Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  userId    String
+  reason    String
+  status    String   @default("REQUESTED") // REQUESTED | APPROVED | REJECTED | REFUNDED
+  adminNote String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([userId])
+  @@map("return_requests")
+}
+
+// ---------- Phase 13: notifications ----------
+model Notification {
+  id        String    @id @default(uuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  title     String
+  body      String
+  link      String?
+  readAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId, readAt])
+  @@map("notifications")
+}
+
+// ---------- Phase 14: support tickets ----------
+model SupportTicket {
+  id        String          @id @default(uuid())
+  userId    String
+  user      User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  subject   String
+  status    String          @default("OPEN") // OPEN | ANSWERED | CLOSED
+  priority  String          @default("NORMAL") // LOW | NORMAL | HIGH
+  messages  TicketMessage[]
+  createdAt DateTime        @default(now())
+  updatedAt DateTime        @updatedAt
+
+  @@index([status])
+  @@map("support_tickets")
+}
+
+model TicketMessage {
+  id        String        @id @default(uuid())
+  ticketId  String
+  ticket    SupportTicket @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  authorId  String
+  isStaff   Boolean       @default(false)
+  body      String
+  createdAt DateTime      @default(now())
+
+  @@index([ticketId, createdAt])
+  @@map("ticket_messages")
+}
+
+// ---------- Phase 15: payouts ----------
+model Payout {
+  id        String    @id @default(uuid())
+  sellerId  String
+  seller    Seller    @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  amount    Decimal   @db.Decimal(12, 2)
+  period    String // e.g. "2026-11"
+  status    String    @default("PENDING") // PENDING | PAID | REJECTED
+  reference String?
+  paidAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@unique([sellerId, period])
+  @@map("payouts")
 }

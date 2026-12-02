@@ -10,13 +10,15 @@ export default function Checkout() {
   const addrs = useQuery({ queryKey: ['addresses'], queryFn: () => api('/users/me/addresses') });
   const [a, setA] = useState({ fullName: '', phone: '', governorate: 'Cairo', city: '', street: '' });
   const [order, setOrder] = useState<any>(null); const [card, setCard] = useState('4242 4242 4242 4242'); const [err, setErr] = useState(''); const [busy, setBusy] = useState(false);
+  const [coupon, setCoupon] = useState(''); const [quote, setQuote] = useState<{ code: string; discount: number } | null>(null);
+  const applyCoupon = async () => { setErr(''); try { setQuote(await api('/coupons/quote', { method: 'POST', body: { code: coupon, subtotal: cart.data?.subtotal ?? 0 } })); } catch (x: any) { setQuote(null); setErr(x.message); } };
   const [key] = useState(() => crypto.randomUUID());
   const place = async (e: React.FormEvent) => {
     e.preventDefault(); setErr(''); setBusy(true);
     try {
       let id = addrs.data?.find((x: any) => x.isDefault)?.id ?? addrs.data?.[0]?.id;
       if (!id) id = (await api('/users/me/addresses', { method: 'POST', body: a })).id;
-      setOrder(await api('/checkout', { method: 'POST', body: { addressId: id } })); qc.invalidateQueries({ queryKey: ['cart'] });
+      setOrder(await api('/checkout', { method: 'POST', body: { addressId: id, couponCode: quote?.code } })); qc.invalidateQueries({ queryKey: ['cart'] });
     } catch (x: any) { setErr(x.message); } finally { setBusy(false); }
   };
   const pay = async (e: React.FormEvent) => {
@@ -36,7 +38,11 @@ export default function Checkout() {
   const hasAddr = (addrs.data?.length ?? 0) > 0;
   return (<form onSubmit={place} className="mx-auto max-w-md px-4 py-10 space-y-3">
     <h1 className="text-2xl font-extrabold">{t('checkout')}</h1>
-    {cart.data && <p className="text-sm text-slate-600">{t('total')}: <b>{money(cart.data.total)} {t('egp')}</b></p>}
+    {cart.data && <div className="text-sm text-slate-600 space-y-1"><p>{t('subtotal')}: {money(cart.data.subtotal)} · {t('shipping')}: {cart.data.shipping === 0 ? t('free') : money(cart.data.shipping)}</p>
+      {quote && <p className="text-emerald-600">{t('discount')} ({quote.code}): -{money(quote.discount)}</p>}
+      <p>{t('total')}: <b>{money(cart.data.total - (quote?.discount ?? 0))} {t('egp')}</b></p></div>}
+    <div className="flex gap-2"><input className={inp} placeholder={t('coupon')} value={coupon} onChange={(e) => setCoupon(e.target.value)} />
+      <button type="button" onClick={applyCoupon} disabled={!coupon} className="rounded-full border px-4 text-sm font-semibold">{t('apply')}</button></div>
     {hasAddr ? <p className="text-sm rounded-lg bg-white p-3 border">{addrs.data[0].fullName}, {addrs.data[0].street}, {addrs.data[0].city}, {addrs.data[0].governorate}</p> : <>
       <p className="font-semibold text-sm">{t('address')}</p>
       <input className={inp} placeholder={t('fullname')} value={a.fullName} onChange={(e) => setA({ ...a, fullName: e.target.value })} required />

@@ -3,6 +3,8 @@ import Layout from './components/Layout';
 import Home from './pages/Home'; import Products from './pages/Products'; import ProductDetail from './pages/ProductDetail';
 import { Login, Register } from './pages/Auth'; import Cart from './pages/Cart'; import Checkout from './pages/Checkout';
 import { Orders, OrderDetail } from './pages/Orders'; import Seller from './pages/Seller'; import Admin from './pages/Admin'; import Credits from './pages/Credits';
+import Wishlist from './pages/Wishlist'; import Compare from './pages/Compare'; import Notifications from './pages/Notifications';
+import Support from './pages/Support'; import Delivery from './pages/Delivery';
 import { useAuth } from './lib/api';
 const Guard = ({ children }: { children: JSX.Element }) => (useAuth((s) => s.user) ? children : <Navigate to="/login" />);
 export default function App() {
@@ -12,5 +14,8 @@ export default function App() {
     <Route path="cart" element={<Guard><Cart /></Guard>} /><Route path="checkout" element={<Guard><Checkout /></Guard>} />
     <Route path="orders" element={<Guard><Orders /></Guard>} /><Route path="orders/:id" element={<Guard><OrderDetail /></Guard>} />
     <Route path="seller" element={<Guard><Seller /></Guard>} /><Route path="admin" element={<Guard><Admin /></Guard>} />
+    <Route path="wishlist" element={<Guard><Wishlist /></Guard>} /><Route path="compare" element={<Compare />} />
+    <Route path="notifications" element={<Guard><Notifications /></Guard>} /><Route path="support" element={<Guard><Support /></Guard>} />
+    <Route path="delivery" element={<Guard><Delivery /></Guard>} />
   </Route></Routes>);
 }
