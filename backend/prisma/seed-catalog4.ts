@@ -1,10 +1,17 @@
-/** Catalog growth from JSON batches in prisma/catalog-data/*.json. Idempotent: existing slugs are skipped. Photos Unsplash, credits in docs/IMAGE-CREDITS.md. */
+/** Catalog growth from JSON batches in prisma/catalog-data/*.json. Idempotent: existing slugs are skipped. Images are stock photos (Unsplash) or generated placeholder artwork; credits in docs/IMAGE-CREDITS.md. */
 import { PrismaClient } from '@prisma/client';
 import * as fs from 'fs';
 import * as path from 'path';
 import credits from './credits.json';
-const cr = credits as Record<string, { photographer: string; url: string }>;
-const credit = (k: string) => { const c = cr[k]; return `${c.photographer} / Unsplash (${c.url})`; };
+type Credit = { photographer: string; url: string; source?: string; license?: string };
+const cr = credits as Record<string, Credit>;
+const PLACEHOLDER = 'Souqvo placeholder illustration (not the actual product)';
+const credit = (k: string) => {
+  const c = cr[k];
+  if (!c || c.source === 'placeholder') return PLACEHOLDER;
+  if (c.source) return `${c.photographer} / ${c.source}${c.license ? `, ${c.license}` : ''}${c.url ? ` (${c.url})` : ''}`;
+  return `${c.photographer} / Unsplash (${c.url})`;
+};
 const prisma = new PrismaClient();
 export async function seedCatalog4() {
   const dir = path.join(__dirname, 'catalog-data');
