@@ -33,7 +33,7 @@ Stack: NestJS + Prisma + PostgreSQL (backend), React + TypeScript + Vite + Tailw
 | 22 Security: demo staff accounts read-only, no PII reads, neutral no-payment note at checkout | Done, 57 e2e tests passing |
 | 23 Catalog batch 4: 451 products, placeholder artwork for new batches | Done, 57 e2e tests passing |
 | 24 Catalog batch 5: 552 products, placeholder artwork | Done, 57 e2e tests passing |
-| 25 Catalog batch 6: 652 products, placeholder artwork | Prepared, not yet deployed |
+| 25 Catalog batch 6: 652 products, placeholder artwork | Done, 57 e2e tests passing |
 
 Not real yet: payment gateway (sandbox only, no money moves), Redis/BullMQ, Socket.IO, real email provider (mail is logged in dev).
 
