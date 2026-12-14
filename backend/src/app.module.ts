@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 import { APP_GUARD } from '@nestjs/core';
+import { CsrfGuard } from './common/security/csrf.guard';
 import { ThrottlerGuard, ThrottlerModule } from '@nestjs/throttler';
 import { PrismaModule } from './common/prisma/prisma.module';
 import { MailModule } from './mail/mail.module';
@@ -19,6 +20,7 @@ import { PermissionsGuard } from './common/guards/permissions.guard';
   imports: [ThrottlerModule.forRoot([{ ttl: 60000, limit: process.env.NODE_ENV === 'test' ? 10000 : 120 }]), PrismaModule, MailModule, AuthModule],
   controllers: [HealthController, UsersController, SellersController, CatalogController, OrdersController, ReviewsController, WishlistController, NotificationsController, ReturnsController, SupportController, CouponsController, PayoutsController, AdminAuditController, ShipmentsController],
   providers: [
+    { provide: APP_GUARD, useClass: CsrfGuard },
     { provide: APP_GUARD, useClass: ThrottlerGuard },
     { provide: APP_GUARD, useClass: JwtAuthGuard },
     { provide: APP_GUARD, useClass: PermissionsGuard },

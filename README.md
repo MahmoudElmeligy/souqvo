@@ -35,8 +35,23 @@ Stack: NestJS + Prisma + PostgreSQL (backend), React + TypeScript + Vite + Tailw
 | 24 Catalog batch 5: 552 products, placeholder artwork | Done, 57 e2e tests passing |
 | 25 Catalog batch 6: 652 products, placeholder artwork | Done, 57 e2e tests passing |
 | 26 Catalog batch 7: 752 products, placeholder artwork | Done, 57 e2e tests passing |
+| 27 Security: cross-site request forgery guard on state-changing requests, 6 new tests | Done, 63 e2e tests passing |
+
+## Remaining work that needs an account or spend
+These four are deliberately not started: each needs an account, a paid service, or his decision. Costs are rough and worth confirming before signing up.
+
+| Item | Why it needs him | Rough cost |
+|---|---|---|
+| Real payment gateway | Needs a merchant account and KYC in his name (Paymob or Fawry locally; Stripe does not settle in Egypt) | No monthly fee; per-transaction commission around 2.5-3% |
+| Real email provider | Needs an account and a verified sending domain | Resend free tier covers about 3,000 emails/month; paid plans from about $20/month |
+| Socket.IO real-time + Redis/BullMQ background jobs | Needs a Redis instance and a host that keeps connections alive | Upstash Redis has a free tier; a Render instance that stays awake is about $7/month |
+| Payment and shipping webhooks | Follows from the gateway choice; needs a public endpoint and signing secret | No separate cost |
 
 Not real yet: payment gateway (sandbox only, no money moves), Redis/BullMQ, Socket.IO, real email provider (mail is logged in dev).
+
+## Security notes
+- Auth tokens are Bearer JWTs kept in the SPA's storage, not cookies, so a third-party site cannot ride a logged-in session. On top of that, every state-changing request that carries an `Origin` or `Referer` must come from an allowed frontend origin (`FRONTEND_URL` / `ALLOWED_ORIGINS`, comma-separated); anything else gets 403.
+- Demo staff accounts are read-only and cannot read visitor PII (phase 22).
 
 ## Run
 ```
