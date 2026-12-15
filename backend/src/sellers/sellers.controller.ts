@@ -16,6 +16,14 @@ class DocumentDto {
 }
 class RejectDto { @IsString() @MinLength(3) reason!: string; }
 class CommissionDto { @IsNumber() @Min(0) @Max(100) rate!: number; }
+class StoreSettingsDto {
+  @IsOptional() @IsString() @MinLength(2) @MaxLength(80) name?: string;
+  @IsOptional() @IsString() @Matches(/^[a-z0-9]+(-[a-z0-9]+)*$/, { message: 'slug must be lowercase letters, digits and dashes' }) @MaxLength(60) slug?: string;
+  @IsOptional() @IsString() @MaxLength(500) description?: string;
+  @IsOptional() @IsUrl({ require_protocol: true, require_tld: false, protocols: ['http', 'https'] }) logoUrl?: string;
+  @IsOptional() @IsUrl({ require_protocol: true, require_tld: false, protocols: ['http', 'https'] }) bannerUrl?: string;
+  @IsOptional() @IsString() @Matches(/^#[0-9a-fA-F]{6}$/, { message: 'themeColor must be a hex colour like #f97316' }) themeColor?: string;
+}
 
 @Controller()
 export class SellersController {
@@ -49,6 +57,27 @@ export class SellersController {
   }
 
   // ----- Admin side -----
+  // The seller edits their own storefront: name, slug, description and branding.
+  @Get('seller/store') @RequirePermissions('products:manage_own')
+  async myStore(@CurrentUser() u: any) {
+    const s = await this.prisma.seller.findUnique({ where: { userId: u.id }, include: { store: true } });
+    if (!s || !s.store) throw new NotFoundException('store not found');
+    return s.store;
+  }
+
+  @Patch('seller/store') @RequirePermissions('products:manage_own')
+  async updateStore(@CurrentUser() u: any, @Body() d: StoreSettingsDto) {
+    const s = await this.prisma.seller.findUnique({ where: { userId: u.id }, include: { store: true } });
+    if (!s || !s.store) throw new NotFoundException('store not found');
+    if (d.slug && d.slug !== s.store.slug) {
+      const taken = await this.prisma.store.findUnique({ where: { slug: d.slug } });
+      if (taken) throw new ConflictException('store slug taken');
+    }
+    const store = await this.prisma.store.update({ where: { id: s.store.id }, data: d });
+    await this.audit.log('store.settings.update', { userId: u.id, entity: 'Store', entityId: store.id, metadata: { changed: Object.keys(d) } });
+    return store;
+  }
+
   @Get('admin/sellers') @RequirePermissions('sellers:approve')
   adminList(@Query('status') status?: string) {
     return this.prisma.seller.findMany({ where: status ? { status: status as any } : {}, include: { store: true, documents: true }, orderBy: { createdAt: 'asc' } });

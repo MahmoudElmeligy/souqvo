@@ -211,6 +211,8 @@ model Store {
   slug        String   @unique
   description String?
   logoUrl     String?
+  bannerUrl   String?
+  themeColor  String?
   createdAt   DateTime @default(now())
 
   @@map("stores")
