@@ -3,7 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { api } from '../lib/api';
 import { useT } from '../lib/i18n';
 import ProductCard from '../components/ProductCard';
-import { Empty, ErrorState, Loading } from '../components/States';
+import { Empty, ErrorState, GridSkeleton } from '../components/States';
 /** Page numbers worth showing: first, last and a couple around the current page. */
 function pageWindow(pages: number, current: number) {
   const wanted = new Set<number>([1, pages, current - 1, current, current + 1]);
@@ -34,7 +34,7 @@ export default function Products() {
       <label className="text-xs text-slate-500">{t('maxp')}<input type="number" className={inp + ' block w-28'} defaultValue={sp.get('maxPrice') || ''} onBlur={(e) => set('maxPrice', e.target.value)} /></label>
       <label className="text-sm flex items-center gap-2 pb-2"><input type="checkbox" checked={sp.get('inStock') === 'true'} onChange={(e) => set('inStock', e.target.checked ? 'true' : '')} />{t('instock')}</label>
     </div>
-    {res.isError ? <ErrorState onRetry={() => res.refetch()} /> : res.isLoading ? <Loading /> : res.data?.items.length === 0 ? <Empty title={t('noresults')} hint={t('emptytitle')} /> :
+    {res.isError ? <ErrorState onRetry={() => res.refetch()} /> : res.isLoading ? <GridSkeleton count={8} /> : res.data?.items.length === 0 ? <Empty title={t('noresults')} hint={t('emptytitle')} /> :
       <div className="grid grid-cols-2 md:grid-cols-4 gap-5">{res.data.items.map((p: any) => <ProductCard key={p.id} p={p} />)}</div>}
     {pages > 1 && <div className="flex flex-wrap gap-2 justify-center mt-8">
       <button onClick={() => { const x = new URLSearchParams(sp); x.set('page', String(Math.max(1, page - 1))); setSp(x); }} disabled={page === 1}

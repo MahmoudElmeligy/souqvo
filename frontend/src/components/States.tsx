@@ -37,3 +37,24 @@ export function ErrorState({ onRetry, message }: { onRetry?: () => void; message
     </div>
   );
 }
+
+/** A card-shaped placeholder for the product grid, so the first paint does not jump. */
+export function CardSkeleton() {
+  return (
+    <div className="bg-white rounded-2xl overflow-hidden shadow-sm" aria-hidden="true">
+      <div className="h-52 bg-slate-100 animate-pulse" />
+      <div className="p-4 space-y-2">
+        <div className="h-3 w-3/4 rounded bg-slate-100 animate-pulse" />
+        <div className="h-3 w-1/3 rounded bg-slate-100 animate-pulse" />
+      </div>
+    </div>
+  );
+}
+
+export function GridSkeleton({ count = 8 }: { count?: number }) {
+  return (
+    <div className="grid grid-cols-2 md:grid-cols-4 gap-5" role="status" aria-label="loading">
+      {Array.from({ length: count }, (_, i) => <CardSkeleton key={i} />)}
+    </div>
+  );
+}

@@ -51,6 +51,8 @@ Stack: NestJS + Prisma + PostgreSQL (backend), React + TypeScript + Vite + Tailw
 | 40 Mobile layout: every storefront page checked at 390x844 for sideways scrolling, and the pagination rebuilt as first/prev/around/next/last so 750 products no longer push the page 648px wide | Done, 102 Jest + 26 Playwright tests passing |
 | 41 Accessibility: every control has a real name (aria-label or label, never a placeholder alone), images declare alt, one h1 per page, visible focus rings and reduced-motion support; a browser audit fails the build on unlabelled controls, missing alt or a wrong heading count | Done, 102 Jest + 37 Playwright tests passing |
 | 42 Page weight: the shopping path stays eager and the rest (admin, seller, delivery, orders, checkout, support, compare, wishlist, account, stores) is split into on-demand chunks, and every remaining list image is lazy with async decoding. First-load JS went from 403 kB raw (113 kB gzip) to 257 kB raw (82 kB gzip) | Done, 102 Jest + 37 Playwright tests passing |
+| 43 Seller and admin dashboards get the same empty/error treatment: every list (moderation queue, all orders, reviews, coupons, returns, tickets, payouts, withdrawals, seller orders, seller products) shows a spinner while loading, a panel when empty and a retry button on failure | Done |
+| 44 Product grid loading skeleton: card-shaped placeholders instead of a spinner, so the first paint does not jump | Done |
 
 ## Remaining work that needs an account or spend
 These four are deliberately not started: each needs an account, a paid service, or his decision. Costs are rough and worth confirming before signing up.
