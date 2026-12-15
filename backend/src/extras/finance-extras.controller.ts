@@ -3,6 +3,7 @@ import { IsIn, IsInt, IsISO8601, IsNotEmpty, IsNumber, IsOptional, IsString, Min
 import { Type } from 'class-transformer';
 import { PrismaService } from '../common/prisma/prisma.service';
 import { CurrentUser, RequirePermissions } from '../common/decorators';
+import { AuditService } from '../common/audit/audit.service';
 import { notify } from './shop-extras.controller';
 
 export class CouponDto {
@@ -117,6 +118,94 @@ export class PayoutsController {
     if (!p) throw new NotFoundException();
     await notify(this.prisma, p.seller.userId, d.status === 'PAID' ? 'تم تحويل مستحقاتك' : 'تم رفض دفعة', `دفعة ${p.period} بقيمة ${p.amount}: ${d.status}`, '/seller');
     return p;
+  }
+}
+
+
+// Delivered, paid earnings for a seller: gross minus commission.
+async function deliveredNet(prisma: PrismaService, sellerId: string) {
+  const items = await prisma.orderItem.findMany({ where: { sellerId, fulfilment: 'DELIVERED', order: { status: 'PAID' } }, select: { unitPrice: true, quantity: true, commission: true } });
+  return money(items.reduce((a, i) => a + Number(i.unitPrice) * i.quantity - Number(i.commission), 0));
+}
+
+// Money already promised to the seller: payouts finance created and withdrawals not rejected.
+async function committedAmount(prisma: PrismaService, sellerId: string) {
+  const [payouts, withdrawals] = await Promise.all([
+    prisma.payout.findMany({ where: { sellerId, status: { not: 'REJECTED' } }, select: { amount: true } }),
+    prisma.withdrawalRequest.findMany({ where: { sellerId, status: { not: 'REJECTED' } }, select: { amount: true } }),
+  ]);
+  return money(payouts.concat(withdrawals).reduce((a, r) => a + Number(r.amount), 0));
+}
+
+export class WithdrawalDto {
+  @Type(() => Number) @IsNumber() @Min(1) amount!: number;
+  @IsOptional() @IsString() note?: string;
+}
+export class WithdrawalDecisionDto {
+  @IsIn(['APPROVED', 'REJECTED', 'PAID']) status!: 'APPROVED' | 'REJECTED' | 'PAID';
+  @IsOptional() @IsString() adminNote?: string;
+}
+
+const MIN_WITHDRAWAL = 100;
+
+@Controller()
+export class WithdrawalsController {
+  constructor(private prisma: PrismaService, private audit: AuditService) {}
+
+  private async sellerOf(userId: string) {
+    const s = await this.prisma.seller.findUnique({ where: { userId } });
+    if (!s) throw new ForbiddenException('not a seller');
+    return s;
+  }
+
+  // Seller: what is left to withdraw and every request they ever made.
+  @Get('seller/withdrawals') @RequirePermissions('products:manage_own')
+  async mine(@CurrentUser() u: any) {
+    const s = await this.sellerOf(u.id);
+    const [net, committed, requests] = await Promise.all([
+      deliveredNet(this.prisma, s.id),
+      committedAmount(this.prisma, s.id),
+      this.prisma.withdrawalRequest.findMany({ where: { sellerId: s.id }, orderBy: { createdAt: 'desc' }, take: 50 }),
+    ]);
+    return { net, committed, available: money(Math.max(0, net - committed)), minAmount: MIN_WITHDRAWAL, requests };
+  }
+
+  // Seller: ask for a payout of the available balance.
+  @Post('seller/withdrawals') @RequirePermissions('products:manage_own')
+  async create(@CurrentUser() u: any, @Body() d: WithdrawalDto) {
+    const s = await this.sellerOf(u.id);
+    if (s.status !== 'APPROVED') throw new ForbiddenException('Approved seller required');
+    const amount = money(Number(d.amount));
+    if (amount < MIN_WITHDRAWAL) throw new BadRequestException(`minimum withdrawal is ${MIN_WITHDRAWAL}`);
+    const available = money((await deliveredNet(this.prisma, s.id)) - (await committedAmount(this.prisma, s.id)));
+    if (amount > available) throw new BadRequestException(`amount exceeds available balance (${available})`);
+    const r = await this.prisma.withdrawalRequest.create({ data: { sellerId: s.id, amount, note: d.note?.trim() || null } });
+    await this.audit.log('withdrawal.request', { userId: u.id, entity: 'WithdrawalRequest', entityId: r.id, metadata: { amount } });
+    return r;
+  }
+
+  @Get('admin/withdrawals') @RequirePermissions('finance:manage')
+  list(@Query('status') status?: string) {
+    return this.prisma.withdrawalRequest.findMany({ where: status ? { status } : {}, orderBy: [{ status: 'asc' }, { createdAt: 'desc' }], take: 200,
+      include: { seller: { select: { id: true, businessName: true, commissionRate: true, store: { select: { name: true, slug: true } } } } } });
+  }
+
+  // Finance: approve, reject or mark a request paid. Only forward moves are allowed.
+  @Patch('admin/withdrawals/:id') @RequirePermissions('finance:manage')
+  async decide(@CurrentUser() u: any, @Param('id') id: string, @Body() d: WithdrawalDecisionDto) {
+    const r = await this.prisma.withdrawalRequest.findUnique({ where: { id }, include: { seller: true } });
+    if (!r) throw new NotFoundException();
+    const allowed: Record<string, string[]> = { PENDING: ['APPROVED', 'REJECTED'], APPROVED: ['PAID', 'REJECTED'], PAID: [], REJECTED: [] };
+    if (!allowed[r.status]?.includes(d.status)) throw new BadRequestException(`cannot go from ${r.status} to ${d.status}`);
+    if (d.status === 'APPROVED') {
+      const available = money((await deliveredNet(this.prisma, r.sellerId)) - (await committedAmount(this.prisma, r.sellerId)) + Number(r.amount));
+      if (Number(r.amount) > available) throw new BadRequestException(`amount exceeds available balance (${available})`);
+    }
+    const updated = await this.prisma.withdrawalRequest.update({ where: { id }, data: { status: d.status, adminNote: d.adminNote?.trim() || null, decidedById: u.id, decidedAt: new Date() } });
+    await this.audit.log('withdrawal.' + d.status.toLowerCase(), { userId: u.id, entity: 'WithdrawalRequest', entityId: r.id, metadata: { amount: Number(r.amount) } });
+    const labels: Record<string, string> = { APPROVED: 'تمت الموافقة على طلب السحب', REJECTED: 'تم رفض طلب السحب', PAID: 'تم تحويل مبلغ السحب' };
+    await notify(this.prisma, r.seller.userId, labels[d.status], `مبلغ ${Number(r.amount)} ج.م.${d.adminNote ? ' — ' + d.adminNote : ''}`, '/seller');
+    return updated;
   }
 }
 

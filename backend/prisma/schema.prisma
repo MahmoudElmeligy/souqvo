@@ -198,6 +198,7 @@ model Seller {
   documents       SellerDocument[]
   products        Product[]
   payouts         Payout[]
+  withdrawals     WithdrawalRequest[]
 
   @@index([status])
   @@map("sellers")
@@ -606,6 +607,24 @@ model Payout {
 
   @@unique([sellerId, period])
   @@map("payouts")
+}
+
+// ---------- Phase 32: seller withdrawal requests ----------
+model WithdrawalRequest {
+  id          String    @id @default(uuid())
+  sellerId    String
+  seller      Seller    @relation(fields: [sellerId], references: [id], onDelete: Cascade)
+  amount      Decimal   @db.Decimal(12, 2)
+  note        String?
+  status      String    @default("PENDING") // PENDING | APPROVED | REJECTED | PAID
+  adminNote   String?
+  decidedById String?
+  decidedAt   DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@index([sellerId, status])
+  @@index([status, createdAt])
+  @@map("withdrawal_requests")
 }
 
 // ---------- Phase 29: platform content (banners, campaigns, pages, settings) ----------

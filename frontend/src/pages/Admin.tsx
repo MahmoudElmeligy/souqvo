@@ -19,6 +19,7 @@ export default function Admin() {
   const payoutsQ = useQuery({ queryKey: ['admin-payouts'], queryFn: () => api('/admin/payouts'), enabled: tab === 'payouts' });
   const sellersQ = useQuery({ queryKey: ['admin-sellers'], queryFn: () => api('/admin/sellers'), enabled: tab === 'payouts' });
   const auditQ = useQuery({ queryKey: ['admin-audit'], queryFn: () => api('/admin/audit-logs'), enabled: tab === 'audit' });
+  const wdQ = useQuery({ queryKey: ['admin-withdrawals'], queryFn: () => api('/admin/withdrawals'), enabled: tab === 'withdrawals' });
   const invalidate = () => ['admin-reviews', 'admin-coupons', 'admin-returns', 'admin-tickets', 'admin-payouts'].forEach((k) => qc.invalidateQueries({ queryKey: [k] }));
   const modReview = useMutation({ mutationFn: (a: { id: string; status: string }) => api(`/admin/reviews/${a.id}`, { method: 'PATCH', body: { status: a.status } }), onSuccess: invalidate });
   const decide = useMutation({ mutationFn: (a: { id: string; status: string }) => api(`/admin/returns/${a.id}`, { method: 'PATCH', body: { status: a.status } }), onSuccess: invalidate });
@@ -27,12 +28,13 @@ export default function Admin() {
   const couponMut = useMutation({ mutationFn: (body: any) => api('/admin/coupons', { method: 'POST', body }), onSuccess: invalidate });
   const toggleCoupon = useMutation({ mutationFn: (a: { id: string; active: boolean }) => api(`/admin/coupons/${a.id}`, { method: 'PATCH', body: { active: a.active } }), onSuccess: invalidate });
   const payoutMut = useMutation({ mutationFn: (body: any) => api('/admin/payouts', { method: 'POST', body }), onSuccess: invalidate });
+  const decideWd = useMutation({ mutationFn: (a: { id: string; status: string }) => api(`/admin/withdrawals/${a.id}`, { method: 'PATCH', body: { status: a.status } }), onSuccess: () => qc.invalidateQueries({ queryKey: ['admin-withdrawals'] }) });
   const markPayout = useMutation({ mutationFn: (a: { id: string; status: string }) => api(`/admin/payouts/${a.id}`, { method: 'PATCH', body: { status: a.status, reference: 'DEMO-REF' } }), onSuccess: invalidate });
   const [cf, setCf] = useState({ code: '', kind: 'PERCENT', value: '', minSubtotal: '0', maxUses: '' });
   const [pf, setPf] = useState({ sellerId: '', period: new Date().toISOString().slice(0, 7) });
   const [replyTxt, setReplyTxt] = useState<Record<string, string>>({});
   const s = stats.data;
-  const tabs: [string, string][] = [['main', t('admin')], ['content', t('content')], ['reviews', t('reviewsadmin')], ['coupons', t('couponsadmin')], ['returns', t('returnsadmin')], ['tickets', t('ticketsadmin')], ['payouts', t('payouts')], ['audit', t('audit')]];
+  const tabs: [string, string][] = [['main', t('admin')], ['content', t('content')], ['reviews', t('reviewsadmin')], ['coupons', t('couponsadmin')], ['returns', t('returnsadmin')], ['tickets', t('ticketsadmin')], ['payouts', t('payouts')], ['withdrawals', t('withdrawalsadmin')], ['audit', t('audit')]];
   return (<div className="mx-auto max-w-5xl px-4 py-8 space-y-8"><h1 className="text-2xl font-extrabold">{t('admin')}</h1>
     <nav className="flex gap-2 flex-wrap">{tabs.map(([k, l]) => <button key={k} onClick={() => setTab(k)} className={`rounded-full px-4 py-1.5 text-sm font-semibold ${tab === k ? 'bg-ink text-white' : 'bg-white border'}`}>{l}</button>)}</nav>
     {tab === 'content' && <AdminContent />}
@@ -69,6 +71,14 @@ export default function Admin() {
       <div className="mt-2 space-y-1">{tk.messages.map((m: any) => <p key={m.id} className={`rounded-lg p-2 ${m.isStaff ? 'bg-brand-50' : 'bg-slate-100'}`}><span className="text-[10px] text-slate-400">{m.isStaff ? t('staff') : t('you')} · </span>{m.body}</p>)}</div>
       {tk.status !== 'CLOSED' && <div className="flex gap-2 mt-2"><input value={replyTxt[tk.id] ?? ''} onChange={(e) => setReplyTxt({ ...replyTxt, [tk.id]: e.target.value })} placeholder={t('answer')} className="flex-1 rounded-lg border px-3 py-1.5" />
         <button onClick={() => staffReply.mutate({ id: tk.id, body: replyTxt[tk.id] })} disabled={!replyTxt[tk.id]} className="rounded-full bg-ink text-white px-4 py-1">{t('send')}</button></div>}</div>)}</div></section>}
+    {tab === 'withdrawals' && <section><div className="bg-white rounded-xl divide-y">{(wdQ.data ?? []).length === 0 ? <p className="p-4 text-sm text-slate-400">{t('norequests')}</p> :
+      (wdQ.data ?? []).map((r: any) => <div key={r.id} className="p-3 flex flex-wrap items-center gap-3 text-sm">
+        <span className="flex-1"><b>{r.seller.store?.name ?? r.seller.businessName}</b><br /><span className="text-xs text-slate-500">{new Date(r.createdAt).toLocaleString()}{r.note ? ' · ' + r.note : ''}{r.adminNote ? ' · ' + r.adminNote : ''}</span></span>
+        <b>{money(r.amount)} {t('egp')}</b><Badge s={r.status} />
+        {r.status === 'PENDING' && <><button className="rounded-full bg-emerald-600 text-white px-3 py-1" onClick={() => decideWd.mutate({ id: r.id, status: 'APPROVED' })}>{t('approve')}</button>
+          <button className="rounded-full border px-3 py-1" onClick={() => decideWd.mutate({ id: r.id, status: 'REJECTED' })}>{t('reject')}</button></>}
+        {r.status === 'APPROVED' && <button className="rounded-full bg-ink text-white px-3 py-1" onClick={() => decideWd.mutate({ id: r.id, status: 'PAID' })}>{t('markpaid')}</button>}
+      </div>)}</div></section>}
     {tab === 'payouts' && <section className="space-y-3">
       <form className="bg-white rounded-xl p-4 flex flex-wrap gap-2 items-end text-sm" onSubmit={(e) => { e.preventDefault(); payoutMut.mutate(pf); }}>
         <select value={pf.sellerId} onChange={(e) => setPf({ ...pf, sellerId: e.target.value })} required className="rounded-lg border px-3 py-2"><option value="">{t('sellers')}</option>
