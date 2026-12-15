@@ -13,8 +13,8 @@ export default function Support() {
   return (<div className="mx-auto max-w-3xl px-4 py-8 space-y-6"><h1 className="text-2xl font-extrabold">{t('support')}</h1>
     <form className="bg-white rounded-xl p-4 space-y-3" onSubmit={(e) => { e.preventDefault(); create.mutate(); }}>
       <h2 className="font-bold">{t('newticket')}</h2>
-      <input required value={subject} onChange={(e) => setSubject(e.target.value)} placeholder={t('subject')} className="w-full rounded-lg border px-3 py-2 text-sm" />
-      <textarea required value={body} onChange={(e) => setBody(e.target.value)} placeholder={t('message')} className="w-full rounded-lg border px-3 py-2 text-sm" rows={3} />
+      <input required value={subject} onChange={(e) => setSubject(e.target.value)} aria-label={t('subject')} placeholder={t('subject')} className="w-full rounded-lg border px-3 py-2 text-sm" />
+      <textarea required value={body} onChange={(e) => setBody(e.target.value)} aria-label={t('message')} placeholder={t('message')} className="w-full rounded-lg border px-3 py-2 text-sm" rows={3} />
       <button disabled={create.isPending} className="rounded-full bg-brand-500 text-white px-6 py-2 text-sm font-bold">{t('send')}</button>
     </form>
     <div className="space-y-3">{(tickets.data ?? []).map((tk: any) => (
@@ -24,7 +24,7 @@ export default function Support() {
           <span className="text-xs text-slate-400">{new Date(tk.updatedAt).toLocaleDateString()}</span></button>
         {open === tk.id && <div className="mt-3 space-y-2 border-t pt-3">
           {tk.messages.map((m: any) => <div key={m.id} className={`text-sm rounded-lg p-2 ${m.isStaff ? 'bg-brand-50 me-8' : 'bg-slate-100 ms-8'}`}><p className="text-[11px] text-slate-400 mb-0.5">{m.isStaff ? t('staff') : t('you')}</p>{m.body}</div>)}
-          {tk.status !== 'CLOSED' && <div className="flex gap-2"><input value={reply} onChange={(e) => setReply(e.target.value)} placeholder={t('reply')} className="flex-1 rounded-lg border px-3 py-2 text-sm" />
+          {tk.status !== 'CLOSED' && <div className="flex gap-2"><input value={reply} onChange={(e) => setReply(e.target.value)} aria-label={t('reply')} placeholder={t('reply')} className="flex-1 rounded-lg border px-3 py-2 text-sm" />
             <button onClick={() => send.mutate(tk.id)} disabled={!reply} className="rounded-full bg-ink text-white px-4 py-1 text-sm">{t('send')}</button></div>}
         </div>}
       </div>))}</div></div>);

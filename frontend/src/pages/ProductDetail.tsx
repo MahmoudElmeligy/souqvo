@@ -71,8 +71,8 @@ export default function ProductDetail() {
         {user && <form className="bg-white rounded-xl p-4 space-y-2 self-start" onSubmit={(e) => { e.preventDefault(); reviewMut.mutate(); }}>
           <h3 className="font-bold text-sm">{t('writereview')}</h3>
           <div className="flex gap-1">{[1, 2, 3, 4, 5].map((i) => <button type="button" key={i} onClick={() => setRating(i)} className={`text-2xl ${i <= rating ? 'text-amber-500' : 'text-slate-300'}`}>★</button>)}</div>
-          <input value={rtitle} onChange={(e) => setRtitle(e.target.value)} placeholder={t('reviewtitle')} className="w-full rounded-lg border px-3 py-2 text-sm" />
-          <textarea required value={rbody} onChange={(e) => setRbody(e.target.value)} placeholder={t('reviewbody')} rows={3} className="w-full rounded-lg border px-3 py-2 text-sm" />
+          <input value={rtitle} onChange={(e) => setRtitle(e.target.value)} aria-label={t('reviewtitle')} placeholder={t('reviewtitle')} className="w-full rounded-lg border px-3 py-2 text-sm" />
+          <textarea required value={rbody} onChange={(e) => setRbody(e.target.value)} aria-label={t('reviewbody')} placeholder={t('reviewbody')} rows={3} className="w-full rounded-lg border px-3 py-2 text-sm" />
           <button disabled={reviewMut.isPending} className="rounded-full bg-ink text-white px-6 py-2 text-sm font-bold">{t('sendreview')}</button>
           {rmsg && <p className="text-xs text-slate-500">{rmsg}</p>}
         </form>}

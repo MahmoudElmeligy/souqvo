@@ -24,6 +24,7 @@ export default function Products() {
   const pages = res.data ? Math.max(1, Math.ceil(res.data.total / res.data.pageSize)) : 1;
   const inp = 'rounded-lg border px-3 py-2 text-sm bg-white';
   return (<div className="mx-auto max-w-6xl px-4 py-8">
+    <h1 className="text-2xl font-extrabold mb-4">{t('all')}</h1>
     <div className="flex flex-wrap gap-3 items-end mb-6">
       <label className="text-xs text-slate-500">{t('sort')}<select className={inp + ' block'} value={sp.get('sort') || 'newest'} onChange={(e) => set('sort', e.target.value)}>
         {['newest', 'price_asc', 'price_desc', 'name'].map((s) => <option key={s} value={s}>{t(s)}</option>)}</select></label>

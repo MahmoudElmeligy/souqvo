@@ -29,7 +29,7 @@ export default function Checkout() {
     } catch (x: any) { setErr(x.message); } finally { setBusy(false); }
   };
   if (order) return (<form onSubmit={pay} className="mx-auto max-w-md px-4 py-10 space-y-3">
-    <h1 className="text-2xl font-extrabold">{t('pay')}</h1><p className="text-sm text-slate-500">{t('orderno')} {order.number} · {t('expires')}</p>
+    <h2 className="text-2xl font-extrabold">{t('pay')}</h2><p className="text-sm text-slate-500">{t('orderno')} {order.number} · {t('expires')}</p>
     <p className="text-3xl font-extrabold text-brand-600">{money(order.total)} {t('egp')}</p>
     {err && <p className="text-red-600 text-sm">{err}</p>}
     <p className="text-xs text-slate-500">{t('nopay')}</p>
@@ -41,15 +41,15 @@ export default function Checkout() {
     {cart.data && <div className="text-sm text-slate-600 space-y-1"><p>{t('subtotal')}: {money(cart.data.subtotal)} · {t('shipping')}: {cart.data.shipping === 0 ? t('free') : money(cart.data.shipping)}</p>
       {quote && <p className="text-emerald-600">{t('discount')} ({quote.code}): -{money(quote.discount)}</p>}
       <p>{t('total')}: <b>{money(cart.data.total - (quote?.discount ?? 0))} {t('egp')}</b></p></div>}
-    <div className="flex gap-2"><input className={inp} placeholder={t('coupon')} value={coupon} onChange={(e) => setCoupon(e.target.value)} />
+    <div className="flex gap-2"><input className={inp} aria-label={t('coupon')} placeholder={t('coupon')} value={coupon} onChange={(e) => setCoupon(e.target.value)} />
       <button type="button" onClick={applyCoupon} disabled={!coupon} className="rounded-full border px-4 text-sm font-semibold">{t('apply')}</button></div>
     {hasAddr ? <p className="text-sm rounded-lg bg-white p-3 border">{addrs.data[0].fullName}, {addrs.data[0].street}, {addrs.data[0].city}, {addrs.data[0].governorate}</p> : <>
       <p className="font-semibold text-sm">{t('address')}</p>
-      <input className={inp} placeholder={t('fullname')} value={a.fullName} onChange={(e) => setA({ ...a, fullName: e.target.value })} required />
-      <input className={inp} placeholder={t('phone')} value={a.phone} onChange={(e) => setA({ ...a, phone: e.target.value })} required />
-      <input className={inp} placeholder={t('gov')} value={a.governorate} onChange={(e) => setA({ ...a, governorate: e.target.value })} required />
-      <input className={inp} placeholder={t('city')} value={a.city} onChange={(e) => setA({ ...a, city: e.target.value })} required />
-      <input className={inp} placeholder={t('street')} value={a.street} onChange={(e) => setA({ ...a, street: e.target.value })} required /></>}
+      <input className={inp} aria-label={t('fullname')} placeholder={t('fullname')} value={a.fullName} onChange={(e) => setA({ ...a, fullName: e.target.value })} required />
+      <input className={inp} aria-label={t('phone')} placeholder={t('phone')} value={a.phone} onChange={(e) => setA({ ...a, phone: e.target.value })} required />
+      <input className={inp} aria-label={t('gov')} placeholder={t('gov')} value={a.governorate} onChange={(e) => setA({ ...a, governorate: e.target.value })} required />
+      <input className={inp} aria-label={t('city')} placeholder={t('city')} value={a.city} onChange={(e) => setA({ ...a, city: e.target.value })} required />
+      <input className={inp} aria-label={t('street')} placeholder={t('street')} value={a.street} onChange={(e) => setA({ ...a, street: e.target.value })} required /></>}
     {err && <p className="text-red-600 text-sm">{err}</p>}
     <button disabled={busy || !cart.data?.canCheckout} className="w-full rounded-full bg-ink text-white py-3 font-bold disabled:bg-slate-300">{t('placeorder')}</button></form>);
 }

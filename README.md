@@ -49,6 +49,7 @@ Stack: NestJS + Prisma + PostgreSQL (backend), React + TypeScript + Vite + Tailw
 | 38 Sessions: each refresh-token family is a session with device, address and last use; `GET /auth/sessions`, `DELETE /auth/sessions/:id` (own only) and `DELETE /auth/sessions` (every other device), all audited; `/account` page lists the devices with a revoke button per row | Done, 102 Jest + 15 Playwright tests passing |
 | 39 Empty and error states: one shared Loading / Empty / ErrorState set applied to products, product page (a wrong slug now says so instead of a bare error line), cart, orders, wishlist, notifications, stores, storefront and deals | Done, 102 Jest + 18 Playwright tests passing |
 | 40 Mobile layout: every storefront page checked at 390x844 for sideways scrolling, and the pagination rebuilt as first/prev/around/next/last so 750 products no longer push the page 648px wide | Done, 102 Jest + 26 Playwright tests passing |
+| 41 Accessibility: every control has a real name (aria-label or label, never a placeholder alone), images declare alt, one h1 per page, visible focus rings and reduced-motion support; a browser audit fails the build on unlabelled controls, missing alt or a wrong heading count | Done, 102 Jest + 37 Playwright tests passing |
 
 ## Remaining work that needs an account or spend
 These four are deliberately not started: each needs an account, a paid service, or his decision. Costs are rough and worth confirming before signing up.

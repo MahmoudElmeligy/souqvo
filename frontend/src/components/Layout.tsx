@@ -20,7 +20,7 @@ export default function Layout() {
         <div className="mx-auto max-w-6xl flex items-center gap-3 px-4 py-3">
           <Link to="/" className="text-2xl font-extrabold text-brand-600">{t('brand')}</Link>
           <form className="flex-1" onSubmit={(e) => { e.preventDefault(); nav(`/products?q=${encodeURIComponent(q)}`); }}>
-            <input value={q} onChange={(e) => setQ(e.target.value)} className="w-full rounded-full border px-4 py-2 text-sm" placeholder={t('search')} />
+            <input value={q} onChange={(e) => setQ(e.target.value)} aria-label={t('search')} className="w-full rounded-full border px-4 py-2 text-sm" placeholder={t('search')} />
           </form>
           {user && <Link to="/notifications" className="relative font-semibold text-sm">🔔{unread > 0 && <span className="ms-0.5 rounded-full bg-rose-500 text-white text-xs px-1.5 py-0.5">{unread}</span>}</Link>}
           <Link to="/cart" className="relative font-semibold text-sm">{t('cart')}{count > 0 && <span className="ms-1 rounded-full bg-brand-500 text-white text-xs px-2 py-0.5">{count}</span>}</Link>
