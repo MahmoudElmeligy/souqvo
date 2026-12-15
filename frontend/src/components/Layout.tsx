@@ -38,7 +38,7 @@ export default function Layout() {
           {isAdmin && <Link to="/admin">{t('admin')}</Link>}
           {isDelivery && <Link to="/delivery">{t('delivery')}</Link>}
           <span className="flex-1" />
-          {user ? <button onClick={() => { logout(); nav('/'); }}>{t('logout')} ({user.email})</button> : <><Link to="/login">{t('login')}</Link><Link to="/register">{t('register')}</Link></>}
+          {user ? <><Link to="/account">{t('account')}</Link><button onClick={() => { logout(); nav('/'); }}>{t('logout')} ({user.email})</button></> : <><Link to="/login">{t('login')}</Link><Link to="/register">{t('register')}</Link></>}
         </nav>
       </header>
       <main className="flex-1"><Outlet /></main>

@@ -96,6 +96,9 @@ model RefreshToken {
   expiresAt  DateTime
   revokedAt  DateTime?
   replacedBy String? // id of the token that replaced this one
+  ip         String?
+  userAgent  String?
+  lastUsedAt DateTime?
   createdAt  DateTime  @default(now())
 
   @@index([userId])

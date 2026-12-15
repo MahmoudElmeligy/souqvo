@@ -27,6 +27,7 @@ export class JwtAuthGuard implements CanActivate {
       id: user.id, email: user.email, emailVerified: user.emailVerified,
       roles: user.roles.map((r) => r.role.name),
       permissions: new Set(user.roles.flatMap((r) => r.role.permissions.map((p) => p.permission.key))),
+      sessionId: typeof payload.sid === 'string' ? payload.sid : undefined,
     };
     this.restrictPublicDemo(req, req.user);
     return true;

@@ -7,6 +7,7 @@ import PageView from './pages/PageView';
 import Wishlist from './pages/Wishlist'; import Compare from './pages/Compare'; import Notifications from './pages/Notifications';
 import Support from './pages/Support'; import Delivery from './pages/Delivery'; import Deals from './pages/Deals';
 import Brands from './pages/Brands'; import { Stores, Storefront } from './pages/Stores';
+import Account from './pages/Account';
 import { useAuth } from './lib/api';
 const Guard = ({ children, perm }: { children: JSX.Element; perm?: string }) => {
   const user = useAuth((s) => s.user);
@@ -23,6 +24,7 @@ export default function App() {
     <Route path="orders" element={<Guard><Orders /></Guard>} /><Route path="orders/:id" element={<Guard><OrderDetail /></Guard>} />
     <Route path="seller" element={<Guard perm="products:manage_own"><Seller /></Guard>} /><Route path="admin" element={<Guard perm="orders:read_all"><Admin /></Guard>} />
     <Route path="wishlist" element={<Guard><Wishlist /></Guard>} /><Route path="compare" element={<Compare />} />
+    <Route path="account" element={<Guard><Account /></Guard>} />
     <Route path="notifications" element={<Guard><Notifications /></Guard>} /><Route path="support" element={<Guard><Support /></Guard>} />
     <Route path="delivery" element={<Guard perm="shipments:manage"><Delivery /></Guard>} />
   </Route></Routes>);

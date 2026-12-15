@@ -1,4 +1,4 @@
-import { BadRequestException, ConflictException, HttpException, HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, ConflictException, HttpException, HttpStatus, Injectable, NotFoundException, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as argon2 from 'argon2';
 import { createHash, randomBytes, randomUUID } from 'crypto';
@@ -51,7 +51,7 @@ export class AuthService {
     return { verified: true };
   }
 
-  async login(email: string, password: string, ip?: string) {
+  async login(email: string, password: string, ip?: string, userAgent?: string) {
     const address = email.toLowerCase();
     const since = new Date(Date.now() - LOCKOUT_WINDOW_MINUTES * 60_000);
     const recentFailures = await this.prisma.auditLog.count({
@@ -66,16 +66,48 @@ export class AuthService {
     const ok = user && user.isActive && !user.deletedAt && (await argon2.verify(user.passwordHash, password));
     if (!ok || !user) { await this.audit.log('auth.login_failed', { metadata: { email: address }, ip }); throw new UnauthorizedException('Invalid credentials'); }
     await this.audit.log('auth.login', { userId: user.id, ip });
-    return this.issue(user.id, randomUUID());
+    return this.issue(user.id, randomUUID(), { ip, userAgent });
   }
 
-  private async issue(userId: string, familyId: string) {
+  private async issue(userId: string, familyId: string, meta: { ip?: string; userAgent?: string } = {}) {
     const raw = rand();
     const row = await this.prisma.refreshToken.create({
-      data: { userId, familyId, tokenHash: sha256(raw), expiresAt: days(Number(process.env.REFRESH_TOKEN_TTL_DAYS || 30)) },
+      data: { userId, familyId, tokenHash: sha256(raw), expiresAt: days(Number(process.env.REFRESH_TOKEN_TTL_DAYS || 30)), ip: meta.ip, userAgent: meta.userAgent?.slice(0, 300), lastUsedAt: new Date() },
     });
-    const accessToken = await this.jwt.signAsync({ sub: userId }, { secret: process.env.JWT_ACCESS_SECRET, expiresIn: (process.env.JWT_ACCESS_TTL || '15m') as any });
+    // sid ties the access token to its session family, so a session can be listed as "this device".
+    const accessToken = await this.jwt.signAsync({ sub: userId, sid: familyId }, { secret: process.env.JWT_ACCESS_SECRET, expiresIn: (process.env.JWT_ACCESS_TTL || '15m') as any });
     return { accessToken, refreshToken: raw, _rowId: row.id };
+  }
+
+  /** One entry per live session (refresh-token family), newest first. */
+  async sessions(userId: string, currentFamilyId?: string) {
+    const rows = await this.prisma.refreshToken.findMany({
+      where: { userId, revokedAt: null, expiresAt: { gt: new Date() } },
+      orderBy: { createdAt: 'desc' },
+    });
+    const byFamily = new Map<string, { id: string; createdAt: Date; lastUsedAt: Date | null; expiresAt: Date; ip: string | null; userAgent: string | null; current: boolean }>();
+    for (const r of rows) {
+      if (byFamily.has(r.familyId)) continue; // newest token of each family is the session
+      byFamily.set(r.familyId, { id: r.familyId, createdAt: r.createdAt, lastUsedAt: r.lastUsedAt, expiresAt: r.expiresAt, ip: r.ip, userAgent: r.userAgent, current: r.familyId === currentFamilyId });
+    }
+    return [...byFamily.values()];
+  }
+
+  async revokeSession(userId: string, familyId: string, ip?: string) {
+    const owned = await this.prisma.refreshToken.findFirst({ where: { userId, familyId } });
+    if (!owned) throw new NotFoundException('Session not found');
+    await this.prisma.refreshToken.updateMany({ where: { userId, familyId, revokedAt: null }, data: { revokedAt: new Date() } });
+    await this.audit.log('auth.session_revoked', { userId, metadata: { familyId }, ip });
+    return { revoked: true };
+  }
+
+  async revokeOtherSessions(userId: string, currentFamilyId?: string, ip?: string) {
+    const res = await this.prisma.refreshToken.updateMany({
+      where: { userId, revokedAt: null, ...(currentFamilyId ? { familyId: { not: currentFamilyId } } : {}) },
+      data: { revokedAt: new Date() },
+    });
+    await this.audit.log('auth.sessions_revoked_all', { userId, metadata: { kept: currentFamilyId ?? null, revoked: res.count }, ip });
+    return { revoked: res.count };
   }
 
   // Rotation: each refresh token works once. Reusing an old one means theft -> revoke the family.
@@ -88,7 +120,7 @@ export class AuthService {
       throw new UnauthorizedException('Refresh token reuse detected');
     }
     if (t.expiresAt < new Date()) throw new UnauthorizedException('Refresh token expired');
-    const next = await this.issue(t.userId, t.familyId);
+    const next = await this.issue(t.userId, t.familyId, { ip: t.ip ?? undefined, userAgent: t.userAgent ?? undefined });
     await this.prisma.refreshToken.update({ where: { id: t.id }, data: { revokedAt: new Date(), replacedBy: next._rowId } });
     return { accessToken: next.accessToken, refreshToken: next.refreshToken };
   }
