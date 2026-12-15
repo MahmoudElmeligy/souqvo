@@ -15,7 +15,7 @@ export default function Cart() {
     <div className="grid md:grid-cols-3 gap-6">
     <div className="md:col-span-2 space-y-3">{c.items.map((i: any) => (
       <div key={i.variantId} className="bg-white rounded-xl p-3 flex gap-3 items-center">
-        <img src={i.image} alt="" className="h-20 w-20 rounded-lg object-cover" />
+        <img src={i.image} alt="" className="h-20 w-20 rounded-lg object-cover" loading="lazy" decoding="async" />
         <div className="flex-1"><Link to={`/products/${i.slug}`} className="font-semibold">{i.name}</Link><p className="text-xs text-slate-500">{i.variantName} · {t('soldby')}{i.store}</p>
           {!i.purchasable && <p className="text-xs text-red-500">{t('outofstock')} ({i.available})</p>}</div>
         <input type="number" min={0} max={20} defaultValue={i.quantity} className="w-16 rounded border px-2 py-1" onBlur={(e) => Number(e.target.value) !== i.quantity && set.mutate({ id: i.variantId, q: Number(e.target.value) })} />
