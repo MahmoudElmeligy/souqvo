@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { money } from '../lib/api';
 import { useT } from '../lib/i18n';
+import ProductImage from './ProductImage';
 export function bestDeal(variants: any[]) {
   let best: { price: number; cap: number; pct: number } | null = null;
   for (const v of variants) {
@@ -22,7 +23,7 @@ export default function ProductCard({ p }: { p: any }) {
   return (
     <Link to={`/products/${p.slug}`} className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-lg transition block">
       <div className="relative h-52 overflow-hidden bg-slate-100">
-        <img src={p.images[0]?.url} alt={p.name} loading="lazy" className="h-full w-full object-cover group-hover:scale-105 transition duration-300" />
+        <div className="h-full w-full group-hover:scale-105 transition duration-300"><ProductImage img={p.images[0]} name={p.name} /></div>
         {deal && <span className="absolute top-2 start-2 rounded-full bg-rose-500 text-white text-xs font-bold px-2 py-1">-{deal.pct}%</span>}
       </div>
       <div className="p-4">

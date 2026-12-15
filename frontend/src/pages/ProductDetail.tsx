@@ -3,6 +3,7 @@ import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useState } from 'react';
 import { api, money, useAuth } from '../lib/api';
 import { useT } from '../lib/i18n';
+import ProductImage from '../components/ProductImage';
 import Stars from '../components/Stars';
 import { useCompare } from '../lib/compare';
 export default function ProductDetail() {
@@ -29,7 +30,7 @@ export default function ProductDetail() {
   const v = d.variants.find((x: any) => x.id === (vid || d.variants.find((y: any) => y.inventory && y.inventory.quantity - y.inventory.reserved > 0)?.id || d.variants[0].id));
   const avail = v?.inventory ? v.inventory.quantity - v.inventory.reserved : 0;
   return (<div className="mx-auto max-w-6xl px-4 py-8 grid md:grid-cols-2 gap-8">
-    <div><img src={d.images[0]?.url} alt={d.name} className="rounded-2xl w-full object-cover max-h-[520px]" />
+    <div><div className="rounded-2xl overflow-hidden bg-slate-50 max-h-[520px] aspect-[4/3]"><ProductImage img={d.images[0]} name={d.name} /></div>
       <p className="text-[11px] text-slate-400 mt-2">{t('credit')}{d.images[0]?.credit}</p></div>
     <div>
       <p className="text-sm text-slate-500">{d.brand?.name} · {d.category?.name}</p>
