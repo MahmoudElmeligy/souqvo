@@ -111,6 +111,10 @@ async function main() {
 async function seedHistory() {
   if (await prisma.order.findFirst({ where: { number: { startsWith: 'SQD-' } } })) return;
   const customer = await prisma.user.findUniqueOrThrow({ where: { email: 'customer@souqvo.demo' } });
+  // A default address so the demo buyer can go from cart to order without typing one.
+  if (!(await prisma.address.findFirst({ where: { userId: customer.id } }))) {
+    await prisma.address.create({ data: { userId: customer.id, label: 'المنزل', fullName: 'عميل تجريبي', phone: '01000000000', governorate: 'الجيزة', city: 'الجيزة', street: 'شارع الهرم 12', isDefault: true } });
+  }
   const sellerUsers = await prisma.seller.findMany({ include: { store: true } });
   const byStore = Object.fromEntries(sellerUsers.map((s) => [s.store?.slug, s]));
   const prods = await prisma.product.findMany({ include: { variants: { include: { inventory: true } }, images: { take: 1 } } });

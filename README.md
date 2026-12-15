@@ -36,6 +36,7 @@ Stack: NestJS + Prisma + PostgreSQL (backend), React + TypeScript + Vite + Tailw
 | 25 Catalog batch 6: 652 products, placeholder artwork | Done, 57 e2e tests passing |
 | 26 Catalog batch 7: 752 products, placeholder artwork | Done, 57 e2e tests passing |
 | 27 Security: cross-site request forgery guard on state-changing requests, 6 new tests | Done, 63 e2e tests passing |
+| 28 Playwright browser suite (10 tests) seeded from the Jest coverage; fixes it caught: demo buyer could not add an address (checkout blocked), admin/seller routes were login-guarded but not permission-guarded | Done, 63 Jest + 10 Playwright tests passing |
 
 ## Remaining work that needs an account or spend
 These four are deliberately not started: each needs an account, a paid service, or his decision. Costs are rough and worth confirming before signing up.
@@ -60,6 +61,15 @@ npm run seed    # roles + permissions
 npm run dev     # API on :3000, Swagger at /api/docs
 npm test
 ```
+
+## Browser tests (Playwright)
+```
+cd frontend
+npm install
+npx playwright install chromium
+npm run test:e2e     # boots its own Postgres + seeded demo data, API and preview build
+```
+The suite drives the real UI in Arabic RTL: storefront and search, product page, catalogue pagination/sorting/category, the full buyer path (cart, checkout, sandbox payment, order), the neutral no-payment notice, and the demo boundaries (only the customer demo login, no admin dashboard for a customer).
 Docs (Arabic): `docs/PHASE-2-AUTH-AR.md`.
 
 ## Demo

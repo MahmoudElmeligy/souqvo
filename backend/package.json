@@ -2,7 +2,7 @@
   "name": "souqvo-backend",
   "version": "0.2.0",
   "private": true,
-  "description": "SOUQVO (سوقفو) - multi-vendor e-commerce platform backend (NestJS + Prisma + PostgreSQL)",
+  "description": "SOUQVO (\u0633\u0648\u0642\u0641\u0648) - multi-vendor e-commerce platform backend (NestJS + Prisma + PostgreSQL)",
   "scripts": {
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/main.js",
@@ -12,7 +12,8 @@
     "seed:demo": "ts-node prisma/seed-demo.ts",
     "seed:demo:local": "node scripts/with-pg.js ts-node prisma/seed-demo.ts",
     "seed": "node scripts/with-pg.js ts-node prisma/seed.ts",
-    "test": "jest --config test/jest.config.js --runInBand"
+    "test": "jest --config test/jest.config.js --runInBand",
+    "start:e2e": "npm run build && node scripts/with-pg.js sh -c \"ts-node prisma/seed-demo.ts && node dist/main.js\""
   },
   "dependencies": {
     "@nestjs/common": "^11.0.0",

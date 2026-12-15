@@ -41,6 +41,9 @@ export class JwtAuthGuard implements CanActivate {
     const staff = user.roles.some((r) => r !== 'CUSTOMER');
     const piiRead = /\/(seller\/orders|admin\/(orders|returns|support|sellers|audit-logs|payouts)|delivery\/|users\/(?!me))/.test(path);
     if (staff && (method !== 'GET' || piiRead)) throw new ForbiddenException('Read-only account');
-    if (!staff && method !== 'GET' && /\/users\/me\//.test(path)) throw new ForbiddenException('Read-only account');
+    // A demo customer may manage their own shipping addresses (checkout needs it);
+    // profile and password changes stay blocked.
+    const ownProfileWrite = /\/users\/me\//.test(path) && !/\/users\/me\/addresses/.test(path);
+    if (!staff && method !== 'GET' && ownProfileWrite) throw new ForbiddenException('Read-only account');
   }
 }
