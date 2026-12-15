@@ -4,6 +4,16 @@ import { api } from '../lib/api';
 import { useT } from '../lib/i18n';
 import ProductCard from '../components/ProductCard';
 import { Empty, ErrorState, Loading } from '../components/States';
+/** Page numbers worth showing: first, last and a couple around the current page. */
+function pageWindow(pages: number, current: number) {
+  const wanted = new Set<number>([1, pages, current - 1, current, current + 1]);
+  const list = [...wanted].filter((n) => n >= 1 && n <= pages).sort((a, b) => a - b);
+  const out: number[] = [];
+  let prev = 0;
+  for (const n of list) { if (n - prev > 1) out.push(0); out.push(n); prev = n; }
+  return out;
+}
+
 export default function Products() {
   const t = useT(); const [sp, setSp] = useSearchParams();
   const set = (k: string, v: string) => { const n = new URLSearchParams(sp); if (v) n.set(k, v); else n.delete(k); n.delete('page'); setSp(n); };
@@ -25,7 +35,15 @@ export default function Products() {
     </div>
     {res.isError ? <ErrorState onRetry={() => res.refetch()} /> : res.isLoading ? <Loading /> : res.data?.items.length === 0 ? <Empty title={t('noresults')} hint={t('emptytitle')} /> :
       <div className="grid grid-cols-2 md:grid-cols-4 gap-5">{res.data.items.map((p: any) => <ProductCard key={p.id} p={p} />)}</div>}
-    {pages > 1 && <div className="flex gap-2 justify-center mt-8">{Array.from({ length: pages }, (_, i) => i + 1).map((n) =>
-      <button key={n} onClick={() => { const x = new URLSearchParams(sp); x.set('page', String(n)); setSp(x); }} className={`h-9 w-9 rounded-full text-sm ${n === page ? 'bg-ink text-white' : 'bg-white border'}`}>{n}</button>)}</div>}
+    {pages > 1 && <div className="flex flex-wrap gap-2 justify-center mt-8">
+      <button onClick={() => { const x = new URLSearchParams(sp); x.set('page', String(Math.max(1, page - 1))); setSp(x); }} disabled={page === 1}
+        className="h-9 px-3 rounded-full text-sm bg-white border disabled:opacity-40">‹</button>
+      {pageWindow(pages, page).map((n, i) => n === 0
+        ? <span key={`gap-${i}`} className="h-9 px-1 text-sm text-slate-400 self-center">…</span>
+        : <button key={n} onClick={() => { const x = new URLSearchParams(sp); x.set('page', String(n)); setSp(x); }}
+            className={`h-9 w-9 rounded-full text-sm ${n === page ? 'bg-ink text-white' : 'bg-white border'}`}>{n}</button>)}
+      <button onClick={() => { const x = new URLSearchParams(sp); x.set('page', String(Math.min(pages, page + 1))); setSp(x); }} disabled={page === pages}
+        className="h-9 px-3 rounded-full text-sm bg-white border disabled:opacity-40">›</button>
+    </div>}
   </div>);
 }
