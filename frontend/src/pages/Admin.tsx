@@ -4,6 +4,7 @@ import Stars from '../components/Stars';
 import { api, money } from '../lib/api';
 import { useT } from '../lib/i18n';
 import { Badge } from './Orders';
+import AdminContent from '../components/AdminContent';
 export default function Admin() {
   const t = useT(); const qc = useQueryClient();
   const stats = useQuery({ queryKey: ['stats'], queryFn: () => api('/admin/stats') });
@@ -31,9 +32,10 @@ export default function Admin() {
   const [pf, setPf] = useState({ sellerId: '', period: new Date().toISOString().slice(0, 7) });
   const [replyTxt, setReplyTxt] = useState<Record<string, string>>({});
   const s = stats.data;
-  const tabs: [string, string][] = [['main', t('admin')], ['reviews', t('reviewsadmin')], ['coupons', t('couponsadmin')], ['returns', t('returnsadmin')], ['tickets', t('ticketsadmin')], ['payouts', t('payouts')], ['audit', t('audit')]];
+  const tabs: [string, string][] = [['main', t('admin')], ['content', t('content')], ['reviews', t('reviewsadmin')], ['coupons', t('couponsadmin')], ['returns', t('returnsadmin')], ['tickets', t('ticketsadmin')], ['payouts', t('payouts')], ['audit', t('audit')]];
   return (<div className="mx-auto max-w-5xl px-4 py-8 space-y-8"><h1 className="text-2xl font-extrabold">{t('admin')}</h1>
     <nav className="flex gap-2 flex-wrap">{tabs.map(([k, l]) => <button key={k} onClick={() => setTab(k)} className={`rounded-full px-4 py-1.5 text-sm font-semibold ${tab === k ? 'bg-ink text-white' : 'bg-white border'}`}>{l}</button>)}</nav>
+    {tab === 'content' && <AdminContent />}
     {tab === 'main' && <>
     {s && <div className="grid grid-cols-2 md:grid-cols-4 gap-3">{[[t('gmv'), `${money(s.gmv)} ${t('egp')}`], [t('commission'), `${money(s.platformCommission)} ${t('egp')}`], [t('orders'), s.paidOrders], [t('users'), s.users], [t('sellers'), s.approvedSellers], [t('products'), s.approvedProducts], [t('pending'), s.pendingProducts]].map(([k, v]: any) => <div key={k} className="bg-white rounded-xl p-4"><p className="text-xs text-slate-500">{k}</p><p className="text-xl font-extrabold">{v}</p></div>)}</div>}
     <section><h2 className="font-bold mb-3">{t('moderation')}</h2><div className="bg-white rounded-xl divide-y">{(queue.data ?? []).length === 0 && <p className="p-3 text-sm text-slate-500">—</p>}{(queue.data ?? []).map((p: any) => <div key={p.id} className="p-3 flex items-center gap-3 text-sm"><span className="flex-1">{p.name}</span><button className="rounded-full bg-emerald-600 text-white px-3 py-1" onClick={() => mod.mutate({ id: p.id, act: 'approve' })}>{t('approve')}</button><button className="rounded-full bg-red-600 text-white px-3 py-1" onClick={() => mod.mutate({ id: p.id, act: 'reject' })}>{t('reject')}</button></div>)}</div></section>

@@ -5,7 +5,7 @@ export const ROLE_PERMS: Record<string, string[]> = {
   CUSTOMER: [],
   SELLER: ['products:manage_own', 'audit:read', 'shipments:manage'],
   SUPER_ADMIN: PERMISSIONS,
-  ADMIN: ['roles:read', 'users:read', 'users:manage', 'sellers:approve', 'products:moderate', 'orders:read_all', 'audit:read', 'shipments:manage'],
+  ADMIN: ['roles:read', 'users:read', 'users:manage', 'sellers:approve', 'products:moderate', 'orders:read_all', 'audit:read', 'shipments:manage', 'settings:manage'],
   SUPPORT_AGENT: ['users:read', 'orders:read_all', 'support:handle'],
   FINANCE_MANAGER: ['orders:read_all', 'finance:manage'],
   PRODUCT_MANAGER: ['products:moderate'],

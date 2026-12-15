@@ -101,6 +101,32 @@ async function main() {
   await prisma.$executeRaw`UPDATE products SET description = replace(description, ' (بيانات تجريبية)', '') WHERE description LIKE '%(بيانات تجريبية)%'`;
   await prisma.$executeRaw`UPDATE stores SET description = replace(description, ' (بيانات تجريبية)', '') WHERE description LIKE '%(بيانات تجريبية)%'`;
   await seedHistory();
+  // ---- platform content (banners, campaigns, pages, settings) ----
+  const settings: Record<string, string> = {
+    siteTagline: 'سوق متعدد البائعين، كل ما تحتاجه في مكان واحد',
+    announcement: 'توصيل مجاني للطلبات فوق 1500 ج.م',
+    supportEmail: 'support@souqvo.example',
+    freeShippingThreshold: '1500',
+    currency: 'EGP',
+  };
+  for (const [key, value] of Object.entries(settings)) {
+    await prisma.setting.upsert({ where: { key }, update: {}, create: { key, value } });
+  }
+  if ((await prisma.banner.count()) === 0) {
+    await prisma.banner.createMany({ data: [
+      { title: 'توصيل مجاني للطلبات فوق 1500 ج.م', subtitle: 'على كل المحافظات', position: 'HOME_STRIP', sortOrder: 0, linkUrl: '/products' },
+      { title: 'عروض الأسبوع على الإلكترونيات', subtitle: 'خصومات حتى 30%', position: 'HOME_STRIP', sortOrder: 1, linkUrl: '/deals' },
+    ] });
+  }
+  await prisma.campaign.upsert({
+    where: { slug: 'winter-2026' }, update: {},
+    create: { slug: 'winter-2026', title: 'عروض الشتاء', description: 'تخفيضات على الأزياء والمنزل حتى نهاية يناير.', badgeText: 'خصم 20%', linkUrl: '/deals' },
+  });
+  await prisma.page.upsert({
+    where: { slug: 'about' }, update: {},
+    create: { slug: 'about', title: 'عن سوقفو', body: 'سوقفو منصة تجارة إلكترونية متعددة البائعين: كل بائع له متجره ولوحة تحكمه، وكل طلب يتحول إلى بنود مستقلة لكل بائع مع عمولة منصة واضحة.\n\nهذه نسخة تجريبية: الدفع تجريبي ولا يتم سحب أي مبلغ، والصور توضيحية.' },
+  });
+
   console.log('demo seed done');
 }
 

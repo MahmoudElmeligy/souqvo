@@ -4,6 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { api } from '../lib/api';
 import { useLang, useT } from '../lib/i18n';
 import ProductCard, { bestDeal } from '../components/ProductCard';
+import BannerStrip from '../components/BannerStrip';
 import { fetchAllProducts } from './Deals';
 
 function Hero() {
@@ -42,6 +43,7 @@ export default function Home() {
   const deals = (dealsQ.data ?? []).filter((p: any) => bestDeal(p.variants))
     .sort((a: any, b: any) => (bestDeal(b.variants)?.pct ?? 0) - (bestDeal(a.variants)?.pct ?? 0)).slice(0, 4);
   return (<div>
+    <BannerStrip />
     <Hero />
     <div className="mx-auto max-w-6xl px-4 py-10">
       <h2 className="text-2xl font-extrabold mb-4">{t('cats')}</h2>

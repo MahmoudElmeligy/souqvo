@@ -605,3 +605,56 @@ model Payout {
   @@unique([sellerId, period])
   @@map("payouts")
 }
+
+// ---------- Phase 29: platform content (banners, campaigns, pages, settings) ----------
+model Banner {
+  id        String    @id @default(uuid())
+  title     String
+  subtitle  String?
+  imageUrl  String?
+  linkUrl   String?
+  position  String    @default("HOME_STRIP") // HOME_STRIP | HOME_TOP
+  sortOrder Int       @default(0)
+  isActive  Boolean   @default(true)
+  startsAt  DateTime?
+  endsAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([isActive, position])
+  @@map("banners")
+}
+
+model Campaign {
+  id          String    @id @default(uuid())
+  slug        String    @unique
+  title       String
+  description String?
+  badgeText   String?
+  linkUrl     String?
+  isActive    Boolean   @default(true)
+  startsAt    DateTime?
+  endsAt      DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@map("campaigns")
+}
+
+model Page {
+  id          String   @id @default(uuid())
+  slug        String   @unique
+  title       String
+  body        String
+  isPublished Boolean  @default(true)
+  updatedAt   DateTime @updatedAt
+  createdAt   DateTime @default(now())
+
+  @@map("pages")
+}
+
+model Setting {
+  key       String   @id
+  value     String
+  updatedAt DateTime @updatedAt
+
+  @@map("settings")
+}

@@ -37,6 +37,7 @@ Stack: NestJS + Prisma + PostgreSQL (backend), React + TypeScript + Vite + Tailw
 | 26 Catalog batch 7: 752 products, placeholder artwork | Done, 57 e2e tests passing |
 | 27 Security: cross-site request forgery guard on state-changing requests, 6 new tests | Done, 63 e2e tests passing |
 | 28 Playwright browser suite (10 tests) seeded from the Jest coverage; fixes it caught: demo buyer could not add an address (checkout blocked), admin/seller routes were login-guarded but not permission-guarded | Done, 63 Jest + 10 Playwright tests passing |
+| 29 Admin platform tools: banners, campaigns, editable pages and general settings (models, admin CRUD behind `settings:manage`, public storefront endpoints, admin "content" tab, banner strip on the home page, `/pages/:slug` view) | Done, 69 Jest + 12 Playwright tests passing |
 
 ## Remaining work that needs an account or spend
 These four are deliberately not started: each needs an account, a paid service, or his decision. Costs are rough and worth confirming before signing up.
