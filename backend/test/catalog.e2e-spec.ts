@@ -5,6 +5,7 @@ import { AppModule } from '../src/app.module';
 import { setupApp } from '../src/setup-app';
 import { PrismaService } from '../src/common/prisma/prisma.service';
 import { seedRbac } from '../prisma/seed';
+import { resetDb } from './db-reset';
 
 describe('Catalog (phase 4)', () => {
   let app: INestApplication; let prisma: PrismaService; let http: any;
@@ -35,6 +36,7 @@ describe('Catalog (phase 4)', () => {
     const mod = await Test.createTestingModule({ imports: [AppModule] }).compile();
     app = mod.createNestApplication(); setupApp(app); await app.init();
     prisma = app.get(PrismaService); http = request(app.getHttpServer());
+    await resetDb(prisma);
     await seedRbac();
     await prisma.payment.deleteMany(); await prisma.orderItem.deleteMany(); await prisma.order.deleteMany(); await prisma.product.deleteMany(); await prisma.brand.deleteMany(); await prisma.category.deleteMany(); // suites share one DB: start clean
     admin = await mk('cadmin@t.com', 'ADMIN'); customer = await mk('ccust@t.com');

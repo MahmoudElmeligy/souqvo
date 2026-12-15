@@ -6,6 +6,7 @@ import { setupApp } from '../src/setup-app';
 import { PrismaService } from '../src/common/prisma/prisma.service';
 import { OrdersController } from '../src/orders/orders.controller';
 import { seedRbac } from '../prisma/seed';
+import { resetDb } from './db-reset';
 
 describe('Cart, checkout, sandbox payment, orders (phases 6-8)', () => {
   let app: INestApplication; let prisma: PrismaService; let http: any; let orders: OrdersController;
@@ -26,7 +27,8 @@ describe('Cart, checkout, sandbox payment, orders (phases 6-8)', () => {
   beforeAll(async () => {
     const mod = await Test.createTestingModule({ imports: [AppModule] }).compile();
     app = mod.createNestApplication(); setupApp(app); await app.init();
-    prisma = app.get(PrismaService); http = request(app.getHttpServer()); orders = app.get(OrdersController);
+    prisma = app.get(PrismaService); http = request(app.getHttpServer());
+    await resetDb(prisma); orders = app.get(OrdersController);
     await seedRbac();
     buyer = await mk('o-buyer@t.com'); buyer2 = await mk('o-buyer2@t.com'); admin = await mk('o-admin@t.com', 'ADMIN');
     sellerU = await mk('o-seller@t.com', 'SELLER'); sellerU2 = await mk('o-seller2@t.com', 'SELLER');

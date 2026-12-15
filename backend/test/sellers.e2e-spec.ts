@@ -5,6 +5,7 @@ import { AppModule } from '../src/app.module';
 import { setupApp } from '../src/setup-app';
 import { PrismaService } from '../src/common/prisma/prisma.service';
 import { seedRbac } from '../prisma/seed';
+import { resetDb } from './db-reset';
 
 describe('Users & Sellers (phase 3)', () => {
   let app: INestApplication; let prisma: PrismaService; let http: any;
@@ -21,6 +22,7 @@ describe('Users & Sellers (phase 3)', () => {
     const mod = await Test.createTestingModule({ imports: [AppModule] }).compile();
     app = mod.createNestApplication(); setupApp(app); await app.init();
     prisma = app.get(PrismaService); http = request(app.getHttpServer());
+    await resetDb(prisma);
     await seedRbac();
   });
   afterAll(async () => { await app.close(); });

@@ -5,6 +5,7 @@ import { AppModule } from '../src/app.module';
 import { setupApp } from '../src/setup-app';
 import { PrismaService } from '../src/common/prisma/prisma.service';
 import { seedRbac } from '../prisma/seed';
+import { resetDb } from './db-reset';
 
 describe('Reviews, wishlist, coupons, notifications, returns, support, payouts, shipments, audit (phases 9-15)', () => {
   let app: INestApplication; let prisma: PrismaService; let http: any;
@@ -30,6 +31,7 @@ describe('Reviews, wishlist, coupons, notifications, returns, support, payouts, 
     const mod = await Test.createTestingModule({ imports: [AppModule] }).compile();
     app = mod.createNestApplication(); setupApp(app); await app.init();
     prisma = app.get(PrismaService); http = request(app.getHttpServer());
+    await resetDb(prisma);
     await seedRbac();
     buyer = await mk('x-buyer@t.com'); admin = await mk('x-admin@t.com', 'ADMIN');
     for (const extra of ['FINANCE_MANAGER', 'SUPPORT_AGENT']) { const r = await prisma.role.findUniqueOrThrow({ where: { name: extra } }); await prisma.userRole.create({ data: { userId: admin.id, roleId: r.id } }); }

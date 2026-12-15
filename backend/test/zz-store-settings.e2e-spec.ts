@@ -5,6 +5,7 @@ import { AppModule } from '../src/app.module';
 import { setupApp } from '../src/setup-app';
 import { PrismaService } from '../src/common/prisma/prisma.service';
 import { seedRbac } from '../prisma/seed';
+import { resetDb } from './db-reset';
 
 describe('Seller store settings after registration (phase 30)', () => {
   let app: INestApplication; let prisma: PrismaService; let http: any;
@@ -32,6 +33,7 @@ describe('Seller store settings after registration (phase 30)', () => {
     const mod = await Test.createTestingModule({ imports: [AppModule] }).compile();
     app = mod.createNestApplication(); setupApp(app); await app.init();
     prisma = app.get(PrismaService); http = request(app.getHttpServer());
+    await resetDb(prisma);
     await seedRbac();
     sellerA = await mk('st-a@t.com'); sellerB = await mk('st-b@t.com'); buyer = await mk('st-buyer@t.com'); admin = await mk('st-admin@t.com', 'ADMIN');
     await openStore(sellerA, 'store-a'); await openStore(sellerB, 'store-b');

@@ -6,6 +6,7 @@ import { setupApp } from '../src/setup-app';
 import { PrismaService } from '../src/common/prisma/prisma.service';
 import { MailService } from '../src/mail/mail.service';
 import { seedRbac } from '../prisma/seed';
+import { resetDb } from './db-reset';
 
 describe('Auth + RBAC (phase 2)', () => {
   let app: INestApplication; let prisma: PrismaService; let http: any;
@@ -22,6 +23,7 @@ describe('Auth + RBAC (phase 2)', () => {
     const mod = await Test.createTestingModule({ imports: [AppModule] }).compile();
     app = mod.createNestApplication(); setupApp(app); await app.init();
     prisma = app.get(PrismaService); http = request(app.getHttpServer());
+    await resetDb(prisma);
     await seedRbac();
   });
   afterAll(async () => { await app.close(); });
