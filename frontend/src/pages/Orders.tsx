@@ -3,10 +3,14 @@ import { useState } from 'react';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { api, money } from '../lib/api';
 import { useT } from '../lib/i18n';
+import { Empty, ErrorState, Loading } from '../components/States';
 export const Badge = ({ s }: { s: string }) => { const t = useT(); const c = s === 'PAID' || s === 'DELIVERED' ? 'bg-emerald-100 text-emerald-700' : s === 'PENDING_PAYMENT' || s === 'NEW' || s === 'SHIPPED' ? 'bg-amber-100 text-amber-700' : 'bg-slate-200 text-slate-600'; return <span className={`rounded-full px-3 py-1 text-xs font-semibold ${c}`}>{t(s)}</span>; };
 export function Orders() {
   const t = useT(); const q = useQuery({ queryKey: ['orders'], queryFn: () => api('/orders') });
   return (<div className="mx-auto max-w-3xl px-4 py-8"><h1 className="text-2xl font-extrabold mb-4">{t('yourorders')}</h1>
+    {q.isError && <ErrorState onRetry={() => q.refetch()} />}
+    {q.isLoading && <Loading />}
+    {!q.isLoading && !q.isError && (q.data ?? []).length === 0 && <Empty title={t('yourorders')} hint={t('emptytitle')} action={t('shop')} to="/products" />}
     {(q.data ?? []).map((o: any) => <Link key={o.id} to={`/orders/${o.id}`} className="bg-white rounded-xl p-4 mb-3 flex justify-between items-center"><div><p className="font-bold">{o.number}</p><p className="text-xs text-slate-500">{new Date(o.createdAt).toLocaleString()}</p></div><div className="text-end"><Badge s={o.status} /><p className="font-bold mt-1">{money(o.total)} {t('egp')}</p></div></Link>)}</div>);
 }
 export function OrderDetail() {

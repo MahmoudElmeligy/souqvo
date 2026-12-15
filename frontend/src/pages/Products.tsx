@@ -3,6 +3,7 @@ import { useQuery } from '@tanstack/react-query';
 import { api } from '../lib/api';
 import { useT } from '../lib/i18n';
 import ProductCard from '../components/ProductCard';
+import { Empty, ErrorState, Loading } from '../components/States';
 export default function Products() {
   const t = useT(); const [sp, setSp] = useSearchParams();
   const set = (k: string, v: string) => { const n = new URLSearchParams(sp); if (v) n.set(k, v); else n.delete(k); n.delete('page'); setSp(n); };
@@ -22,7 +23,7 @@ export default function Products() {
       <label className="text-xs text-slate-500">{t('maxp')}<input type="number" className={inp + ' block w-28'} defaultValue={sp.get('maxPrice') || ''} onBlur={(e) => set('maxPrice', e.target.value)} /></label>
       <label className="text-sm flex items-center gap-2 pb-2"><input type="checkbox" checked={sp.get('inStock') === 'true'} onChange={(e) => set('inStock', e.target.checked ? 'true' : '')} />{t('instock')}</label>
     </div>
-    {res.isLoading ? <p>{t('load')}</p> : res.data?.items.length === 0 ? <p className="text-slate-500">{t('noresults')}</p> :
+    {res.isError ? <ErrorState onRetry={() => res.refetch()} /> : res.isLoading ? <Loading /> : res.data?.items.length === 0 ? <Empty title={t('noresults')} hint={t('emptytitle')} /> :
       <div className="grid grid-cols-2 md:grid-cols-4 gap-5">{res.data.items.map((p: any) => <ProductCard key={p.id} p={p} />)}</div>}
     {pages > 1 && <div className="flex gap-2 justify-center mt-8">{Array.from({ length: pages }, (_, i) => i + 1).map((n) =>
       <button key={n} onClick={() => { const x = new URLSearchParams(sp); x.set('page', String(n)); setSp(x); }} className={`h-9 w-9 rounded-full text-sm ${n === page ? 'bg-ink text-white' : 'bg-white border'}`}>{n}</button>)}</div>}

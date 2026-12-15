@@ -1,6 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { api } from '../lib/api';
 import { useT } from '../lib/i18n';
+import { Empty, ErrorState, Loading } from '../components/States';
 import ProductCard, { bestDeal } from '../components/ProductCard';
 
 export async function fetchAllProducts(): Promise<any[]> {
@@ -25,7 +26,7 @@ export default function Deals() {
         </div>
         <span className="rounded-full bg-rose-50 text-rose-600 border border-rose-200 text-sm font-semibold px-4 py-1.5">{t('dealends')}</span>
       </div>
-      {prods.isLoading ? <p>{t('load')}</p> : items.length === 0 ? <p>{t('noresults')}</p> : (
+      {prods.isError ? <ErrorState onRetry={() => prods.refetch()} /> : prods.isLoading ? <Loading /> : items.length === 0 ? <Empty title={t('noresults')} /> : (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
           {items.map((p: any) => <ProductCard key={p.id} p={p} />)}
         </div>

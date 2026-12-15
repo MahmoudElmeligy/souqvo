@@ -2,6 +2,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Link, useParams } from 'react-router-dom';
 import { api } from '../lib/api';
 import { useT } from '../lib/i18n';
+import { Empty, ErrorState, Loading } from '../components/States';
 import ProductCard from '../components/ProductCard';
 
 export function Stores() {
@@ -10,7 +11,7 @@ export function Stores() {
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
       <h1 className="text-3xl font-extrabold mb-8">{t('stores')}</h1>
-      {stores.isLoading ? <p>{t('load')}</p> : (stores.data ?? []).length === 0 ? <p>{t('nostores')}</p> : (
+      {stores.isError ? <ErrorState onRetry={() => stores.refetch()} /> : stores.isLoading ? <Loading /> : (stores.data ?? []).length === 0 ? <Empty title={t('nostores')} /> : (
         <div className="grid md:grid-cols-3 gap-5">
           {(stores.data ?? []).map((s: any) => (
             <Link key={s.slug} to={`/stores/${s.slug}`} className="bg-white rounded-2xl shadow-sm hover:shadow-lg transition p-6 block">
@@ -30,7 +31,7 @@ export function Storefront() {
   const { slug } = useParams();
   const q = useQuery({ queryKey: ['store', slug], queryFn: () => api(`/stores/${slug}`) });
   if (q.isLoading) return <div className="mx-auto max-w-6xl px-4 py-10">{t('load')}</div>;
-  if (q.isError || !q.data) return <div className="mx-auto max-w-6xl px-4 py-10">{t('error')}</div>;
+  if (q.isError || !q.data) return <div className="mx-auto max-w-6xl px-4 py-10"><ErrorState onRetry={() => q.refetch()} /></div>;
   const { store, products } = q.data;
   return (
     <div className="mx-auto max-w-6xl px-4 py-10">
@@ -43,7 +44,7 @@ export function Storefront() {
         {store.description && <p className="text-slate-600 mt-2 max-w-2xl">{store.description}</p>}
         <p className="text-sm text-slate-400 mt-3">{products.length} {t('productcount')}</p>
       </div>
-      {products.length === 0 ? <p>{t('noresults')}</p> : (
+      {products.length === 0 ? <Empty title={t('noresults')} /> : (
         <div className="grid grid-cols-2 md:grid-cols-4 gap-5">
           {products.map((p: any) => <ProductCard key={p.id} p={p} />)}
         </div>

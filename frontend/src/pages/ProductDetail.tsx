@@ -6,6 +6,7 @@ import { useT } from '../lib/i18n';
 import ProductImage from '../components/ProductImage';
 import Stars from '../components/Stars';
 import { useCompare } from '../lib/compare';
+import { Empty, ErrorState, Loading } from '../components/States';
 export default function ProductDetail() {
   const { slug } = useParams(); const t = useT(); const nav = useNavigate(); const qc = useQueryClient(); const user = useAuth((s) => s.user);
   const p = useQuery({ queryKey: ['product', slug], queryFn: () => api(`/products/${slug}`) });
@@ -22,8 +23,15 @@ export default function ProductDetail() {
   const wishMut = useMutation({ mutationFn: (inW: boolean) => api(`/wishlist/${p.data.id}`, { method: inW ? 'DELETE' : 'POST' }), onSuccess: () => qc.invalidateQueries({ queryKey: ['wishlist'] }) });
   const reviewMut = useMutation({ mutationFn: () => api(`/products/${slug}/reviews`, { method: 'POST', body: { rating, title: rtitle || undefined, body: rbody } }),
     onSuccess: () => { setRmsg(t('reviewpending')); setRbody(''); setRtitle(''); }, onError: (e: any) => setRmsg(e.message) });
-  if (p.isLoading) return <p className="p-8">{t('load')}</p>;
-  if (!p.data) return <p className="p-8">{t('error')}</p>;
+  if (p.isLoading) return (<div className="mx-auto max-w-3xl px-4 py-16"><Loading /></div>);
+  if (p.isError || !p.data) {
+    const status = (p.error as any)?.status;
+    const missing = status === 404 || /not found|404/i.test(String((p.error as any)?.message ?? ''));
+    return (<div className="mx-auto max-w-3xl px-4 py-16">
+      {missing ? <Empty title={t('notfound')} hint={t('notfoundhint')} action={t('backtoshop')} to="/products" />
+        : <ErrorState onRetry={() => p.refetch()} />}
+    </div>);
+  }
   const d = p.data;
   const inWish = (wl.data ?? []).some((w: any) => w.productId === d.id);
   const inCmp = cmp.slugs.includes(d.slug);
