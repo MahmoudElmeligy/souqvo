@@ -1,3 +1,5 @@
+import { Throttle } from '@nestjs/throttler';
+import { rateLimit } from '../common/security/limits';
 import { BadRequestException, Controller, Get, Headers, Param, Post, Query, RawBodyRequest, Req, ServiceUnavailableException, UnauthorizedException } from '@nestjs/common';
 import { createHmac, timingSafeEqual } from 'crypto';
 import type { Request } from 'express';
@@ -35,6 +37,7 @@ export class WebhooksController {
   }
 
   @Public()
+  @Throttle({ default: { limit: rateLimit(300), ttl: 60000 } })
   @Post('webhooks/:provider')
   async receive(@Param('provider') provider: string, @Req() req: RawBodyRequest<Request>, @Headers('x-webhook-signature') signature?: string, @Headers('x-webhook-id') eventHeader?: string) {
     if (!PROVIDERS.includes(provider)) throw new BadRequestException('unknown provider');

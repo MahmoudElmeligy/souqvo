@@ -1,4 +1,4 @@
-import { BadRequestException, ConflictException, Injectable, UnauthorizedException } from '@nestjs/common';
+import { BadRequestException, ConflictException, HttpException, HttpStatus, Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import * as argon2 from 'argon2';
 import { createHash, randomBytes, randomUUID } from 'crypto';
@@ -9,6 +9,11 @@ import { MailService } from '../mail/mail.service';
 const sha256 = (s: string) => createHash('sha256').update(s).digest('hex');
 const rand = () => randomBytes(32).toString('base64url');
 const days = (n: number) => new Date(Date.now() + n * 86400_000);
+
+// Guessing protection that follows the account, not the IP: a botnet spread over
+// many addresses still gets a handful of tries per email before it is shut out.
+const LOCKOUT_AFTER = Number(process.env.AUTH_LOCKOUT_AFTER ?? 8);
+const LOCKOUT_WINDOW_MINUTES = Number(process.env.AUTH_LOCKOUT_WINDOW_MINUTES ?? 15);
 
 @Injectable()
 export class AuthService {
@@ -47,10 +52,19 @@ export class AuthService {
   }
 
   async login(email: string, password: string, ip?: string) {
-    const user = await this.prisma.user.findUnique({ where: { email: email.toLowerCase() } });
+    const address = email.toLowerCase();
+    const since = new Date(Date.now() - LOCKOUT_WINDOW_MINUTES * 60_000);
+    const recentFailures = await this.prisma.auditLog.count({
+      where: { action: 'auth.login_failed', createdAt: { gt: since }, metadata: { path: ['email'], equals: address } },
+    });
+    if (recentFailures >= LOCKOUT_AFTER) {
+      await this.audit.log('auth.login_locked', { metadata: { email: address, failures: recentFailures }, ip });
+      throw new HttpException('Too many failed attempts, try again later', HttpStatus.TOO_MANY_REQUESTS);
+    }
+    const user = await this.prisma.user.findUnique({ where: { email: address } });
     // Same error for unknown email and wrong password: do not reveal which emails exist.
     const ok = user && user.isActive && !user.deletedAt && (await argon2.verify(user.passwordHash, password));
-    if (!ok || !user) { await this.audit.log('auth.login_failed', { metadata: { email }, ip }); throw new UnauthorizedException('Invalid credentials'); }
+    if (!ok || !user) { await this.audit.log('auth.login_failed', { metadata: { email: address }, ip }); throw new UnauthorizedException('Invalid credentials'); }
     await this.audit.log('auth.login', { userId: user.id, ip });
     return this.issue(user.id, randomUUID());
   }
