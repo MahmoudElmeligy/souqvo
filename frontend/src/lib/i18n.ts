@@ -11,7 +11,7 @@ const dict = {
     reviews: 'التقييمات', writereview: 'اكتب تقييمك', rating: 'التقييم', reviewtitle: 'عنوان (اختياري)', reviewbody: 'رأيك في المنتج', sendreview: 'إرسال التقييم', reviewpending: 'شكراً! سيظهر تقييمك بعد المراجعة.', noreviews: 'لا توجد تقييمات بعد',
     coupon: 'كود الخصم', apply: 'تطبيق', discount: 'الخصم', couponok: 'تم تطبيق الكوبون', couponbad: 'كود غير صالح',
     tracking: 'تتبع الشحنة', carrier: 'شركة الشحن', trackno: 'رقم التتبع', PREPARING: 'قيد التجهيز', PICKED_UP: 'تم الاستلام من البائع', IN_TRANSIT: 'في الطريق', OUT_FOR_DELIVERY: 'خرج للتوصيل', FAILED: 'فشل التوصيل', noshipment: 'لم تُنشأ الشحنة بعد',
-    returns: 'الإرجاع', requestreturn: 'طلب إرجاع', reason: 'السبب', sendrequest: 'إرسال الطلب', returnssent: 'تم إرسال طلب الإرجاع', REQUESTED: 'مطلوب', APPROVED: 'مقبول', REJECTED: 'مرفوض', REFUNDED: 'تم الرد',
+    returns: 'الإرجاع', requestreturn: 'طلب إرجاع', reason: 'السبب', sendrequest: 'إرسال الطلب', returnssent: 'تم إرسال طلب الإرجاع', REQUESTED: 'مطلوب', APPROVED: 'مقبول', REJECTED: 'مرفوض', REFUNDED: 'تم رد المبلغ',
     notifications: 'الإشعارات', markread: 'تحديد الكل كمقروء', nonotif: 'لا إشعارات',
     support: 'الدعم', tickets: 'التذاكر', newticket: 'تذكرة جديدة', subject: 'الموضوع', message: 'الرسالة', send: 'إرسال', OPEN: 'مفتوحة', ANSWERED: 'تم الرد', CLOSED: 'مغلقة', reply: 'رد', staff: 'الدعم', you: 'أنت',
     delivery: 'لوحة التوصيل', advance: 'التالي', createshipment: 'إنشاء شحنة', carrierph: 'شركة الشحن', trackph: 'رقم التتبع', searchship: 'ابحث برقم الطلب أو اسم العميل أو الهاتف', nophoto: 'بدون صورة', allstatuses: 'الكل', lastupdate: 'آخر تحديث', shipmentcount: 'شحنة', noShipMatch: 'لا توجد شحنات مطابقة',

@@ -44,6 +44,7 @@ Stack: NestJS + Prisma + PostgreSQL (backend), React + TypeScript + Vite + Tailw
 | 33 Delivery board: search over order number, customer, phone, city and tracking; status filters with counts; cards with phone, street and last event | Done, 82 Jest + 15 Playwright tests passing |
 | 34 Products without a real photo render a deliberate empty tile (neutral background, outline icon, "بدون صورة") instead of the purple placeholder illustration | Done, 82 Jest + 15 Playwright tests passing |
 | 35 Inbound webhook receiver: `POST /webhooks/:provider` verifies an HMAC over the raw body, stores each provider event id once, and shows the deliveries at `GET /admin/webhooks` for staff. No money or order state is touched until the gateway is chosen | Done, 86 Jest + 15 Playwright tests passing |
+| 36 Payment state machine and gateway seam: order statuses move only where `src/payments/transitions.ts` allows, payments are recorded once per attempt with the provider's name and receipt, refunds are one-way and finance-only, and `src/payments/gateway.ts` is the single interface a real gateway implements (`PaymentsModule` is the only file that changes) | Done, 93 Jest + 15 Playwright tests passing |
 
 ## Remaining work that needs an account or spend
 These four are deliberately not started: each needs an account, a paid service, or his decision. Costs are rough and worth confirming before signing up.
@@ -55,7 +56,7 @@ These four are deliberately not started: each needs an account, a paid service, 
 | Socket.IO real-time + Redis/BullMQ background jobs | Needs a Redis instance and a host that keeps connections alive | Upstash Redis has a free tier; a Render instance that stays awake is about $7/month |
 | Payment and shipping webhooks | The receiver is built (phase 35: signed, idempotent, staff log), but the real thing needs the gateway's signing secret and its payload mapping | No separate cost |
 
-Not real yet: payment gateway (sandbox only, no money moves), Redis/BullMQ, Socket.IO, real email provider (mail is logged in dev).
+Not real yet: payment gateway (sandbox adapter behind `PaymentGateway`; no money moves), Redis/BullMQ, Socket.IO, real email provider (mail is logged in dev).
 
 The webhook receiver answers `503` until `WEBHOOK_SECRET` is set in the environment, so an unconfigured deploy cannot accept deliveries by accident.
 

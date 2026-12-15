@@ -14,12 +14,13 @@ import { CouponsController, PayoutsController, WithdrawalsController, AdminAudit
 import { ShipmentsController } from './extras/shipments.controller';
 import { PlatformController } from './extras/platform.controller';
 import { WebhooksController } from './extras/webhooks.controller';
+import { PaymentsModule } from './payments/payments.module';
 import { HealthController } from './health/health.controller';
 import { JwtAuthGuard } from './common/guards/jwt-auth.guard';
 import { PermissionsGuard } from './common/guards/permissions.guard';
 
 @Module({
-  imports: [ThrottlerModule.forRoot([{ ttl: 60000, limit: process.env.NODE_ENV === 'test' ? 10000 : 120 }]), PrismaModule, MailModule, AuthModule],
+  imports: [PaymentsModule, ThrottlerModule.forRoot([{ ttl: 60000, limit: process.env.NODE_ENV === 'test' ? 10000 : 120 }]), PrismaModule, MailModule, AuthModule],
   controllers: [HealthController, UsersController, SellersController, CatalogController, OrdersController, ReviewsController, WishlistController, NotificationsController, ReturnsController, SupportController, CouponsController, PayoutsController, WithdrawalsController, AdminAuditController, ShipmentsController, PlatformController, WebhooksController],
   providers: [
     { provide: APP_GUARD, useClass: CsrfGuard },

@@ -3,7 +3,8 @@ import { IsInt, IsNotEmpty, IsOptional, IsString, IsUUID, Max, Min } from 'class
 import { randomUUID } from 'crypto';
 import { PrismaService } from '../common/prisma/prisma.service';
 import { CurrentUser, RequirePermissions } from '../common/decorators';
-import { chargeCard } from './mock-gateway';
+import { PaymentsService } from '../payments/payments.service';
+import { closeUnpaidOrder } from './order-lifecycle';
 import { priceCoupon } from '../extras/finance-extras.controller';
 import { notify } from '../extras/shop-extras.controller';
 
@@ -21,12 +22,12 @@ const RESERVATION_MINUTES = 15;
 const FREE_SHIPPING_FROM = 1500;
 const FLAT_SHIPPING = 50;
 const money = (n: number) => Math.round(n * 100) / 100;
-const orderInclude = { items: true, shipment: { include: { events: { orderBy: { at: 'asc' as const } } } }, payments: { select: { id: true, status: true, amount: true, reference: true, failureReason: true, createdAt: true }, orderBy: { createdAt: 'desc' as const } } };
+const orderInclude = { items: true, shipment: { include: { events: { orderBy: { at: 'asc' as const } } } }, payments: { select: { id: true, status: true, amount: true, reference: true, failureReason: true, provider: true, createdAt: true }, orderBy: { createdAt: 'desc' as const } } };
 
 @Controller()
 export class OrdersController implements OnModuleInit, OnModuleDestroy {
   private timer?: NodeJS.Timeout;
-  constructor(private prisma: PrismaService) {}
+  constructor(private prisma: PrismaService, private payments: PaymentsService) {}
 
   onModuleInit() {
     if (process.env.NODE_ENV !== 'test') this.timer = setInterval(() => this.expireStale().catch(() => undefined), 60_000);
@@ -93,16 +94,7 @@ export class OrdersController implements OnModuleInit, OnModuleDestroy {
   // ---------- Stock reservation helpers ----------
   /** Release the reservation of an unpaid order. Only the winner of the status flip releases (no double release). */
   private async closeUnpaid(orderId: string, to: 'CANCELLED' | 'EXPIRED') {
-    return this.prisma.$transaction(async (tx) => {
-      const flipped = await tx.order.updateMany({ where: { id: orderId, status: 'PENDING_PAYMENT' }, data: { status: to } });
-      if (flipped.count === 0) return false;
-      const items = await tx.orderItem.findMany({ where: { orderId } });
-      for (const i of items) {
-        await tx.$executeRaw`UPDATE inventory SET reserved = reserved - ${i.quantity}, "updatedAt" = now() WHERE "variantId" = ${i.variantId} AND reserved >= ${i.quantity}`;
-        await tx.inventoryMovement.create({ data: { variantId: i.variantId, delta: 0, reason: 'RELEASE', note: `order ${orderId} ${to}` } });
-      }
-      return true;
-    });
+    return closeUnpaidOrder(this.prisma, orderId, to);
   }
   async expireStale(): Promise<number> {
     const stale = await this.prisma.order.findMany({ where: { status: 'PENDING_PAYMENT', expiresAt: { lt: new Date() } }, select: { id: true }, take: 100 });
@@ -162,38 +154,18 @@ export class OrdersController implements OnModuleInit, OnModuleDestroy {
     });
   }
 
-  // ---------- Payment (sandbox gateway) ----------
+  // ---------- Payment (gateway-agnostic; see src/payments) ----------
   @Post('orders/:id/pay') @RequirePermissions()
   async pay(@CurrentUser() u: any, @Param('id') id: string, @Body() d: PayDto) {
-    const order = await this.prisma.order.findFirst({ where: { id, userId: u.id } });
-    if (!order) throw new NotFoundException();
-    const prior = await this.prisma.payment.findUnique({ where: { idempotencyKey: d.idempotencyKey } });
-    if (prior) {
-      if (prior.orderId !== id) throw new ConflictException('Idempotency key used for another order');
-      return this.prisma.order.findUniqueOrThrow({ where: { id }, include: orderInclude }); // replay: same answer, no second charge
-    }
-    if (order.status !== 'PENDING_PAYMENT') throw new ConflictException(`Order is ${order.status}`);
-    if (order.expiresAt < new Date()) { await this.closeUnpaid(id, 'EXPIRED'); throw new ConflictException('Reservation expired, please check out again'); }
-    const charge = chargeCard(d.cardNumber, Number(order.total));
-    if (!charge.valid) throw new BadRequestException('Invalid card number');
-    if (!charge.ok) {
-      await this.prisma.payment.create({ data: { orderId: id, status: 'FAILED', amount: order.total, reference: charge.reference, failureReason: charge.reason, idempotencyKey: d.idempotencyKey } });
-      return this.prisma.order.findUniqueOrThrow({ where: { id }, include: orderInclude });
-    }
-    return this.prisma.$transaction(async (tx) => {
-      // Only one request can flip PENDING_PAYMENT -> PAID.
-      const flipped = await tx.order.updateMany({ where: { id, status: 'PENDING_PAYMENT', expiresAt: { gt: new Date() } }, data: { status: 'PAID', paidAt: new Date() } });
-      if (flipped.count === 0) throw new ConflictException('Order can no longer be paid');
-      const items = await tx.orderItem.findMany({ where: { orderId: id } });
-      for (const i of items) {
-        const r = await tx.$executeRaw`UPDATE inventory SET quantity = quantity - ${i.quantity}, reserved = reserved - ${i.quantity}, "updatedAt" = now() WHERE "variantId" = ${i.variantId} AND reserved >= ${i.quantity} AND quantity >= ${i.quantity}`;
-        if (r === 0) throw new ConflictException('Stock inconsistency');
-        await tx.inventoryMovement.create({ data: { variantId: i.variantId, delta: -i.quantity, reason: 'SALE', note: order.number } });
-      }
-      await tx.payment.create({ data: { orderId: id, status: 'SUCCEEDED', amount: order.total, reference: charge.reference, idempotencyKey: d.idempotencyKey } });
-      await notify(this.prisma, order.userId, 'تم استلام طلبك', `طلبك ${order.number} مدفوع وسيتم تجهيزه للشحن.`, '/orders/' + id);
-      return tx.order.findUniqueOrThrow({ where: { id }, include: orderInclude });
-    });
+    await this.payments.pay(id, u.id, d.cardNumber, d.idempotencyKey);
+    return this.prisma.order.findUniqueOrThrow({ where: { id }, include: orderInclude });
+  }
+
+  // Finance: refund a paid order in full through the same gateway seam.
+  @Post('admin/orders/:id/refund') @RequirePermissions('finance:manage')
+  async refund(@Param('id') id: string, @Body() d: { reason?: string }) {
+    await this.payments.refund(id, d.reason);
+    return this.prisma.order.findUniqueOrThrow({ where: { id }, include: orderInclude });
   }
 
   @Post('orders/:id/cancel') @RequirePermissions()

@@ -377,6 +377,7 @@ enum OrderStatus {
   PAID
   CANCELLED
   EXPIRED
+  REFUNDED
 }
 
 enum FulfilmentStatus {
