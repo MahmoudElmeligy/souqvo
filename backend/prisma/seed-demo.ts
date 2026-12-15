@@ -29,6 +29,16 @@ async function main() {
     await prisma.userRole.upsert({ where: { userId_roleId: { userId: adminU.id, roleId: r.id } }, update: {}, create: { userId: adminU.id, roleId: r.id } });
   }
   await user('customer@souqvo.demo', 'عميل تجريبي', 'CUSTOMER');
+  // Test-only staff login for the browser suite: the public demo staff accounts are
+  // blocked from PII reads (delivery board included), so the board needs its own user.
+  if (process.env.NODE_ENV === 'test') {
+    const pw = 'Test@12345';
+    const t = await prisma.user.upsert({ where: { email: 'delivery@souqvo.test' }, update: {}, create: { email: 'delivery@souqvo.test', fullName: 'Test Delivery', passwordHash: await argon2.hash(pw), emailVerified: true } });
+    for (const name of ['DELIVERY_MANAGER']) {
+      const r = await prisma.role.findUniqueOrThrow({ where: { name } });
+      await prisma.userRole.upsert({ where: { userId_roleId: { userId: t.id, roleId: r.id } }, update: {}, create: { userId: t.id, roleId: r.id } });
+    }
+  }
   const stores = [
     { email: 'seller1@souqvo.demo', name: 'متجر التقنية', slug: 'tech-demo', rate: 10, desc: 'كل ما يخص التقنية: إلكترونيات وملحقاتها ومعدات القيمنج.' },
     { email: 'seller2@souqvo.demo', name: 'متجر الحياة', slug: 'life-demo', rate: 12, desc: 'أزياء ومستلزمات المنزل والرياضة والجمال ليومك كله.' },
