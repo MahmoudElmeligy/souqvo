@@ -29,7 +29,7 @@ describe('Reviews, wishlist, coupons, notifications, returns, support, payouts, 
 
   beforeAll(async () => {
     const mod = await Test.createTestingModule({ imports: [AppModule] }).compile();
-    app = mod.createNestApplication(); setupApp(app); await app.init();
+    app = mod.createNestApplication({ rawBody: true }); setupApp(app); await app.init();
     prisma = app.get(PrismaService); http = request(app.getHttpServer());
     await resetDb(prisma);
     await seedRbac();

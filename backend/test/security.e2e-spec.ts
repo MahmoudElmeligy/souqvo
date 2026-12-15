@@ -11,7 +11,7 @@ describe('Security: cross-site request forgery guard (phase 27)', () => {
 
   beforeAll(async () => {
     const mod = await Test.createTestingModule({ imports: [AppModule] }).compile();
-    app = mod.createNestApplication(); setupApp(app); await app.init();
+    app = mod.createNestApplication({ rawBody: true }); setupApp(app); await app.init();
     http = request(app.getHttpServer());
   });
   afterAll(async () => { await app.close(); });

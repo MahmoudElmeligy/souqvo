@@ -627,6 +627,22 @@ model WithdrawalRequest {
   @@map("withdrawal_requests")
 }
 
+// ---------- Phase 35: inbound webhooks ----------
+model WebhookEvent {
+  id         String   @id @default(uuid())
+  provider   String // paymob | fawry | stripe | generic
+  eventId    String // the provider's own id for this delivery
+  type       String? // provider event type, e.g. payment.succeeded
+  payload    Json
+  status     String   @default("RECEIVED") // RECEIVED | IGNORED | FAILED
+  note       String?
+  receivedAt DateTime @default(now())
+
+  @@unique([provider, eventId])
+  @@index([provider, receivedAt])
+  @@map("webhook_events")
+}
+
 // ---------- Phase 29: platform content (banners, campaigns, pages, settings) ----------
 model Banner {
   id        String    @id @default(uuid())

@@ -34,7 +34,7 @@ describe('Catalog (phase 4)', () => {
 
   beforeAll(async () => {
     const mod = await Test.createTestingModule({ imports: [AppModule] }).compile();
-    app = mod.createNestApplication(); setupApp(app); await app.init();
+    app = mod.createNestApplication({ rawBody: true }); setupApp(app); await app.init();
     prisma = app.get(PrismaService); http = request(app.getHttpServer());
     await resetDb(prisma);
     await seedRbac();
@@ -159,7 +159,7 @@ describe('Search (phase 5)', () => {
   let app: INestApplication; let prisma: PrismaService; let http: any; const api = '/api';
   beforeAll(async () => {
     const mod = await Test.createTestingModule({ imports: [AppModule] }).compile();
-    app = mod.createNestApplication(); setupApp(app); await app.init();
+    app = mod.createNestApplication({ rawBody: true }); setupApp(app); await app.init();
     prisma = app.get(PrismaService); http = request(app.getHttpServer());
     await seedRbac();
     await prisma.payment.deleteMany(); await prisma.orderItem.deleteMany(); await prisma.order.deleteMany(); await prisma.product.deleteMany(); await prisma.brand.deleteMany(); await prisma.category.deleteMany(); // suites share one DB: start clean

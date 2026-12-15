@@ -39,6 +39,11 @@ Stack: NestJS + Prisma + PostgreSQL (backend), React + TypeScript + Vite + Tailw
 | 28 Playwright browser suite (10 tests) seeded from the Jest coverage; fixes it caught: demo buyer could not add an address (checkout blocked), admin/seller routes were login-guarded but not permission-guarded | Done, 63 Jest + 10 Playwright tests passing |
 | 29 Admin platform tools: banners, campaigns, editable pages and general settings (models, admin CRUD behind `settings:manage`, public storefront endpoints, admin "content" tab, banner strip on the home page, `/pages/:slug` view) | Done, 69 Jest + 12 Playwright tests passing |
 | 30 Seller store settings: `GET/PATCH /seller/store` (name, slug with uniqueness check, description, logo, banner, theme colour) behind `products:manage_own`, audited; seller dashboard form; storefront shows logo, banner and theme colour | Done, 76 Jest + 13 Playwright tests passing |
+| 31 Test isolation: every e2e suite truncates the shared database in `beforeAll`, so no suite depends on what another one created | Done, full suite green three runs back to back (76 Jest) |
+| 32 Seller withdrawal requests: available balance (delivered earnings minus commission, minus payouts and open requests), `GET/POST /seller/withdrawals`, finance queue at `/admin/withdrawals` with approve/reject/paid in order, audit + notifications, seller dashboard card and admin tab | Done, 82 Jest + 13 Playwright tests passing |
+| 33 Delivery board: search over order number, customer, phone, city and tracking; status filters with counts; cards with phone, street and last event | Done, 82 Jest + 15 Playwright tests passing |
+| 34 Products without a real photo render a deliberate empty tile (neutral background, outline icon, "بدون صورة") instead of the purple placeholder illustration | Done, 82 Jest + 15 Playwright tests passing |
+| 35 Inbound webhook receiver: `POST /webhooks/:provider` verifies an HMAC over the raw body, stores each provider event id once, and shows the deliveries at `GET /admin/webhooks` for staff. No money or order state is touched until the gateway is chosen | Done, 86 Jest + 15 Playwright tests passing |
 
 ## Remaining work that needs an account or spend
 These four are deliberately not started: each needs an account, a paid service, or his decision. Costs are rough and worth confirming before signing up.
@@ -48,9 +53,11 @@ These four are deliberately not started: each needs an account, a paid service, 
 | Real payment gateway | Needs a merchant account and KYC in his name (Paymob or Fawry locally; Stripe does not settle in Egypt) | No monthly fee; per-transaction commission around 2.5-3% |
 | Real email provider | Needs an account and a verified sending domain | Resend free tier covers about 3,000 emails/month; paid plans from about $20/month |
 | Socket.IO real-time + Redis/BullMQ background jobs | Needs a Redis instance and a host that keeps connections alive | Upstash Redis has a free tier; a Render instance that stays awake is about $7/month |
-| Payment and shipping webhooks | Follows from the gateway choice; needs a public endpoint and signing secret | No separate cost |
+| Payment and shipping webhooks | The receiver is built (phase 35: signed, idempotent, staff log), but the real thing needs the gateway's signing secret and its payload mapping | No separate cost |
 
 Not real yet: payment gateway (sandbox only, no money moves), Redis/BullMQ, Socket.IO, real email provider (mail is logged in dev).
+
+The webhook receiver answers `503` until `WEBHOOK_SECRET` is set in the environment, so an unconfigured deploy cannot accept deliveries by accident.
 
 ## Security notes
 - Auth tokens are Bearer JWTs kept in the SPA's storage, not cookies, so a third-party site cannot ride a logged-in session. On top of that, every state-changing request that carries an `Origin` or `Referer` must come from an allowed frontend origin (`FRONTEND_URL` / `ALLOWED_ORIGINS`, comma-separated); anything else gets 403.
